@@ -84,7 +84,8 @@
           "blocks": {
             "judge_me_reviews_preview_badge_YkafqY": {
               "type": "shopify://apps/judge-me-reviews/blocks/preview_badge/61ccd3b1-a9f2-4160-9fe9-4fec8413e5d8",
-              "settings": {}
+              "settings": {},
+              "disabled": true
             },
             "group_icgrde": {
               "type": "group",
@@ -179,7 +180,8 @@
               "block_order": [
                 "text_xrnftG",
                 "price_tVjtKg"
-              ]
+              ],
+              "disabled": true
             },
             "divider_VJhene": {
               "type": "_divider",
@@ -200,7 +202,8 @@
               "settings": {
                 "custom_liquid": "<style>\n  .shotz-claims {\n    display: flex;\n    gap: 8px;\n    flex-wrap: nowrap;\n    margin-bottom: 4px;\n  }\n  .shotz-claims span {\n    display: inline-flex;\n    align-items: center;\n    justify-content: center;\n    background: #F5F5F5;\n    color: #0D0D0D;\n    border: 2px solid #0D0D0D;\n    padding: 6px 16px;\n    border-radius: 100px;\n    font-size: 13px;\n    font-weight: 800;\n    letter-spacing: 0.3px;\n    font-family: 'Plus Jakarta Sans', sans-serif;\n    text-transform: uppercase;\n    white-space: nowrap;\n  }\n  @media (max-width: 749px) {\n    .shotz-claims {\n      flex-wrap: wrap;\n    }\n    .shotz-claims span {\n      flex: 1 1 calc(50% - 4px);\n    }\n  }\n</style>\n<div class=\"shotz-claims\">\n  <span>Zero Gordura</span>\n  <span>Zero Lactose</span>\n  <span>Zero Adição de Açúcares </span>\n</div>"
               },
-              "blocks": {}
+              "blocks": {},
+              "disabled": true
             },
             "ai_gen_block_7ba48f4_kWcUkw": {
               "type": "ai_gen_block_7ba48f4",
@@ -547,9 +550,27 @@
                 "image_border_radius": 14
               },
               "blocks": {}
+            },
+            "shotz_pdp_header_Hd7Qm2": {
+              "type": "shotz-pdp-header",
+              "settings": {
+                "show_reviews": true,
+                "reviews_text": "[n] avaliações na loja",
+                "stats_label": "Por shot",
+                "stat_1_value": "23g",
+                "stat_1_label": "de proteína",
+                "stat_2_value": "95",
+                "stat_2_label": "kcal",
+                "stat_3_value": "0.8g",
+                "stat_3_label": "de carboidratos",
+                "claim_1": "Zero gordura",
+                "claim_2": "Zero lactose",
+                "claim_3": "Zero adição de açúcares"
+              }
             }
           },
           "block_order": [
+            "shotz_pdp_header_Hd7Qm2",
             "judge_me_reviews_preview_badge_YkafqY",
             "group_icgrde",
             "divider_VJhene",

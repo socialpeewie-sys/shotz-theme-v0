@@ -96,6 +96,27 @@
 .sz-v2 .plan__input:focus-visible + .plan__card { outline: 2px solid var(--blue-btn); outline-offset: 3px; }
 @media (hover: hover) and (pointer: fine) { .sz-v2 .plan__input:not(:checked) + .plan__card:hover { box-shadow: inset 0 0 0 1px var(--ink); } }
 
+/* Topo da PDP: avaliações, título, números e destaques (blocks/shotz-pdp-header.liquid) */
+.sz-v2 { --yellow: #f5b301; }
+.sz-v2 ul { list-style: none; margin: 0; padding: 0; }
+.sz-v2 h1 { margin: 0; }
+.sz-v2 .ic { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+.sz-v2 .bb { min-width: 0; }
+.sz-v2 .bb__reviews { display: inline-flex; align-items: center; gap: 8px; font-size: 13.5px; color: var(--ink-2); text-decoration: none; }
+.sz-v2 .bb__stars { display: flex; color: var(--yellow); }
+.sz-v2 .bb__stars .ic { width: 15px; height: 15px; fill: currentColor; stroke: none; }
+.sz-v2 .bb__title { margin-top: 10px; font-family: var(--display); font-size: clamp(35px, 4.16vw, 61px); font-weight: 800; line-height: .88; letter-spacing: -.025em; text-transform: uppercase; text-wrap: balance; }
+.sz-v2 .bb__stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 22px; border-block: 1px solid var(--line); }
+.sz-v2 .bb__stats li { padding: 12px 10px 12px 14px; border-left: 1px solid var(--line); font-size: 13px; color: var(--ink-2); line-height: 1.3; }
+.sz-v2 .bb__stats li:first-child { padding-left: 0; border-left: 0; }
+.sz-v2 .bb__stats b { display: block; font-family: var(--display); font-size: 23px; font-weight: 700; letter-spacing: -.02em; line-height: 1.05; color: var(--ink); }
+.sz-v2 .bb__claims { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 14px; font-size: 14px; font-weight: 500; }
+.sz-v2 .bb__claims li { display: flex; align-items: center; gap: 6px; }
+.sz-v2 .bb__claims .ic { width: 15px; height: 15px; color: var(--blue-btn); stroke-width: 2.4; }
+.sz-v2 .bb__stars .ic { fill: currentColor; stroke: none; }
+.sz-v2 .bb__title { color: var(--ink); }
+.sz-v2 > .bb__title:first-child { margin-top: 0; }
+
 /* Shopify: o sabor é um radio (no v2 era link com aria-current) */
 .sz-v2 .flv { cursor: pointer; position: relative; }
 .sz-v2 .flv__input { position: absolute; opacity: 0; width: 1px; height: 1px; }

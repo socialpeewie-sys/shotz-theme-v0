@@ -1,0 +1,87 @@
+{% doc %}
+  Shotz — Topo da PDP: avaliações, título, números do shot e destaques.
+  Código do site SHOTZ v2 (github.com/thiagolazarin/shotz-v2, src/produto.html:
+  .bb__reviews, .bb__title, .bb__stats, .bb__claims). O visual fica em
+  assets/shotz-buy-box.css, com o prefixo .sz-v2.
+
+  Avaliações: metacampo padrão reviews.rating_count do produto (o Judge.me
+  preenche). Sem avaliações, a linha não aparece.
+{% enddoc %}
+
+{%- liquid
+  assign product = closest.product
+  assign reviews = product.metafields.reviews.rating_count.value
+-%}
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400..900&family=Plus+Jakarta+Sans:ital,wght@0,300..800;1,300..800&display=swap">
+{{ 'shotz-buy-box.css' | asset_url | stylesheet_tag }}
+
+<div class="sz-v2 sz-pdp-header" {{ block.shopify_attributes }}>
+  {%- if block.settings.show_reviews and reviews != blank and reviews > 0 -%}
+    {%- if block.settings.reviews_link != blank -%}
+      {%- assign rv_tag = 'a' -%}
+    {%- else -%}
+      {%- assign rv_tag = 'p' -%}
+    {%- endif -%}
+    <{{ rv_tag }} class="bb__reviews"{% if block.settings.reviews_link != blank %} href="{{ block.settings.reviews_link }}"{% endif %}>
+      <span class="bb__stars" aria-hidden="true">
+        {%- for i in (1..5) -%}
+          <svg class="ic" viewBox="0 0 24 24"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9L12 3Z"/></svg>
+        {%- endfor -%}
+      </span>
+      {{- block.settings.reviews_text | replace: '[n]', reviews -}}
+    </{{ rv_tag }}>
+  {%- endif -%}
+
+  <h1 class="bb__title">{{ product.title }}</h1>
+
+  {%- if block.settings.stat_1_value != blank or block.settings.stat_2_value != blank or block.settings.stat_3_value != blank -%}
+    <ul class="bb__stats" aria-label="{{ block.settings.stats_label | escape }}">
+      {%- for i in (1..3) -%}
+        {%- assign sv = 'stat_' | append: i | append: '_value' -%}
+        {%- assign sl = 'stat_' | append: i | append: '_label' -%}
+        {%- if block.settings[sv] != blank -%}
+          <li><b>{{ block.settings[sv] }}</b> {{ block.settings[sl] }}</li>
+        {%- endif -%}
+      {%- endfor -%}
+    </ul>
+  {%- endif -%}
+
+  {%- if block.settings.claim_1 != blank or block.settings.claim_2 != blank or block.settings.claim_3 != blank -%}
+    <ul class="bb__claims" aria-label="Destaques">
+      {%- for i in (1..3) -%}
+        {%- assign ck = 'claim_' | append: i -%}
+        {%- if block.settings[ck] != blank -%}
+          <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 12.5 4 4 8-9"/></svg>{{ block.settings[ck] }}</li>
+        {%- endif -%}
+      {%- endfor -%}
+    </ul>
+  {%- endif -%}
+</div>
+
+{% schema %}
+{
+  "name": "Shotz — Topo do produto",
+  "settings": [
+    { "type": "header", "content": "Avaliações" },
+    { "type": "checkbox", "id": "show_reviews", "label": "Mostrar avaliações", "default": true },
+    { "type": "text", "id": "reviews_text", "label": "Texto", "default": "[n] avaliações na loja", "info": "[n] vira o número de avaliações" },
+    { "type": "url", "id": "reviews_link", "label": "Link (opcional)" },
+    { "type": "header", "content": "Números (por shot)" },
+    { "type": "text", "id": "stats_label", "label": "Descrição para leitores de tela", "default": "Por shot" },
+    { "type": "text", "id": "stat_1_value", "label": "Número 1", "default": "23g" },
+    { "type": "text", "id": "stat_1_label", "label": "Legenda 1", "default": "de proteína" },
+    { "type": "text", "id": "stat_2_value", "label": "Número 2", "default": "95" },
+    { "type": "text", "id": "stat_2_label", "label": "Legenda 2", "default": "kcal" },
+    { "type": "text", "id": "stat_3_value", "label": "Número 3", "default": "0.8g" },
+    { "type": "text", "id": "stat_3_label", "label": "Legenda 3", "default": "de carboidratos" },
+    { "type": "header", "content": "Destaques" },
+    { "type": "text", "id": "claim_1", "label": "Destaque 1", "default": "Zero gordura" },
+    { "type": "text", "id": "claim_2", "label": "Destaque 2", "default": "Zero lactose" },
+    { "type": "text", "id": "claim_3", "label": "Destaque 3", "default": "Zero adição de açúcares" }
+  ],
+  "presets": [{ "name": "Shotz — Topo do produto" }]
+}
+{% endschema %}
