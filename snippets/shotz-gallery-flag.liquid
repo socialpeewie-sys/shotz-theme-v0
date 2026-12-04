@@ -1,0 +1,69 @@
+{%- doc -%}
+  Shotz — Selo sobre a foto principal do produto (canto superior esquerdo).
+  Código do site SHOTZ v2 (.gal__flag). [pct] vira o desconto do primeiro plano
+  de assinatura da variante; sem assinatura, o selo com [pct] não aparece.
+  A cor muda por produto (configurações "Produto 1/2/3" do bloco de mídia).
+
+  @param {object} block_settings - configurações do bloco de mídia do produto
+  @param {object} product - produto da página
+{%- enddoc -%}
+
+{%- liquid
+  assign s = block_settings
+  assign text = s.shotz_flag_text
+  assign show = true
+  if text == blank
+    assign show = false
+  endif
+
+  if show and text contains '[pct]'
+    assign v = product.selected_or_first_available_variant
+    assign alloc = v.selling_plan_allocations | first
+    assign pct = 0
+    if alloc != blank and v.price > 0
+      assign pct = v.price | minus: alloc.price | times: 100.0 | divided_by: v.price | round
+    endif
+    if pct > 0
+      assign text = text | replace: '[pct]', pct
+    else
+      assign show = false
+    endif
+  endif
+
+  assign bg = s.shotz_flag_bg
+  assign fg = s.shotz_flag_color
+  for i in (1..3)
+    assign pk = 'shotz_flag_product_' | append: i
+    assign bk = 'shotz_flag_product_' | append: i | append: '_bg'
+    assign fk = 'shotz_flag_product_' | append: i | append: '_color'
+    if s[pk] != blank and s[pk].id == product.id
+      assign bg = s[bk]
+      assign fg = s[fk]
+    endif
+  endfor
+-%}
+{%- if show -%}
+<p class="sz-gal-flag" style="--acc: {{ bg }}; --acc-ink: {{ fg }};">{{ text | escape }}</p>
+
+{%- style -%}
+  slideshow-container:has(> .sz-gal-flag) { position: relative; }
+  .sz-gal-flag {
+    position: absolute;
+    z-index: 2;
+    top: 14px;
+    left: 14px;
+    margin: 0;
+    padding: 7px 12px;
+    border-radius: 999px;
+    background: var(--acc, #0b0d12);
+    color: var(--acc-ink, #f1eee7);
+    font-family: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    font-weight: 600;
+    font-size: 11.5px;
+    line-height: 1.2;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    pointer-events: none;
+  }
+{%- endstyle -%}
+{%- endif -%}

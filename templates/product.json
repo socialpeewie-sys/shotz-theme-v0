@@ -51,7 +51,16 @@
             "padding-block-start": 22,
             "padding-block-end": 0,
             "padding-inline-start": 0,
-            "padding-inline-end": 0
+            "padding-inline-end": 0,
+            "shotz_flag_text": "Assine e economize [pct]%",
+            "shotz_flag_bg": "#0b0d12",
+            "shotz_flag_color": "#f1eee7",
+            "shotz_flag_product_1": "shot-frutas-amarelas",
+            "shotz_flag_product_1_bg": "#f5b301",
+            "shotz_flag_product_1_color": "#111111",
+            "shotz_flag_product_2": "shotz-cranberry",
+            "shotz_flag_product_2_bg": "#d9186b",
+            "shotz_flag_product_2_color": "#ffffff"
           },
           "blocks": {}
         },

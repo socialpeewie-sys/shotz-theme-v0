@@ -438,10 +438,15 @@
       {% endcapture %}
     {% endif %}
 
-    {% if render_slideshow_arrows %}
-      {% capture slideshow_arrows %}
+    {% capture slideshow_arrows %}
+      {%- render 'shotz-gallery-flag', block_settings: block_settings, product: selected_product -%}
+      {% if render_slideshow_arrows %}
         {% render 'slideshow-arrows', class: 'mobile:hidden', icon_style: block_settings.icons_style %}
-      {% endcapture %}
+      {% endif %}
+    {% endcapture %}
+    {% assign slideshow_arrows = slideshow_arrows | strip %}
+    {% if slideshow_arrows == blank %}
+      {% assign slideshow_arrows = nil %}
     {% endif %}
 
     {% render 'slideshow',
