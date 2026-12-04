@@ -1,11 +1,15 @@
 /* ─────────────────────────────────────────────────────────────────
    Shotz — Buy box da PDP (blocks/shotz-buy-box.liquid)
-   Cores vêm de variáveis definidas pelo bloco (--sz-*).
+   Quantidade (cards lado a lado com preço por shot) → Sabor (fotos)
+   → Frequência (assinatura x compra única). Cores vêm do bloco (--sz-*).
    ───────────────────────────────────────────────────────────────── */
 .sz-bb {
+  --sz-radius: 16px;
+  --sz-ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --sz-line: color-mix(in srgb, var(--sz-text) 14%, transparent);
   display: flex;
   flex-direction: column;
-  gap: 22px;
+  gap: 28px;
   width: 100%;
   container-type: inline-size;
   color: var(--sz-text);
@@ -23,22 +27,23 @@
   min-width: 0;
 }
 
+/* Títulos: rótulo pequeno em caixa alta */
 .sz-bb__heading {
   display: block;
   float: left; /* faz o <legend> se comportar como bloco normal no Safari */
   width: 100%;
-  margin: 0 0 10px;
+  margin: 0 0 12px;
   padding: 0;
-  font-size: 18px;
-  font-weight: 800;
-  line-height: 1.25;
-  letter-spacing: -0.01em;
+  font-weight: 600;
+  font-size: 11.5px;
+  line-height: 1.3;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--sz-muted);
 }
 .sz-bb__heading + * { clear: both; }
 .sz-bb__heading-sep { margin-right: 0.3em; }
-.sz-bb__heading-value { font-weight: 500; }
-/* "Quantidade" usa o mesmo estilo de "Sabor" e "Frequência" */
-.sz-bb__heading--small { font-size: 18px; font-weight: 800; }
+.sz-bb__heading-value { font-weight: 500; color: var(--sz-text); }
 
 /* Inputs nativos ficam acessíveis (teclado/leitor de tela), mas invisíveis */
 .sz-bb__input {
@@ -51,96 +56,137 @@
 }
 
 /* ── Card base ─────────────────────────────────────────────── */
+.sz-bb__tier,
 .sz-bb__flavor,
-.sz-bb__freq,
-.sz-bb__qty {
+.sz-bb__plan-card {
   position: relative;
-  display: flex;
-  align-items: center;
-  gap: 12px;
+  min-width: 0;
+  border-radius: var(--sz-radius);
   background: var(--sz-card-bg);
-  border: 1.5px solid var(--sz-border);
-  border-radius: 14px;
+  box-shadow: inset 0 0 0 1px var(--sz-line);
   cursor: pointer;
   user-select: none;
-  transition: border-color 0.18s ease, background-color 0.18s ease, box-shadow 0.18s ease;
+  transition: box-shadow 200ms ease, background-color 200ms ease, transform 160ms var(--sz-ease-out);
 }
 
-@media (hover: hover) {
-  .sz-bb__flavor:hover,
-  .sz-bb__freq:hover,
-  .sz-bb__qty:hover {
-    border-color: var(--sz-text);
+.sz-bb__tier:active,
+.sz-bb__flavor:active { transform: scale(0.98); }
+.sz-bb__plan-card:active { transform: scale(0.99); }
+
+.sz-bb__tier:has(.sz-bb__input:checked),
+.sz-bb__flavor:has(.sz-bb__input:checked),
+.sz-bb__plan-card:has(.sz-bb__input:checked) {
+  background: var(--sz-card-bg-selected);
+  box-shadow: inset 0 0 0 2px var(--sz-text);
+}
+
+.sz-bb__tier:has(.sz-bb__input:focus-visible),
+.sz-bb__flavor:has(.sz-bb__input:focus-visible),
+.sz-bb__plan-card:has(.sz-bb__input:focus-visible) {
+  outline: 2px solid var(--sz-accent);
+  outline-offset: 3px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .sz-bb__tier:not(:has(.sz-bb__input:checked)):hover,
+  .sz-bb__flavor:not(:has(.sz-bb__input:checked)):not(.is-unavailable):hover,
+  .sz-bb__plan-card:not(:has(.sz-bb__input:checked)):hover {
+    box-shadow: inset 0 0 0 1px var(--sz-text);
   }
 }
 
-.sz-bb__flavor:has(.sz-bb__input:checked),
-.sz-bb__freq:has(.sz-bb__input:checked),
-.sz-bb__qty:has(.sz-bb__input:checked) {
-  background: var(--sz-card-bg-selected);
-  border-color: var(--sz-accent);
-  box-shadow: 0 0 0 1px var(--sz-accent);
+/* ── Quantidade ────────────────────────────────────────────── */
+.sz-bb__tiers {
+  display: grid;
+  grid-template-columns: repeat(var(--sz-cols, 3), minmax(0, 1fr));
+  gap: 8px;
+  padding-top: 10px; /* espaço para o selo "Melhor preço" */
 }
 
-.sz-bb__flavor:has(.sz-bb__input:focus-visible),
-.sz-bb__freq:has(.sz-bb__input:focus-visible),
-.sz-bb__qty:has(.sz-bb__input:focus-visible) {
-  outline: 2px solid var(--sz-text);
-  outline-offset: 2px;
+.sz-bb__tier {
+  display: grid;
+  align-content: start;
+  gap: 2px;
+  padding: 18px 12px 14px;
 }
 
-.sz-bb .is-unavailable { opacity: 0.5; }
-.sz-bb__qty.is-unavailable { cursor: not-allowed; }
+.sz-bb__tier.is-unavailable { opacity: 0.5; cursor: not-allowed; }
 
-/* ── Radio ─────────────────────────────────────────────────── */
-.sz-bb__radio {
-  flex: none;
-  position: relative;
-  width: 20px;
-  height: 20px;
-  border: 2px solid var(--sz-border);
-  border-radius: 50%;
-  background: #fff;
-  transition: border-color 0.18s ease;
-}
-.sz-bb__radio::after {
-  content: '';
+.sz-bb__tier-badge {
   position: absolute;
-  inset: 3px;
-  border-radius: 50%;
+  top: -10px;
+  left: 10px;
+  padding: 3px 8px;
+  border-radius: 999px;
   background: var(--sz-accent);
-  transform: scale(0);
-  transition: transform 0.18s ease;
+  color: var(--sz-accent-contrast);
+  font-weight: 600;
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
 }
-:checked ~ .sz-bb__radio { border-color: var(--sz-accent); }
-:checked ~ .sz-bb__radio::after { transform: scale(1); }
+.sz-bb__tier-badge[hidden] { display: none; }
 
-/* ── Sabores ───────────────────────────────────────────────── */
+.sz-bb__tier-name {
+  font-family: var(--font-heading--family);
+  font-size: clamp(15px, 1.44vw, 19px);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+}
+
+.sz-bb__tier-per {
+  font-size: 13px;
+  color: var(--sz-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.sz-bb__tier-chips {
+  display: grid;
+  gap: 2px;
+  margin-top: 8px;
+}
+.sz-bb__tier-chips:not(:has(.sz-bb__tier-chip:not([hidden]))) { display: none; }
+
+.sz-bb__tier-chip {
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--sz-save-text);
+}
+.sz-bb__tier-chip[hidden] { display: none; }
+
+.sz-bb__hint {
+  margin: 12px 0 0;
+  font-size: 13.5px;
+  color: var(--sz-muted);
+}
+.sz-bb__hint:empty { display: none; }
+
+/* ── Sabor ─────────────────────────────────────────────────── */
 .sz-bb__flavors {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 10px;
-}
-@container (min-width: 640px) {
-  .sz-bb__flavors {
-    grid-template-columns: repeat(var(--sz-cols, 4), minmax(0, 1fr));
-  }
+  grid-template-columns: repeat(var(--sz-cols, 3), minmax(0, 1fr));
+  gap: 8px;
 }
 
 .sz-bb__flavor {
-  gap: 10px;
-  padding: 8px 10px 8px 8px;
-  min-height: 60px;
+  display: grid;
+  gap: 8px;
+  padding: 6px 6px 10px;
+  text-align: center;
 }
 
 .sz-bb__flavor-media {
-  flex: none;
-  width: 44px;
-  height: 44px;
-  border-radius: 10px;
+  display: block;
   overflow: hidden;
-  background: #f0efeb;
+  aspect-ratio: 1;
+  border-radius: 11px;
+  background: color-mix(in srgb, var(--sz-text) 8%, transparent);
 }
+
 .sz-bb__flavor-media img {
   display: block;
   width: 100%;
@@ -148,248 +194,193 @@
   object-fit: cover;
 }
 
-.sz-bb__flavor-text {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  min-width: 0;
-}
 .sz-bb__flavor-name {
-  font-size: 14px;
-  font-weight: 700;
-  line-height: 1.2;
-  overflow-wrap: break-word;
-  hyphens: manual; /* evita "experimenta-ção" */
-}
-.sz-bb__flavor-sub {
-  font-size: 12px;
+  display: grid;
+  font-size: 13px;
   font-weight: 500;
   line-height: 1.25;
+}
+
+.sz-bb__flavor-name small {
+  font-weight: 600;
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #a3361f;
+}
+
+.sz-bb__flavor-name .sz-bb__flavor-sub {
+  font-weight: 400;
+  font-size: 11px;
+  letter-spacing: 0;
+  text-transform: none;
   color: var(--sz-muted);
 }
+
+.sz-bb__flavor.is-unavailable {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+.sz-bb__flavor.is-unavailable img { filter: grayscale(0.7); }
 
 /* ── Frequência ────────────────────────────────────────────── */
-.sz-bb__freqs {
+.sz-bb__plans {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 10px;
+  gap: 8px;
 }
-.sz-bb__freqs--single { grid-template-columns: 1fr; }
 
-/* Espaço para o selo que fica sobre a borda do card de assinatura */
-.sz-bb__freqs:has(.sz-bb__flag:not([hidden])) { padding-top: 8px; }
-
-.sz-bb__flag {
-  position: absolute;
-  top: 0;
-  right: 12px;
-  transform: translateY(-50%);
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  padding: 4px 10px;
-  font-size: 12px;
-  font-weight: 700;
-  line-height: 1.2;
-  white-space: nowrap;
-  color: var(--sz-flag-text);
-  background: var(--sz-flag-bg);
-  border-radius: 999px;
-  box-shadow: 0 2px 8px rgba(20, 26, 42, 0.25);
-  pointer-events: none;
+.sz-bb__plan-card {
+  display: block;
+  padding: 16px 18px;
 }
-.sz-bb__flag[hidden] { display: none; }
 
-.sz-bb__freq-prices {
+.sz-bb__plan-top {
   display: flex;
   flex-wrap: wrap;
-  align-items: baseline;
-  gap: 0 6px;
-}
-.sz-bb__freq-compare {
-  font-size: 12px;
-  font-weight: 500;
-  color: var(--sz-muted);
-}
-.sz-bb__freq-compare[hidden] { display: none; }
-.sz-bb__freq--sub .sz-bb__freq-price { color: var(--sz-accent); }
-@container (max-width: 330px) {
-  .sz-bb__freqs { grid-template-columns: 1fr; }
+  align-items: center;
+  gap: 8px 10px;
 }
 
-.sz-bb__freq {
-  align-items: flex-start;
-  gap: 10px;
-  padding: 14px;
+.sz-bb__radio {
+  flex: none;
+  position: relative;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--sz-text) 45%, transparent);
+  transition: box-shadow 200ms ease;
 }
-.sz-bb__freq .sz-bb__radio { margin-top: 1px; }
+.sz-bb__radio::after {
+  content: '';
+  position: absolute;
+  inset: 6px;
+  border-radius: 50%;
+  background: var(--sz-card-bg-selected);
+  transform: scale(0.4);
+  opacity: 0;
+  transition: transform 200ms var(--sz-ease-out), opacity 200ms ease;
+}
+.sz-bb__input:checked + .sz-bb__plan-top .sz-bb__radio { box-shadow: inset 0 0 0 10px var(--sz-text); }
+.sz-bb__input:checked + .sz-bb__plan-top .sz-bb__radio::after { transform: none; opacity: 1; }
 
-.sz-bb__freq-body {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  min-width: 0;
-}
-.sz-bb__freq-title {
-  font-size: 16px;
-  font-weight: 700;
-  line-height: 1.25;
-}
-.sz-bb__freq-price {
-  font-size: 18px;
-  font-weight: 800;
-  line-height: 1.3;
+.sz-bb__plan-name {
+  font-weight: 600;
   letter-spacing: -0.01em;
 }
-.sz-bb__freq-meta {
-  font-size: 14px;
-  line-height: 1.35;
+
+.sz-bb__plan-badge {
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: var(--sz-accent);
+  color: var(--sz-accent-contrast);
+  font-weight: 600;
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.sz-bb__plan-badge[hidden] { display: none; }
+
+.sz-bb__plan-price {
+  margin-left: auto;
+  font-weight: 600;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.sz-bb__plan-price s {
+  margin-left: 4px;
+  font-weight: 400;
   color: var(--sz-muted);
 }
-.sz-bb__freq-meta:empty { display: none; }
+.sz-bb__plan-price s[hidden] { display: none; }
 
+.sz-bb__plan-meta {
+  display: block;
+  margin: 4px 0 0 30px;
+  font-size: 13.5px;
+  color: var(--sz-muted);
+  font-variant-numeric: tabular-nums;
+}
+.sz-bb__plan-meta:empty { display: none; }
+
+.sz-bb__plan-note {
+  display: none;
+  margin: 12px 0 0 30px;
+  padding-top: 12px;
+  border-top: 1px solid var(--sz-line);
+  font-size: 13.5px;
+  color: var(--sz-muted);
+}
+.sz-bb__plan-card:has(.sz-bb__input:checked) .sz-bb__plan-note { display: block; }
+
+/* Seletor de plano de entrega (só com mais de um plano) */
 .sz-bb__plan {
   display: flex;
-  flex-direction: column;
-  gap: 6px;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
   margin-top: 12px;
 }
 .sz-bb__plan[hidden] { display: none; }
-@media (prefers-reduced-motion: no-preference) {
-  .sz-bb__plan:not([hidden]) { animation: sz-bb-reveal 0.22s ease-out; }
-}
-@keyframes sz-bb-reveal {
-  from { opacity: 0; transform: translateY(-4px); }
-  to { opacity: 1; transform: none; }
-}
 .sz-bb__plan-label {
-  font-size: 14px;
-  font-weight: 500;
-  color: var(--sz-muted);
+  font-size: 13.5px;
+  font-weight: 600;
 }
-.sz-bb__plan-select { position: relative; }
+.sz-bb__plan-select {
+  position: relative;
+  flex: 1 1 200px;
+}
+.sz-bb__plan-select select {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 36px 10px 14px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--sz-card-bg);
+  box-shadow: inset 0 0 0 1px var(--sz-line);
+  color: inherit;
+  font: inherit;
+  font-size: 14px;
+  appearance: none;
+  cursor: pointer;
+}
 .sz-bb__plan-select::after {
   content: '';
   position: absolute;
   top: 50%;
   right: 16px;
-  width: 8px;
-  height: 8px;
-  border-right: 2px solid var(--sz-text);
-  border-bottom: 2px solid var(--sz-text);
+  width: 7px;
+  height: 7px;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
   transform: translateY(-70%) rotate(45deg);
   pointer-events: none;
 }
-.sz-bb__plan select {
-  width: 100%;
-  min-height: 46px;
-  padding: 0 40px 0 14px;
-  font: inherit;
-  font-size: 16px; /* evita zoom automático no iOS */
-  font-weight: 600;
-  color: var(--sz-text);
-  background: var(--sz-card-bg);
-  border: 1.5px solid var(--sz-border);
-  border-radius: 12px;
-  appearance: none;
-  -webkit-appearance: none;
-  cursor: pointer;
+
+/* Preço no botão de compra (preenchido pelo JS) */
+.sz-atc-price { font-variant-numeric: tabular-nums; }
+.sz-atc-price s { margin-left: 4px; font-weight: 400; opacity: 0.75; }
+
+/* ── Telas estreitas ───────────────────────────────────────── */
+@container (max-width: 360px) {
+  .sz-bb__tier { padding: 18px 10px 12px; }
+  .sz-bb__tier-chip { font-size: 11px; }
+  .sz-bb__plan-card { padding: 14px; }
+  .sz-bb__plan-meta,
+  .sz-bb__plan-note { margin-left: 0; }
 }
 
-.sz-bb__note {
-  margin: 10px 0 0;
-  font-size: 14px;
-  color: var(--sz-muted);
-}
-.sz-bb__note[hidden] { display: none; }
-
-/* ── Quantidade ────────────────────────────────────────────── */
-.sz-bb__qtys {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-.sz-bb__qty {
-  padding: 16px;
-  min-height: 72px;
-}
-.sz-bb__qty[hidden] { display: none; }
-
-.sz-bb__qty-main {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  flex: 1;
-  min-width: 0;
-}
-.sz-bb__qty-row {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 6px 8px;
-}
-.sz-bb__qty-title {
-  font-size: 16px;
-  font-weight: 700;
-  line-height: 1.2;
-  text-transform: lowercase; /* "1 CAIXA" → "1 caixa" */
-}
-.sz-bb__qty-meta {
-  font-size: 14px;
-  font-weight: 500;
-  line-height: 1.3;
-  color: var(--sz-muted);
-}
-.sz-bb__qty-meta:empty { display: none; }
-
-.sz-bb__badge {
-  display: inline-flex;
-  align-items: center;
-  padding: 3px 8px;
-  font-size: 12px;
-  font-weight: 700;
-  line-height: 1.2;
-  white-space: nowrap;
-  color: var(--sz-save-text);
-  background: var(--sz-save-bg);
-  border-radius: 6px;
-}
-.sz-bb__badge[hidden] { display: none; }
-.sz-bb__badge--ship {
-  color: var(--sz-ship-text);
-  background: var(--sz-ship-bg);
-}
-
-.sz-bb__qty-prices {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  flex: none;
-  text-align: right;
-}
-.sz-bb__qty-price {
-  font-size: 18px;
-  font-weight: 800;
-  line-height: 1.2;
-  letter-spacing: -0.01em;
-}
-.sz-bb__qty-compare {
-  font-size: 12px;
-  font-weight: 500;
-  color: var(--sz-muted);
-}
-.sz-bb__qty-compare[hidden] { display: none; }
-
-@container (max-width: 380px) {
-  .sz-bb__qty { padding: 14px 12px; gap: 10px; }
-  .sz-bb__freq { padding: 12px; }
-}
+/* Carregando outro sabor */
+.sz-bb.is-loading { pointer-events: none; }
+.sz-bb.is-loading .sz-bb__group { opacity: 0.55; transition: opacity 0.15s; }
 
 @media (prefers-reduced-motion: reduce) {
-  .sz-bb * { transition: none !important; }
+  .sz-bb__tier,
+  .sz-bb__flavor,
+  .sz-bb__plan-card,
+  .sz-bb__radio::after {
+    transition-property: background-color, box-shadow, opacity !important;
+  }
+  .sz-bb__tier:active,
+  .sz-bb__flavor:active,
+  .sz-bb__plan-card:active { transform: none; }
 }
-
-/* Trocando de produto (um produto por sabor) */
-.sz-bb.is-loading { pointer-events: none; }
-.sz-bb.is-loading .sz-bb__group:not(:first-child) { opacity: .55; transition: opacity .15s; }

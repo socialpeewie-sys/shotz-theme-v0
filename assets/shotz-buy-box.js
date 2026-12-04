@@ -213,6 +213,8 @@
 
     /** Mudança vinda de fora (ex.: link com ?variant=, botão fixo) */
     onVariantUpdate = (e) => {
+      // O tema redesenha o botão de compra a cada troca: coloca o preço de novo
+      requestAnimationFrame(() => this.renderButton());
       const id = e.detail && e.detail.resource && e.detail.resource.id;
       if (!id || String(id) === String(this.variant.id)) return;
       const v = this.findById(id);
@@ -274,18 +276,25 @@
       );
       const subPrice = this.plan && v.plans[this.plan] !== undefined ? v.plans[this.plan] : v.price;
       const subPct = this.pct(v.price, subPrice);
-      const each = (price) =>
-        v.shots > 0
-          ? this.unitText(v.shots) + ' · ' + this.fmt(Math.round(price / v.shots)) + ' ' + this.data.eachText
-          : '';
+      const perShot = (price, shots) =>
+        shots > 0 ? this.unitText(shots) + ' · ' + this.fmt(Math.round(price / shots)) + ' por ' + this.data.unitSingular : '';
       this.setText('[data-sub-title]', (this.data.subscribeText || '').replace('[pct]', subPct));
       this.setText('[data-sub-price]', this.fmt(subPrice));
-      this.setText('[data-sub-meta]', each(subPrice));
+      this.setText('[data-sub-meta]', perShot(subPrice, v.shots));
       this.setText('[data-one-price]', this.fmt(v.price));
-      this.setText('[data-one-meta]', each(v.price));
+      this.setText('[data-one-meta]', perShot(v.price, v.shots));
+      const oneCmp = this.querySelector('[data-one-compare]');
+      if (oneCmp) {
+        const ref = this.referenceOf(v);
+        oneCmp.hidden = !(ref > v.price);
+        oneCmp.textContent = this.fmt(ref);
+      }
 
       const planWrap = this.querySelector('[data-plan-wrap]');
-      if (planWrap) planWrap.hidden = this.data.plansOnlyOnSubscription ? !this.subscription : false;
+      if (planWrap) {
+        const many = Number(planWrap.dataset.planCount || 0) > 1;
+        planWrap.hidden = !many || (this.data.plansOnlyOnSubscription && !this.subscription);
+      }
 
       const flag = this.querySelector('[data-sub-flag]');
       if (flag) {
@@ -297,8 +306,6 @@
         subCmp.hidden = subPct <= 0;
         subCmp.textContent = this.fmt(v.price);
       }
-      const note = this.querySelector('[data-sub-note]');
-      if (note) note.hidden = !this.subscription;
       const planSelect = this.querySelector('select[data-kind="plan"]');
       if (planSelect && this.plan) planSelect.value = this.plan;
 
@@ -308,40 +315,96 @@
         sp.disabled = !this.subscription || !this.plan;
       }
 
-      // Quantidade
-      this.querySelectorAll('[data-qty-card]').forEach((card) => {
-        const value = card.dataset.value;
-        const cv = this.find(flavor, value);
+      // Quantidade: preço por shot, economia, frete grátis e "melhor preço"
+      const cards = Array.from(this.querySelectorAll('[data-qty-card]'));
+      const rows = cards.map((card) => {
+        const cv = this.find(flavor, card.dataset.value);
+        if (!cv) return { card, cv: null };
+        const price = this.priceOf(cv);
+        return { card, cv, price, per: cv.shots > 0 ? price / cv.shots : 0, boxes: this.boxesOf(cv) };
+      });
+      const valid = rows.filter((r) => r.cv && r.cv.available && r.per > 0);
+      const base = valid.find((r) => r.boxes === 1) || null;
+      const pers = valid.map((r) => Math.round(r.per));
+      const best = new Set(pers).size > 1 ? valid[pers.indexOf(Math.min(...pers))] : null;
+
+      rows.forEach((r) => {
+        const { card, cv } = r;
         const input = card.querySelector('input');
         card.hidden = !cv;
         if (!cv) return;
-
-        const price = this.priceOf(cv);
-        const ref = this.referenceOf(cv);
-        const pct = this.pct(ref, price);
-
-        input.checked = value === qty;
+        input.checked = card.dataset.value === qty;
         input.disabled = !cv.available;
         card.classList.toggle('is-unavailable', !cv.available);
 
-        this.setText('[data-qty-price]', cv.available ? this.fmt(price) : this.data.soldOutText, card);
-        const cmp = card.querySelector('[data-qty-compare]');
-        if (cmp) {
-          cmp.hidden = !(pct > 0 && cv.available);
-          cmp.textContent = this.fmt(ref);
+        this.setText(
+          '[data-tier-per]',
+          !cv.available ? this.data.soldOutText : r.per > 0 ? (this.data.perShotText || '[preco]').replace('[preco]', this.fmt(Math.round(r.per))) : this.fmt(r.price),
+          card
+        );
+        const save = base && r.boxes > 1 ? base.price * r.boxes - r.price : 0;
+        const saveEl = card.querySelector('[data-tier-save]');
+        if (saveEl) {
+          saveEl.hidden = !(cv.available && save > 0 && this.data.savingsText);
+          saveEl.textContent = (this.data.savingsText || '').replace('[valor]', this.fmt(save));
         }
-        const badge = card.querySelector('[data-badge-save]');
-        if (badge) {
-          badge.hidden = !(pct > 0 && cv.available);
-          badge.textContent = (this.data.saveText || '').replace('[pct]', pct);
+        const shipEl = card.querySelector('[data-tier-ship]');
+        if (shipEl) shipEl.hidden = !(cv.available && this.freeShipping(r.price, cv.shots));
+        const bestEl = card.querySelector('[data-tier-best]');
+        if (bestEl) bestEl.hidden = !(best && best.card === card && bestEl.textContent.trim());
+      });
+
+      const hint = this.querySelector('[data-tier-hint]');
+      if (hint) {
+        const idx = rows.findIndex((r) => r.cv && r.cv.id === v.id);
+        const next = rows.slice(idx + 1).find((r) => r.cv && r.cv.available && r.per > 0);
+        let text = '';
+        if (next && this.data.hintText) {
+          text = this.data.hintText
+            .replace('[qtd]', next.card.dataset.value)
+            .replace('[preco]', this.fmt(Math.round(next.per)));
+        } else if (!next && idx >= 0 && v.shots > 0 && this.data.hintLastText) {
+          text = this.data.hintLastText.replace('[shots]', v.shots);
         }
-        if (cv.shots > 0) {
-          this.setText(
-            '[data-qty-meta]',
-            this.unitText(cv.shots) + ' · ' + this.fmt(Math.round(price / cv.shots)) + '/' + this.data.unitSingular,
-            card
-          );
+        if (hint.textContent !== text) hint.textContent = text;
+      }
+
+      this.renderButton();
+    }
+
+    boxesOf(v) {
+      const qi = this.data.qtyIndex;
+      const n = qi >= 0 ? parseInt(String(v.options[qi]).trim(), 10) : NaN;
+      return Number.isFinite(n) ? n : 1;
+    }
+
+    freeShipping(price, shots) {
+      if (this.data.freeShippingCents > 0) return price >= this.data.freeShippingCents;
+      return this.data.freeShippingMinQty > 0 && shots >= this.data.freeShippingMinQty;
+    }
+
+    /** "Adicionar ao carrinho · R$ 154,80" no botão de compra do tema */
+    renderButton() {
+      if (!this.data.atcShowPrice) return;
+      const v = this.variant;
+      const total = this.priceOf(v);
+      const ref = this.subscription ? v.price : this.referenceOf(v);
+      const html = ' · ' + this.fmt(total) + (ref > total ? ' <s>' + this.fmt(ref) + '</s>' : '');
+      this.section.querySelectorAll('.add-to-cart-button').forEach((btn) => {
+        if (btn.closest('.quick-add, quick-add-component, sticky-add-to-cart')) return;
+        const label = btn.querySelector('.add-to-cart-text__content span span') || btn.querySelector('.add-to-cart-text__content');
+        if (!label) return;
+        let price = label.querySelector('.sz-atc-price');
+        if (btn.disabled || !v.available) {
+          price?.remove();
+          return;
         }
+        if (!price) {
+          price = document.createElement('span');
+          price.className = 'sz-atc-price';
+          label.appendChild(price);
+        }
+        if (price.innerHTML !== html) price.innerHTML = html;
       });
     }
 
