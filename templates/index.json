@@ -143,22 +143,38 @@
           "type": "card",
           "settings": {
             "product": "shot-frutas-amarelas",
-            "variant_sku": "46217103442117",
-            "subtitle": "23g de proteína · 100ml",
-            "button_label": "EXPERIMENTE AGORA",
+            "flavor": "Frutas Tropicais",
+            "title_prefix": "Shotz",
+            "stat_1_value": "23g",
+            "stat_1_label": "Proteína",
+            "stat_2_value": "95",
+            "stat_2_label": "kcal",
+            "stat_3_value": "0g",
+            "stat_3_label": "Gordura",
+            "bottle_fallback": "shotz-bottle-tropical.webp",
+            "card_bg": "#1b2030",
             "accent_color": "#f5b301",
-            "button_text_color": "#111111"
+            "accent_text_color": "#111111",
+            "title_color": "#ffc933"
           }
         },
         "card_PnWyPy": {
           "type": "card",
           "settings": {
-            "product": "shot-frutas-amarelas",
-            "variant_sku": "46217103442117",
-            "subtitle": "23g de proteína · 100ml",
-            "button_label": "EXPERIMENTE AGORA",
+            "product": "shotz-cranberry",
+            "flavor": "Cranberry",
+            "title_prefix": "Shotz",
+            "stat_1_value": "23g",
+            "stat_1_label": "Proteína",
+            "stat_2_value": "95",
+            "stat_2_label": "kcal",
+            "stat_3_value": "0g",
+            "stat_3_label": "Gordura",
+            "bottle_fallback": "shotz-bottle-cranberry.webp",
+            "card_bg": "#4b0f24",
             "accent_color": "#d9186b",
-            "button_text_color": "#ffffff"
+            "accent_text_color": "#ffffff",
+            "title_color": "#ff8ab3"
           }
         }
       },
@@ -168,14 +184,15 @@
       ],
       "name": "Escolha o seu",
       "settings": {
-        "eyebrow_text": "",
-        "heading": "Escolha o seu",
+        "heading": "Escolha",
         "background_color": "#ffffff",
         "text_color": "#111111",
         "secondary_text_color": "#777777",
         "padding_block": 16,
         "padding_inline": 48,
-        "reveal_on_scroll": true
+        "reveal_on_scroll": true,
+        "heading_emphasis": "o seu",
+        "description": "23g de proteína em 100ml, com gosto de suco."
       }
     },
     "shotz_numeros_LEgDf3": {

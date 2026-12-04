@@ -1,8 +1,17 @@
+{%- comment -%}
+  Escolha o seu: cards escuros por sabor, com a garrafa saindo do topo do card,
+  números do shot e botão com o preço que leva à página do produto.
+  Fontes vêm do tema (título: fonte de títulos; resto: fonte do corpo).
+{%- endcomment -%}
+
 {% style %}
   .shotz-choose-{{ section.id }} {
     --cy-bg: {{ section.settings.background_color }};
     --cy-text: {{ section.settings.text_color }};
     --cy-text-secondary: {{ section.settings.secondary_text_color }};
+    {%- if section.settings.heading_emphasis_color != blank and section.settings.heading_emphasis_color.alpha != 0.0 %}
+    --cy-em: {{ section.settings.heading_emphasis_color }};
+    {%- endif %}
     --cy-padding-block: {{ section.settings.padding_block }}px;
     --cy-padding-inline: {{ section.settings.padding_inline }}px;
     background-color: var(--cy-bg);
@@ -25,208 +34,395 @@
 -%}
 
 <div class="shotz-choose shotz-choose-{{ section.id }}" {{ section.shopify_attributes }}>
+  <div class="shotz-choose__wrap">
+    {%- if section.settings.heading != blank or section.settings.heading_emphasis != blank or section.settings.description != blank -%}
+      <div class="shotz-choose__header{{ rv }}">
+        {%- if section.settings.heading != blank or section.settings.heading_emphasis != blank -%}
+          <h2 class="shotz-choose__heading">
+            {{- section.settings.heading | escape -}}
+            {%- if section.settings.heading_emphasis != blank %} <em>{{ section.settings.heading_emphasis | escape }}</em>{%- endif -%}
+          </h2>
+        {%- endif -%}
+        {%- if section.settings.description != blank -%}
+          <p class="shotz-choose__desc">{{ section.settings.description | escape }}</p>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
 
-  {%- if section.settings.eyebrow_text != blank or section.settings.heading != blank -%}
-    <div class="shotz-choose__header{{ rv }}">
-      {%- if section.settings.eyebrow_text != blank -%}
-        <p class="shotz-choose__eyebrow">{{ section.settings.eyebrow_text | escape }}</p>
-      {%- endif -%}
-      {%- if section.settings.heading != blank -%}
-        <h2 class="shotz-choose__heading">{{ section.settings.heading | escape }}</h2>
-      {%- endif -%}
-    </div>
-  {%- endif -%}
+    {%- if section.blocks.size > 0 -%}
+      <div class="shotz-choose__grid"{{ rv_stagger }}>
+        {%- for block in section.blocks -%}
+          {%- liquid
+            assign p = block.settings.product
+            assign flavor = block.settings.flavor
+            if flavor == blank and p != blank
+              assign flavor = p.title | remove: 'SHOTZ' | remove: 'Shotz' | strip
+            endif
 
-  {%- if section.blocks.size > 0 -%}
-    <div class="shotz-choose__grid"{{ rv_stagger }}>
-      {%- for block in section.blocks -%}
-        {%- if block.type == 'card' -%}
-          {%- assign card_product = block.settings.product -%}
-          {%- assign card_variant = nil -%}
-          {%- assign wanted_sku = block.settings.variant_sku | strip -%}
-          {%- if wanted_sku != blank -%}
-            {%- for variant in card_product.variants -%}
-              {%- if variant.sku == wanted_sku -%}
-                {%- assign card_variant = variant -%}
-                {%- break -%}
-              {%- endif -%}
-            {%- endfor -%}
-          {%- endif -%}
-          {%- assign card_image = card_variant.featured_image | default: card_product.featured_image -%}
-          {%- assign card_title = card_product.title -%}
-          {%- if card_variant != nil and card_variant.title != 'Default Title' -%}
-            {%- assign card_title = card_variant.title -%}
-          {%- endif -%}
-          {%- assign card_url = card_product.url -%}
-          {%- if card_variant != nil -%}
-            {%- assign card_url = card_url | append: '?variant=' | append: card_variant.id -%}
-          {%- endif -%}
-          <a
-            href="{{ card_url | default: '#' }}"
+            assign reviews = block.settings.reviews_count
+            if reviews == blank and p != blank
+              assign reviews = p.metafields.reviews.rating_count.value
+            endif
+
+            assign bottle_url = blank
+            if block.settings.bottle_image != blank
+              assign bottle_url = block.settings.bottle_image | image_url: width: 524
+            elsif block.settings.bottle_fallback != 'none'
+              assign bottle_url = block.settings.bottle_fallback | asset_url
+            endif
+
+            assign cta_text = block.settings.button_label
+            if cta_text == blank and p != blank
+              assign cta_text = p.price_min | money
+              if p.price_varies
+                assign cta_text = 'A partir de ' | append: cta_text
+              endif
+            endif
+          -%}
+          <article
             class="shotz-choose__card{{ rv }}"
-            style="--cy-accent: {{ block.settings.accent_color }}; --cy-pill-text: {{ block.settings.button_text_color }};"
+            style="--pc-bg: {{ block.settings.card_bg }}; --acc: {{ block.settings.accent_color }}; --acc-ink: {{ block.settings.accent_text_color }}; --acc-light: {{ block.settings.title_color }};"
             {{ block.shopify_attributes }}
           >
-            <div class="shotz-choose__img-wrap">
-              {%- if card_image != blank -%}
+            <div class="shotz-choose__top">
+              {%- if flavor != blank -%}
+                <span class="shotz-choose__badge">{{ flavor | escape }}</span>
+              {%- endif -%}
+              {%- if reviews != blank and reviews != 0 -%}
+                <p class="shotz-choose__reviews">
+                  <span aria-hidden="true">
+                    {%- for i in (1..5) -%}
+                      <svg viewBox="0 0 24 24" width="13" height="13"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9L12 3Z"/></svg>
+                    {%- endfor -%}
+                  </span>
+                  {{- reviews }} avaliações na loja
+                </p>
+              {%- endif -%}
+            </div>
+
+            <h3 class="shotz-choose__title">
+              {%- if block.settings.title_prefix != blank -%}
+                <small>{{ block.settings.title_prefix | escape }}</small>
+              {%- endif -%}
+              <span>{{ flavor | escape }}</span>
+            </h3>
+
+            {%- if bottle_url != blank -%}
+              <div class="shotz-choose__art">
                 <img
-                  src="{{ card_image | image_url: width: 800 }}"
-                  alt="{{ card_image.alt | escape | default: card_title }}"
-                  class="shotz-choose__img"
-                  width="{{ card_image.width }}"
-                  height="{{ card_image.height }}"
+                  class="shotz-choose__bottle"
+                  src="{{ bottle_url }}"
+                  alt=""
+                  width="400"
+                  height="984"
                   loading="lazy"
                 >
-              {%- else -%}
-                <div class="shotz-choose__img shotz-choose__img--placeholder">
-                  {{- 'product-1' | placeholder_svg_tag: 'placeholder-svg' -}}
-                </div>
-              {%- endif -%}
-            </div>
-
-            <div class="shotz-choose__footer">
-              <div class="shotz-choose__info">
-                <span class="shotz-choose__title">{{ card_title | default: 'Selecione um produto' }}</span>
-                {%- if block.settings.subtitle != blank -%}
-                  <span class="shotz-choose__subtitle">{{ block.settings.subtitle | escape }}</span>
-                {%- endif -%}
               </div>
-              {%- if block.settings.button_label != blank -%}
-                <span class="shotz-choose__pill">{{ block.settings.button_label | escape }}</span>
-              {%- endif -%}
-            </div>
-          </a>
-        {%- endif -%}
-      {%- endfor -%}
-    </div>
-  {%- endif -%}
+            {%- endif -%}
 
+            <ul class="shotz-choose__stats">
+              {%- for i in (1..3) -%}
+                {%- assign sv = 'stat_' | append: i | append: '_value' -%}
+                {%- assign sl = 'stat_' | append: i | append: '_label' -%}
+                {%- if block.settings[sv] != blank -%}
+                  <li><b>{{ block.settings[sv] | escape }}</b><span>{{ block.settings[sl] | escape }}</span></li>
+                {%- endif -%}
+              {%- endfor -%}
+            </ul>
+
+            <a class="shotz-choose__cta" href="{{ p.url | default: '#' }}">
+              <span>{{ cta_text | default: 'Comprar' }}</span>
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+              {%- if p != blank -%}<span class="visually-hidden"> · comprar {{ p.title | escape }}</span>{%- endif -%}
+            </a>
+          </article>
+        {%- endfor -%}
+      </div>
+    {%- endif -%}
+  </div>
 </div>
 
 {% stylesheet %}
-  .shotz-choose__header {
-    text-align: center;
-    margin-bottom: 44px;
+  .shotz-choose {
+    --cy-ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+    --cy-radius: clamp(20px, 2vw, 28px);
   }
 
-  .shotz-choose__eyebrow {
-    font-size: 13px;
-    font-weight: 700;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: #D9186B;
-    margin: 0 0 10px;
-  }
-
-  .shotz-choose__heading {
-    font-size: 38px;
-    margin: 0;
-    color: var(--cy-text);
-  }
-
-  .shotz-choose__grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 28px;
-    max-width: 1000px;
+  .shotz-choose__wrap {
+    max-width: 1400px;
     margin: 0 auto;
   }
 
-  .shotz-choose__card {
-    display: flex;
-    flex-direction: column;
-    background: #fff;
-    border: 2px solid var(--cy-text);
-    border-radius: 20px;
-    overflow: hidden;
-    text-decoration: none;
-    transition: border-color 0.2s ease;
-  }
-
-  .shotz-choose__card:hover {
-    border-color: var(--cy-accent);
-  }
-
-  .shotz-choose__img-wrap {
-    width: 100%;
-  }
-
-  .shotz-choose__img {
-    width: 100%;
-    aspect-ratio: 1;
-    object-fit: cover;
-    display: block;
-  }
-
-  .shotz-choose__img--placeholder {
-    background: #f0f0f0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-
-  .shotz-choose__img--placeholder .placeholder-svg {
-    width: 50%;
-    height: 50%;
-    opacity: 0.3;
-  }
-
-  .shotz-choose__footer {
-    border-top: 2px solid var(--cy-text);
-    padding: 20px 24px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
+  /* Cabeçalho */
+  .shotz-choose__header {
+    display: grid;
     gap: 16px;
+    align-items: end;
   }
 
-  .shotz-choose__info {
-    display: flex;
-    flex-direction: column;
-    min-width: 0;
-  }
-
-  .shotz-choose__title {
-    font-size: 20px;
+  .shotz-choose__heading {
+    margin: 0;
+    font-family: var(--font-heading--family);
     font-weight: 700;
+    font-size: clamp(37px, 6.4vw, 102px);
+    line-height: 0.9;
+    letter-spacing: -0.025em;
+    text-transform: uppercase;
+    text-wrap: balance;
     color: var(--cy-text);
   }
 
-  .shotz-choose__subtitle {
-    font-size: 14px;
-    font-weight: 600;
+  .shotz-choose__heading em {
+    font-family: var(--font-body--family);
+    font-style: italic;
+    font-weight: 300;
+    font-size: 1.06em;
+    letter-spacing: -0.02em;
+    text-transform: none;
+    color: var(--cy-em, inherit);
+  }
+
+  .shotz-choose__desc {
+    margin: 0;
+    max-width: 34ch;
+    font-family: var(--font-body--family);
+    font-size: 17px;
     color: var(--cy-text-secondary);
   }
 
-  .shotz-choose__pill {
-    flex: 0 0 auto;
-    background: var(--cy-accent);
-    color: var(--cy-pill-text);
-    padding: 10px 18px;
-    border-radius: 999px;
-    font-weight: 900;
-    font-size: 14px;
-    white-space: nowrap;
+  @media screen and (min-width: 900px) {
+    .shotz-choose__header {
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 48px;
+    }
+
+    .shotz-choose__desc {
+      text-align: right;
+      padding-bottom: 0.6em;
+    }
   }
 
-  @media screen and (max-width: 749px) {
+  /* Grade */
+  .shotz-choose__grid {
+    display: grid;
+    gap: 72px 16px;
+    margin-top: clamp(72px, 8vw, 112px);
+  }
+
+  @media screen and (min-width: 750px) {
     .shotz-choose__grid {
-      grid-template-columns: 1fr;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  /* Card */
+  .shotz-choose__card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-height: clamp(440px, 46vw, 620px);
+    padding: clamp(22px, 2.6vw, 36px);
+    border-radius: var(--cy-radius);
+    color: #fff;
+    font-family: var(--font-body--family);
+    background:
+      radial-gradient(90% 70% at 88% 8%, color-mix(in srgb, var(--acc) 38%, transparent), transparent 62%),
+      var(--pc-bg);
+    isolation: isolate;
+  }
+
+  .shotz-choose__card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    background: radial-gradient(70% 60% at 80% 20%, color-mix(in srgb, var(--acc) 46%, transparent), transparent 70%);
+    opacity: 0;
+    transition: opacity 500ms ease;
+  }
+
+  .shotz-choose__top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 16px;
+    max-width: 58%;
+  }
+
+  .shotz-choose__badge {
+    font-weight: 600;
+    font-size: 11.5px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 6px 11px;
+    border-radius: 999px;
+    background: var(--acc);
+    color: var(--acc-ink);
+  }
+
+  .shotz-choose__reviews {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 8px;
+    margin: 0;
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.8);
+  }
+
+  .shotz-choose__reviews span {
+    display: flex;
+    color: #f5b301;
+  }
+
+  .shotz-choose__reviews svg {
+    fill: currentColor;
+  }
+
+  .shotz-choose__title {
+    margin: 20px 0 0;
+    max-width: 60%;
+    font-family: var(--font-heading--family);
+    font-size: clamp(27px, 3.7vw, 58px);
+    font-weight: 800;
+    line-height: 0.86;
+    letter-spacing: -0.025em;
+    text-transform: uppercase;
+    color: #fff;
+  }
+
+  .shotz-choose__title small {
+    display: block;
+    margin-bottom: 0.2em;
+    font-family: var(--font-body--family);
+    font-style: italic;
+    font-weight: 300;
+    font-size: 0.42em;
+    line-height: 1;
+    letter-spacing: -0.01em;
+    text-transform: none;
+    color: rgba(255, 255, 255, 0.86);
+  }
+
+  .shotz-choose__title span {
+    display: block;
+    color: var(--acc-light);
+  }
+
+  .shotz-choose__art {
+    position: absolute;
+    top: clamp(-64px, -5vw, -36px);
+    right: clamp(10px, 3.4vw, 52px);
+    width: clamp(128px, 19vw, 262px);
+    pointer-events: none;
+  }
+
+  .shotz-choose__bottle {
+    display: block;
+    width: 100%;
+    height: auto;
+    transform: rotate(8deg);
+    transform-origin: 50% 80%;
+    filter: drop-shadow(0 28px 28px rgba(0, 0, 0, 0.42));
+    transition: transform 700ms var(--cy-ease-out);
+  }
+
+  .shotz-choose__stats {
+    z-index: 1;
+    display: flex;
+    gap: clamp(18px, 3vw, 40px);
+    margin: auto 0 0;
+    padding: 40px 0 0;
+    list-style: none;
+  }
+
+  .shotz-choose__stats b {
+    display: block;
+    font-family: var(--font-heading--family);
+    font-size: clamp(24px, 2.56vw, 35px);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1;
+  }
+
+  .shotz-choose__stats span {
+    font-weight: 600;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.7);
+  }
+
+  .shotz-choose__cta {
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    min-height: 60px;
+    margin-top: 24px;
+    padding-inline: 24px 20px;
+    border-radius: 999px;
+    background: var(--acc);
+    color: var(--acc-ink);
+    font-weight: 600;
+    font-size: 16px;
+    text-decoration: none;
+    transition: transform 160ms var(--cy-ease-out);
+  }
+
+  /* O card inteiro é clicável pelo link do botão */
+  .shotz-choose__cta::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: var(--cy-radius);
+  }
+
+  .shotz-choose__cta:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 3px;
+  }
+
+  .shotz-choose__cta svg {
+    flex: none;
+    transition: transform 300ms var(--cy-ease-out);
+  }
+
+  .shotz-choose__card:active .shotz-choose__cta {
+    transform: scale(0.98);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .shotz-choose__card:hover::before {
+      opacity: 1;
     }
 
-    .shotz-choose__heading {
-      font-size: 28px;
+    .shotz-choose__card:hover .shotz-choose__bottle {
+      transform: rotate(3deg) translateY(-12px) scale(1.03);
     }
-    .shotz-choose__footer {
-      flex-direction: column;
-      align-items: stretch;
-      gap: 14px;
-      padding: 18px 20px 20px;
+
+    .shotz-choose__card:hover .shotz-choose__cta svg {
+      transform: translateX(5px);
     }
-    .shotz-choose__pill {
-      text-align: center;
-      white-space: normal;
-      padding: 12px 18px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .shotz-choose__bottle,
+    .shotz-choose__cta,
+    .shotz-choose__cta svg {
+      transition-property: opacity !important;
+    }
+
+    .shotz-choose__card:hover .shotz-choose__bottle,
+    .shotz-choose__card:hover .shotz-choose__cta svg,
+    .shotz-choose__card:active .shotz-choose__cta {
+      transform: none;
+    }
+
+    .shotz-choose__bottle {
+      transform: rotate(8deg) !important;
     }
   }
 {% endstylesheet %}
@@ -236,7 +432,7 @@
   "name": "Escolha o seu",
   "tag": "section",
   "class": "shotz-choose-yours-section",
-  "max_blocks": 2,
+  "max_blocks": 4,
   "settings": [
     {
       "type": "header",
@@ -244,15 +440,22 @@
     },
     {
       "type": "text",
-      "id": "eyebrow_text",
-      "label": "Eyebrow",
-      "default": "DOIS SABORES"
+      "id": "heading",
+      "label": "Título",
+      "default": "Escolha"
     },
     {
       "type": "text",
-      "id": "heading",
-      "label": "Título",
-      "default": "Escolha o seu"
+      "id": "heading_emphasis",
+      "label": "Título: destaque em itálico",
+      "info": "Aparece logo depois do título, em itálico leve.",
+      "default": "o seu"
+    },
+    {
+      "type": "text",
+      "id": "description",
+      "label": "Texto ao lado do título",
+      "default": "23g de proteína em 100ml, com gosto de suco."
     },
     {
       "type": "header",
@@ -267,13 +470,19 @@
     {
       "type": "color",
       "id": "text_color",
-      "label": "Texto principal / bordas",
+      "label": "Título",
       "default": "#111111"
     },
     {
       "type": "color",
+      "id": "heading_emphasis_color",
+      "label": "Destaque do título",
+      "info": "Deixe vazio para usar a mesma cor do título."
+    },
+    {
+      "type": "color",
       "id": "secondary_text_color",
-      "label": "Texto secundário",
+      "label": "Texto ao lado do título",
       "default": "#777777"
     },
     {
@@ -315,42 +524,126 @@
   "blocks": [
     {
       "type": "card",
-      "name": "Card de produto",
+      "name": "Card de sabor",
       "settings": [
         {
           "type": "product",
           "id": "product",
-          "label": "Produto"
+          "label": "Produto",
+          "info": "O botão leva à página deste produto e mostra o preço dele."
         },
         {
           "type": "text",
-          "id": "variant_sku",
-          "label": "SKU da variante (opcional)",
-          "info": "Se preenchido, usa a imagem e o link dessa variante específica em vez da imagem padrão do produto."
+          "id": "flavor",
+          "label": "Sabor",
+          "info": "Usado na etiqueta e no título. Vazio: usa o nome do produto."
         },
         {
           "type": "text",
-          "id": "subtitle",
-          "label": "Linha secundária",
-          "default": "21g de proteína · 100ml"
+          "id": "title_prefix",
+          "label": "Texto acima do sabor",
+          "default": "Shotz"
+        },
+        {
+          "type": "number",
+          "id": "reviews_count",
+          "label": "Número de avaliações",
+          "info": "Vazio: usa as avaliações do produto, se houver. Sem avaliações, a linha não aparece."
         },
         {
           "type": "text",
           "id": "button_label",
           "label": "Texto do botão",
-          "default": "EXPERIMENTE AGORA"
+          "info": "Vazio: mostra o preço do produto (\"A partir de\" quando o preço varia)."
+        },
+        {
+          "type": "header",
+          "content": "Garrafa"
+        },
+        {
+          "type": "image_picker",
+          "id": "bottle_image",
+          "label": "Imagem da garrafa",
+          "info": "PNG ou WebP com fundo transparente."
+        },
+        {
+          "type": "select",
+          "id": "bottle_fallback",
+          "label": "Garrafa padrão (sem imagem acima)",
+          "options": [
+            { "value": "shotz-bottle-tropical.webp", "label": "Frutas Tropicais" },
+            { "value": "shotz-bottle-cranberry.webp", "label": "Cranberry" },
+            { "value": "none", "label": "Nenhuma" }
+          ],
+          "default": "shotz-bottle-tropical.webp"
+        },
+        {
+          "type": "header",
+          "content": "Números"
+        },
+        {
+          "type": "text",
+          "id": "stat_1_value",
+          "label": "Número 1",
+          "default": "23g"
+        },
+        {
+          "type": "text",
+          "id": "stat_1_label",
+          "label": "Legenda 1",
+          "default": "Proteína"
+        },
+        {
+          "type": "text",
+          "id": "stat_2_value",
+          "label": "Número 2",
+          "default": "95"
+        },
+        {
+          "type": "text",
+          "id": "stat_2_label",
+          "label": "Legenda 2",
+          "default": "kcal"
+        },
+        {
+          "type": "text",
+          "id": "stat_3_value",
+          "label": "Número 3",
+          "default": "0g"
+        },
+        {
+          "type": "text",
+          "id": "stat_3_label",
+          "label": "Legenda 3",
+          "default": "Gordura"
+        },
+        {
+          "type": "header",
+          "content": "Cores do card"
+        },
+        {
+          "type": "color",
+          "id": "card_bg",
+          "label": "Fundo do card",
+          "default": "#1B2030"
         },
         {
           "type": "color",
           "id": "accent_color",
-          "label": "Cor de destaque (borda no hover / fundo do botão)",
+          "label": "Destaque (etiqueta, botão e brilho)",
           "default": "#F5B301"
         },
         {
           "type": "color",
-          "id": "button_text_color",
-          "label": "Cor do texto do botão",
+          "id": "accent_text_color",
+          "label": "Texto sobre o destaque",
           "default": "#111111"
+        },
+        {
+          "type": "color",
+          "id": "title_color",
+          "label": "Nome do sabor",
+          "default": "#FFC933"
         }
       ]
     }
@@ -362,15 +655,23 @@
         {
           "type": "card",
           "settings": {
+            "flavor": "Frutas Tropicais",
+            "bottle_fallback": "shotz-bottle-tropical.webp",
+            "card_bg": "#1B2030",
             "accent_color": "#F5B301",
-            "button_text_color": "#111111"
+            "accent_text_color": "#111111",
+            "title_color": "#FFC933"
           }
         },
         {
           "type": "card",
           "settings": {
+            "flavor": "Cranberry",
+            "bottle_fallback": "shotz-bottle-cranberry.webp",
+            "card_bg": "#4B0F24",
             "accent_color": "#D9186B",
-            "button_text_color": "#ffffff"
+            "accent_text_color": "#FFFFFF",
+            "title_color": "#FF8AB3"
           }
         }
       ]
