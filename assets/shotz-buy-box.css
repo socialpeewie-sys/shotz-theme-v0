@@ -1,386 +1,125 @@
 /* ─────────────────────────────────────────────────────────────────
    Shotz — Buy box da PDP (blocks/shotz-buy-box.liquid)
-   Quantidade (cards lado a lado com preço por shot) → Sabor (fotos)
-   → Frequência (assinatura x compra única). Cores vêm do bloco (--sz-*).
+   Visual copiado do site SHOTZ v2 (github.com/thiagolazarin/shotz-v2,
+   src/css/style.css: .bb__group, .tiers/.tier, .flv-row/.flv, .plan),
+   limitado ao seletor com o prefixo .sz-v2.
    ───────────────────────────────────────────────────────────────── */
-.sz-bb {
-  --sz-radius: 16px;
-  --sz-ease-out: cubic-bezier(0.23, 1, 0.32, 1);
-  --sz-line: color-mix(in srgb, var(--sz-text) 14%, transparent);
-  display: flex;
-  flex-direction: column;
-  gap: 28px;
-  width: 100%;
-  container-type: inline-size;
-  color: var(--sz-text);
-  font-family: var(--font-body--family);
-  -webkit-tap-highlight-color: transparent;
-}
-.sz-bb *,
-.sz-bb *::before,
-.sz-bb *::after { box-sizing: border-box; }
-
-.sz-bb__group {
-  margin: 0;
-  padding: 0;
-  border: 0;
-  min-width: 0;
-}
-
-/* Títulos: rótulo pequeno em caixa alta */
-.sz-bb__heading {
-  display: block;
-  float: left; /* faz o <legend> se comportar como bloco normal no Safari */
-  width: 100%;
-  margin: 0 0 12px;
-  padding: 0;
-  font-weight: 600;
-  font-size: 11.5px;
-  line-height: 1.3;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--sz-muted);
-}
-.sz-bb__heading + * { clear: both; }
-.sz-bb__heading-sep { margin-right: 0.3em; }
-.sz-bb__heading-value { font-weight: 500; color: var(--sz-text); }
-
-/* Inputs nativos ficam acessíveis (teclado/leitor de tela), mas invisíveis */
-.sz-bb__input {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  margin: 0;
-  opacity: 0;
-  pointer-events: none;
-}
-
-/* ── Card base ─────────────────────────────────────────────── */
-.sz-bb__tier,
-.sz-bb__flavor,
-.sz-bb__plan-card {
-  position: relative;
-  min-width: 0;
-  border-radius: var(--sz-radius);
-  background: var(--sz-card-bg);
-  box-shadow: inset 0 0 0 1px var(--sz-line);
-  cursor: pointer;
-  user-select: none;
-  transition: box-shadow 200ms ease, background-color 200ms ease, transform 160ms var(--sz-ease-out);
-}
-
-.sz-bb__tier:active,
-.sz-bb__flavor:active { transform: scale(0.98); }
-.sz-bb__plan-card:active { transform: scale(0.99); }
-
-.sz-bb__tier:has(.sz-bb__input:checked),
-.sz-bb__flavor:has(.sz-bb__input:checked),
-.sz-bb__plan-card:has(.sz-bb__input:checked) {
-  background: var(--sz-card-bg-selected);
-  box-shadow: inset 0 0 0 2px var(--sz-text);
-}
-
-.sz-bb__tier:has(.sz-bb__input:focus-visible),
-.sz-bb__flavor:has(.sz-bb__input:focus-visible),
-.sz-bb__plan-card:has(.sz-bb__input:focus-visible) {
-  outline: 2px solid var(--sz-accent);
-  outline-offset: 3px;
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .sz-bb__tier:not(:has(.sz-bb__input:checked)):hover,
-  .sz-bb__flavor:not(:has(.sz-bb__input:checked)):not(.is-unavailable):hover,
-  .sz-bb__plan-card:not(:has(.sz-bb__input:checked)):hover {
-    box-shadow: inset 0 0 0 1px var(--sz-text);
-  }
-}
-
-/* ── Quantidade ────────────────────────────────────────────── */
-.sz-bb__tiers {
-  display: grid;
-  grid-template-columns: repeat(var(--sz-cols, 3), minmax(0, 1fr));
-  gap: 8px;
-  padding-top: 10px; /* espaço para o selo "Melhor preço" */
-}
-
-.sz-bb__tier {
-  display: grid;
-  align-content: start;
-  gap: 2px;
-  padding: 18px 12px 14px;
-}
-
-.sz-bb__tier.is-unavailable { opacity: 0.5; cursor: not-allowed; }
-
-.sz-bb__tier-badge {
-  position: absolute;
-  top: -10px;
-  left: 10px;
-  padding: 3px 8px;
-  border-radius: 999px;
-  background: var(--sz-accent);
-  color: var(--sz-accent-contrast);
-  font-weight: 600;
-  font-size: 10px;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  white-space: nowrap;
-}
-.sz-bb__tier-badge[hidden] { display: none; }
-
-.sz-bb__tier-name {
-  font-family: var(--font-heading--family);
-  font-size: clamp(15px, 1.44vw, 19px);
-  font-weight: 700;
-  line-height: 1;
-  letter-spacing: -0.01em;
-  text-transform: uppercase;
-}
-
-.sz-bb__tier-per {
-  font-size: 13px;
-  color: var(--sz-muted);
-  font-variant-numeric: tabular-nums;
-}
-
-.sz-bb__tier-chips {
-  display: grid;
-  gap: 2px;
-  margin-top: 8px;
-}
-.sz-bb__tier-chips:not(:has(.sz-bb__tier-chip:not([hidden]))) { display: none; }
-
-.sz-bb__tier-chip {
-  font-size: 12px;
-  font-weight: 600;
-  line-height: 1.3;
-  color: var(--sz-save-text);
-}
-.sz-bb__tier-chip[hidden] { display: none; }
-
-.sz-bb__hint {
-  margin: 12px 0 0;
-  font-size: 13.5px;
-  color: var(--sz-muted);
-}
-.sz-bb__hint:empty { display: none; }
-
-/* ── Sabor ─────────────────────────────────────────────────── */
-.sz-bb__flavors {
-  display: grid;
-  grid-template-columns: repeat(var(--sz-cols, 3), minmax(0, 1fr));
-  gap: 8px;
-}
-
-.sz-bb__flavor {
-  display: grid;
-  gap: 8px;
-  padding: 6px 6px 10px;
-  text-align: center;
-}
-
-.sz-bb__flavor-media {
-  display: block;
-  overflow: hidden;
-  aspect-ratio: 1;
-  border-radius: 11px;
-  background: color-mix(in srgb, var(--sz-text) 8%, transparent);
-}
-
-.sz-bb__flavor-media img {
+.sz-v2 {
+  --bone: #f1eee7;
+  --bone-2: #e6e1d6;
+  --paper: #faf8f3;
+  --white: #ffffff;
+  --ink: #0b0d12;
+  --ink-2: #5a5f6b;
+  --line: rgba(11, 13, 18, .14);
+  --blue-btn: #0077c8;
+  --green: #135c33;
+  --display: "Outfit", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  --body: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --label: var(--body);
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --r: 16px;
   display: block;
   width: 100%;
-  height: 100%;
-  object-fit: cover;
+  color: var(--ink);
+  font-family: var(--body);
+  font-size: 16px;
+  line-height: 1.55;
+  letter-spacing: -.005em;
+  -webkit-font-smoothing: antialiased;
 }
+/* Base do v2 que estes componentes usam */
+.sz-v2 *, .sz-v2 *::before, .sz-v2 *::after { box-sizing: border-box; }
+.sz-v2 img { display: block; max-width: 100%; height: auto; }
+.sz-v2 p { margin: 0; }
+.sz-v2 fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+.sz-v2 legend { padding: 0; float: left; } /* float: o legend vira bloco normal no Safari */
+.sz-v2 legend + * { clear: both; }
+.sz-v2 input { font: inherit; color: inherit; }
+.sz-v2 s { text-decoration-thickness: 1px; }
+.sz-v2 [hidden] { display: none !important; }
+.sz-v2 > .bb__group:first-child { margin-top: 0; }
 
-.sz-bb__flavor-name {
-  display: grid;
-  font-size: 13px;
-  font-weight: 500;
-  line-height: 1.25;
-}
+.sz-v2 .bb__group { margin-top: 28px; }
+.sz-v2 .bb__rule, .sz-v2 .bb__legend { display: block; width: 100%; margin-bottom: 12px; font-family: var(--label); font-weight: 600; font-size: 11.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-2); }
+.sz-v2 .bb__legend b { font-weight: 500; color: var(--ink); }
+@media (hover: hover) and (pointer: fine) { .sz-v2 .bb__reviews:hover { text-decoration: underline; text-underline-offset: 3px; } }
 
-.sz-bb__flavor-name small {
-  font-weight: 600;
-  font-size: 10px;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: #a3361f;
-}
+/* Faixas de quantidade: três cartões, o marcado ganha contorno escuro */
+.sz-v2 .tiers { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; padding-top: 10px; }
+.sz-v2 .tiers__track, .sz-v2 .tier__dot { display: none; }
+.sz-v2 .tier { position: relative; display: grid; align-content: start; gap: 2px; min-width: 0; padding: 18px 12px 14px; border-radius: var(--r); background: var(--paper); box-shadow: inset 0 0 0 1px var(--line); cursor: pointer; transition: box-shadow 200ms ease, background-color 200ms ease, transform 160ms var(--ease-out); }
+.sz-v2 .tier:active { transform: scale(.98); }
+.sz-v2 .tier:has(.tier__input:checked) { background: var(--white); box-shadow: inset 0 0 0 2px var(--ink); }
+.sz-v2 .tier:has(.tier__input:focus-visible) { outline: 2px solid var(--blue-btn); outline-offset: 3px; }
+.sz-v2 .tier__input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.sz-v2 .tier__badge { position: absolute; top: -10px; left: 10px; padding: 3px 8px; border-radius: 999px; background: var(--blue-btn); color: #fff; font-family: var(--label); font-weight: 600; font-size: 10px; letter-spacing: .06em; text-transform: uppercase; white-space: nowrap; }
+.sz-v2 .tier__name { font-family: var(--display); font-size: clamp(15px, 1.44vw, 19px); font-weight: 700; line-height: 1; text-transform: uppercase; letter-spacing: -.01em; }
+.sz-v2 .tier__per { font-size: 13px; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.sz-v2 .tier__chips { display: grid; gap: 2px; margin-top: 8px; }
+.sz-v2 .tier__chips span { font-size: 12px; font-weight: 600; color: var(--green); line-height: 1.3; }
+.sz-v2 .tiers__hint { margin-top: 12px; font-size: 13.5px; color: var(--ink-2); }
+@media (hover: hover) and (pointer: fine) { .sz-v2 .tier:hover { box-shadow: inset 0 0 0 1px var(--ink); }.sz-v2 .tier:has(.tier__input:checked):hover { box-shadow: inset 0 0 0 2px var(--ink); } }
 
-.sz-bb__flavor-name .sz-bb__flavor-sub {
-  font-weight: 400;
-  font-size: 11px;
-  letter-spacing: 0;
-  text-transform: none;
-  color: var(--sz-muted);
-}
+/* Sabores */
+.sz-v2 .flv-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.sz-v2 .flv { display: grid; gap: 8px; padding: 6px 6px 10px; border-radius: var(--r); background: var(--paper); box-shadow: inset 0 0 0 1px var(--line); text-align: center; font-size: 13px; font-weight: 500; line-height: 1.25; text-decoration: none; min-width: 0; transition: box-shadow 200ms ease, transform 160ms var(--ease-out); }
+.sz-v2 .flv:active { transform: scale(.98); }
+.sz-v2 .flv img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 11px; background: var(--bone-2); }
+.sz-v2 .flv span { display: grid; }
+.sz-v2 .flv small { font-family: var(--label); font-weight: 600; font-size: 10px; color: #a3361f; text-transform: uppercase; letter-spacing: .06em; }
+.sz-v2 .flv[aria-current="true"] { background: var(--white); box-shadow: inset 0 0 0 2px var(--ink); }
+.sz-v2 .flv--off { opacity: .55; pointer-events: none; }
+.sz-v2 .flv--off img { filter: grayscale(.7); }
+@media (hover: hover) and (pointer: fine) { .sz-v2 .flv:not([aria-current="true"]):hover { box-shadow: inset 0 0 0 1px var(--ink); } }
 
-.sz-bb__flavor.is-unavailable {
-  opacity: 0.55;
-  cursor: not-allowed;
-}
-.sz-bb__flavor.is-unavailable img { filter: grayscale(0.7); }
+/* Frequência */
+.sz-v2 .plan { display: block; cursor: pointer; }
+.sz-v2 .plan + .plan { margin-top: 8px; }
+.sz-v2 .plan__input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.sz-v2 .plan__card { display: block; padding: 16px 18px; border-radius: var(--r); background: var(--paper); box-shadow: inset 0 0 0 1px var(--line); transition: box-shadow 200ms ease, background-color 200ms ease, transform 160ms var(--ease-out); }
+.sz-v2 .plan:active .plan__card { transform: scale(.99); }
+.sz-v2 .plan__top { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; }
+.sz-v2 .plan__radio { position: relative; width: 20px; height: 20px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px #9a9ea9; flex: none; transition: box-shadow 200ms ease; }
+.sz-v2 .plan__radio::after { content: ""; position: absolute; inset: 6px; border-radius: 50%; background: var(--bone); transform: scale(.4); opacity: 0; transition: transform 200ms var(--ease-out), opacity 200ms ease; }
+.sz-v2 .plan__name { font-weight: 600; letter-spacing: -.01em; }
+.sz-v2 .plan__badge { padding: 3px 8px; border-radius: 999px; background: var(--blue-btn); color: #fff; font-family: var(--label); font-weight: 600; font-size: 10px; letter-spacing: .06em; text-transform: uppercase; }
+.sz-v2 .plan__price { margin-left: auto; font-weight: 600; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.sz-v2 .plan__price s { margin-left: 4px; font-weight: 400; color: var(--ink-2); }
+.sz-v2 .plan__meta { display: block; margin: 4px 0 0 30px; font-size: 13.5px; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.sz-v2 .plan__note { display: none; margin: 12px 0 0 30px; padding-top: 12px; border-top: 1px solid var(--line); font-size: 13.5px; color: var(--ink-2); }
+.sz-v2 .plan__input:checked + .plan__card { background: var(--white); box-shadow: inset 0 0 0 2px var(--ink); }
+.sz-v2 .plan__input:checked + .plan__card .plan__radio { box-shadow: inset 0 0 0 10px var(--ink); }
+.sz-v2 .plan__input:checked + .plan__card .plan__radio::after { transform: none; opacity: 1; }
+.sz-v2 .plan__input:checked + .plan__card .plan__note { display: block; }
+.sz-v2 .plan__input:focus-visible + .plan__card { outline: 2px solid var(--blue-btn); outline-offset: 3px; }
+@media (hover: hover) and (pointer: fine) { .sz-v2 .plan__input:not(:checked) + .plan__card:hover { box-shadow: inset 0 0 0 1px var(--ink); } }
 
-/* ── Frequência ────────────────────────────────────────────── */
-.sz-bb__plans {
-  display: grid;
-  gap: 8px;
-}
+/* Shopify: o sabor é um radio (no v2 era link com aria-current) */
+.sz-v2 .flv { cursor: pointer; position: relative; }
+.sz-v2 .flv__input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.sz-v2 .flv:has(.flv__input:checked) { background: var(--white); box-shadow: inset 0 0 0 2px var(--ink); }
+.sz-v2 .flv:has(.flv__input:focus-visible) { outline: 2px solid var(--blue-btn); outline-offset: 3px; }
+@media (hover: hover) and (pointer: fine) { .sz-v2 .flv:has(.flv__input:checked):hover { box-shadow: inset 0 0 0 2px var(--ink); } }
+.sz-v2 .tier.is-unavailable { opacity: .5; cursor: not-allowed; }
+.sz-v2 .tier__chips:not(:has(span:not([hidden]))) { display: none; }
+.sz-v2 .tiers__hint:empty { display: none; }
+.sz-v2 .plan__meta:empty { display: none; }
 
-.sz-bb__plan-card {
-  display: block;
-  padding: 16px 18px;
-}
+/* Seletor de plano de entrega (só aparece com mais de um plano) */
+.sz-v2 .sz-plan { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-top: 12px; font-size: 14px; }
+.sz-v2 .sz-plan label { font-weight: 600; }
+.sz-v2 .sz-plan select { flex: 1 1 200px; min-height: 44px; padding: 10px 14px; border: 0; border-radius: var(--r); background: var(--paper); box-shadow: inset 0 0 0 1px var(--line); font: inherit; color: inherit; }
 
-.sz-bb__plan-top {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px 10px;
-}
-
-.sz-bb__radio {
-  flex: none;
-  position: relative;
-  width: 20px;
-  height: 20px;
-  border-radius: 50%;
-  box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--sz-text) 45%, transparent);
-  transition: box-shadow 200ms ease;
-}
-.sz-bb__radio::after {
-  content: '';
-  position: absolute;
-  inset: 6px;
-  border-radius: 50%;
-  background: var(--sz-card-bg-selected);
-  transform: scale(0.4);
-  opacity: 0;
-  transition: transform 200ms var(--sz-ease-out), opacity 200ms ease;
-}
-.sz-bb__input:checked + .sz-bb__plan-top .sz-bb__radio { box-shadow: inset 0 0 0 10px var(--sz-text); }
-.sz-bb__input:checked + .sz-bb__plan-top .sz-bb__radio::after { transform: none; opacity: 1; }
-
-.sz-bb__plan-name {
-  font-weight: 600;
-  letter-spacing: -0.01em;
-}
-
-.sz-bb__plan-badge {
-  padding: 3px 8px;
-  border-radius: 999px;
-  background: var(--sz-accent);
-  color: var(--sz-accent-contrast);
-  font-weight: 600;
-  font-size: 10px;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-}
-.sz-bb__plan-badge[hidden] { display: none; }
-
-.sz-bb__plan-price {
-  margin-left: auto;
-  font-weight: 600;
-  white-space: nowrap;
-  font-variant-numeric: tabular-nums;
-}
-.sz-bb__plan-price s {
-  margin-left: 4px;
-  font-weight: 400;
-  color: var(--sz-muted);
-}
-.sz-bb__plan-price s[hidden] { display: none; }
-
-.sz-bb__plan-meta {
-  display: block;
-  margin: 4px 0 0 30px;
-  font-size: 13.5px;
-  color: var(--sz-muted);
-  font-variant-numeric: tabular-nums;
-}
-.sz-bb__plan-meta:empty { display: none; }
-
-.sz-bb__plan-note {
-  display: none;
-  margin: 12px 0 0 30px;
-  padding-top: 12px;
-  border-top: 1px solid var(--sz-line);
-  font-size: 13.5px;
-  color: var(--sz-muted);
-}
-.sz-bb__plan-card:has(.sz-bb__input:checked) .sz-bb__plan-note { display: block; }
-
-/* Seletor de plano de entrega (só com mais de um plano) */
-.sz-bb__plan {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px 12px;
-  margin-top: 12px;
-}
-.sz-bb__plan[hidden] { display: none; }
-.sz-bb__plan-label {
-  font-size: 13.5px;
-  font-weight: 600;
-}
-.sz-bb__plan-select {
-  position: relative;
-  flex: 1 1 200px;
-}
-.sz-bb__plan-select select {
-  width: 100%;
-  min-height: 44px;
-  padding: 10px 36px 10px 14px;
-  border: 0;
-  border-radius: 12px;
-  background: var(--sz-card-bg);
-  box-shadow: inset 0 0 0 1px var(--sz-line);
-  color: inherit;
-  font: inherit;
-  font-size: 14px;
-  appearance: none;
-  cursor: pointer;
-}
-.sz-bb__plan-select::after {
-  content: '';
-  position: absolute;
-  top: 50%;
-  right: 16px;
-  width: 7px;
-  height: 7px;
-  border-right: 1.5px solid currentColor;
-  border-bottom: 1.5px solid currentColor;
-  transform: translateY(-70%) rotate(45deg);
-  pointer-events: none;
-}
+/* Carregando outro sabor */
+.sz-v2.is-loading { pointer-events: none; }
+.sz-v2.is-loading .bb__group { opacity: .55; transition: opacity .15s; }
 
 /* Preço no botão de compra (preenchido pelo JS) */
 .sz-atc-price { font-variant-numeric: tabular-nums; }
-.sz-atc-price s { margin-left: 4px; font-weight: 400; opacity: 0.75; }
-
-/* ── Telas estreitas ───────────────────────────────────────── */
-@container (max-width: 360px) {
-  .sz-bb__tier { padding: 18px 10px 12px; }
-  .sz-bb__tier-chip { font-size: 11px; }
-  .sz-bb__plan-card { padding: 14px; }
-  .sz-bb__plan-meta,
-  .sz-bb__plan-note { margin-left: 0; }
-}
-
-/* Carregando outro sabor */
-.sz-bb.is-loading { pointer-events: none; }
-.sz-bb.is-loading .sz-bb__group { opacity: 0.55; transition: opacity 0.15s; }
+.sz-atc-price s { opacity: .7; font-weight: 400; margin-left: 4px; text-decoration-thickness: 1px; }
 
 @media (prefers-reduced-motion: reduce) {
-  .sz-bb__tier,
-  .sz-bb__flavor,
-  .sz-bb__plan-card,
-  .sz-bb__radio::after {
-    transition-property: background-color, box-shadow, opacity !important;
-  }
-  .sz-bb__tier:active,
-  .sz-bb__flavor:active,
-  .sz-bb__plan-card:active { transform: none; }
+  .sz-v2 .tier, .sz-v2 .flv, .sz-v2 .plan__card { transition-property: background-color, color, border-color, box-shadow, opacity !important; }
+  .sz-v2 .tier:active, .sz-v2 .flv:active { transform: none; }
 }

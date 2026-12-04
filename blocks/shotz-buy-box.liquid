@@ -132,15 +132,20 @@
 
   /* O seletor nativo continua funcionando, apenas fica invisível */
   #shopify-section-{{ section.id }} .variant-picker { display: none !important; }
-  /* Botão "Adicionar ao carrinho" no mesmo estilo dos cartões: azul de destaque, negrito, 16px */
+  /* Botão "Adicionar ao carrinho" como o .btn--blue.btn--xl do site v2 */
   #shopify-section-{{ section.id }} .add-to-cart-button {
     --button-color: {{ block.settings.accent_text_color }};
     --button-background-color: {{ block.settings.accent_color }};
     --button-border-color: {{ block.settings.accent_color }};
-    font-size: 16px;
-    font-weight: 800;
+    min-height: 66px;
+    border-radius: 999px;
+    font-family: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    font-size: 17px;
+    font-weight: 600;
     letter-spacing: -0.01em;
+    transition: transform 160ms cubic-bezier(0.23, 1, 0.32, 1), background-color 200ms ease;
   }
+  #shopify-section-{{ section.id }} .add-to-cart-button:active { transform: scale(0.97); }
   #shopify-section-{{ section.id }} .add-to-cart-button:hover {
     --button-color: {{ block.settings.accent_text_color }};
     --button-background-color: {{ block.settings.button_hover_color }};
@@ -152,59 +157,51 @@
 {% endstyle %}
 
 <shotz-buy-box
-  class="sz-bb sz-bb-{{ bid }}"
+  class="sz-v2 sz-bb-{{ bid }}"
   data-section-id="{{ section.id }}"
   data-form-id="{{ form_id }}"
   {{ block.shopify_attributes }}
 >
   {%- comment -%} ───────── QUANTIDADE ───────── {%- endcomment -%}
   {%- if qty_option -%}
-    <fieldset class="sz-bb__group">
-      <legend class="sz-bb__heading">{{ qty_label }}</legend>
-
-      <div class="sz-bb__tiers" style="--sz-cols: {{ qty_option.values.size | at_most: 4 }}">
+    <fieldset class="bb__group">
+      <legend class="bb__rule"><span>{{ qty_label }}</span></legend>
+      <div class="tiers">
         {%- for value in qty_option.values -%}
-          <label class="sz-bb__tier" data-qty-card data-value="{{ value.name | escape }}">
+          <label class="tier" data-qty-card data-value="{{ value.name | escape }}">
             <input
-              class="sz-bb__input"
+              class="tier__input"
               type="radio"
               name="sz-qty-{{ bid }}"
               value="{{ value.name | escape }}"
               data-kind="quantity"
               {% if value.name == current_qty %}checked{% endif %}
             >
-            <span class="sz-bb__tier-badge" data-tier-best hidden>{{ block.settings.best_price_text }}</span>
-            <span class="sz-bb__tier-name">{{ value }}</span>
-            <span class="sz-bb__tier-per" data-tier-per></span>
-            <span class="sz-bb__tier-chips">
-              <span class="sz-bb__tier-chip" data-tier-save hidden></span>
-              <span class="sz-bb__tier-chip" data-tier-ship hidden>{{ block.settings.free_shipping_text }}</span>
-            </span>
+            <span class="tier__badge" data-tier-best hidden>{{ block.settings.best_price_text }}</span>
+            <span class="tier__name">{{ value }}</span>
+            <span class="tier__per" data-tier-per></span>
+            <span class="tier__chips"><span data-tier-save hidden></span><span data-tier-ship hidden>{{ block.settings.free_shipping_text }}</span></span>
           </label>
         {%- endfor -%}
       </div>
-      <p class="sz-bb__hint" data-tier-hint></p>
+      <p class="tiers__hint" data-tier-hint></p>
     </fieldset>
   {%- endif -%}
 
   {%- comment -%} ───────── SABOR ───────── {%- endcomment -%}
-  <fieldset class="sz-bb__group">
-    <legend class="sz-bb__heading">
-      {{ flavor_label }}<span class="sz-bb__heading-sep">:</span>
-      <span class="sz-bb__heading-value" data-flavor-name>{{ current_flavor }}</span>
-    </legend>
-
-    {%- if multi -%}
-      <div class="sz-bb__flavors" style="--sz-cols: {{ flavor_products.size | at_most: 4 }}">
+  <fieldset class="bb__group">
+    <legend class="bb__legend">{{ flavor_label }}: <b data-flavor-name>{{ current_flavor }}</b></legend>
+    <div class="flv-row">
+      {%- if multi -%}
         {%- for p in flavor_products -%}
           {%- liquid
             assign p_name = p.metafields.custom.sabor.value | default: p.title
             assign pv = p.selected_or_first_available_variant
             assign thumb = p.metafields.custom.imagem_fruta.value | default: pv.metafields.custom.imagem_fruta.value | default: pv.featured_image | default: p.featured_image
           -%}
-          <label class="sz-bb__flavor{% unless p.available %} is-unavailable{% endunless %}">
+          <label class="flv{% unless p.available %} flv--off{% endunless %}">
             <input
-              class="sz-bb__input"
+              class="flv__input"
               type="radio"
               name="sz-flavor-{{ bid }}"
               value="{{ p.handle }}"
@@ -214,24 +211,13 @@
               {% if p.id == product.id %}checked{% endif %}
               {% unless p.available or p.id == product.id %}disabled{% endunless %}
             >
-            <span class="sz-bb__flavor-media">
-              {%- if thumb -%}
-                {{ thumb | image_url: width: 400 | image_tag: alt: '', loading: 'lazy', width: 200, height: 200 }}
-              {%- endif -%}
-            </span>
-            <span class="sz-bb__flavor-name">
-              {{- p_name -}}
-              {%- unless p.available -%}
-                <small>{{ block.settings.sold_out_text }}</small>
-              {%- else -%}
-                {%- if block.settings.flavor_subtitle != blank -%}<small class="sz-bb__flavor-sub">{{ block.settings.flavor_subtitle }}</small>{%- endif -%}
-              {%- endunless -%}
-            </span>
+            {%- if thumb -%}
+              {{ thumb | image_url: width: 300 | image_tag: alt: '', loading: 'lazy', width: 150, height: 150 }}
+            {%- endif -%}
+            <span>{{ p_name }}{% unless p.available %}<small>{{ block.settings.sold_out_text }}</small>{% endunless %}</span>
           </label>
         {%- endfor -%}
-      </div>
-    {%- else -%}
-      <div class="sz-bb__flavors" style="--sz-cols: {{ flavor_option.values.size | at_most: 4 }}">
+      {%- else -%}
         {%- for value in flavor_option.values -%}
           {%- liquid
             assign fv = nil
@@ -248,32 +234,23 @@
             endfor
             assign thumb = fv.metafields.custom.imagem_fruta.value | default: fv.featured_image | default: product.featured_image
           -%}
-          <label class="sz-bb__flavor{% unless flavor_available %} is-unavailable{% endunless %}">
+          <label class="flv{% unless flavor_available %} flv--off{% endunless %}">
             <input
-              class="sz-bb__input"
+              class="flv__input"
               type="radio"
               name="sz-flavor-{{ bid }}"
               value="{{ value.name | escape }}"
               data-kind="flavor"
               {% if value.name == current.options[0] %}checked{% endif %}
             >
-            <span class="sz-bb__flavor-media">
-              {%- if thumb -%}
-                {{ thumb | image_url: width: 400 | image_tag: alt: '', loading: 'lazy', width: 200, height: 200 }}
-              {%- endif -%}
-            </span>
-            <span class="sz-bb__flavor-name">
-              {{- value -}}
-              {%- unless flavor_available -%}
-                <small>{{ block.settings.sold_out_text }}</small>
-              {%- else -%}
-                {%- if block.settings.flavor_subtitle != blank -%}<small class="sz-bb__flavor-sub">{{ block.settings.flavor_subtitle }}</small>{%- endif -%}
-              {%- endunless -%}
-            </span>
+            {%- if thumb -%}
+              {{ thumb | image_url: width: 300 | image_tag: alt: '', loading: 'lazy', width: 150, height: 150 }}
+            {%- endif -%}
+            <span>{{ value }}{% unless flavor_available %}<small>{{ block.settings.sold_out_text }}</small>{% endunless %}</span>
           </label>
         {%- endfor -%}
-      </div>
-    {%- endif -%}
+      {%- endif -%}
+    </div>
   </fieldset>
 
   {%- comment -%} ───────── FREQUÊNCIA ───────── {%- endcomment -%}
@@ -284,73 +261,32 @@
         assign plan_count = plan_count | plus: group.selling_plans.size
       endfor
     -%}
-    <fieldset class="sz-bb__group">
-      <legend class="sz-bb__heading">{{ block.settings.frequency_label }}</legend>
-
-      <div class="sz-bb__plans">
-        <label class="sz-bb__plan-card">
-          <input
-            class="sz-bb__input"
-            type="radio"
-            name="sz-freq-{{ bid }}"
-            value="subscription"
-            data-kind="frequency"
-            {% if start_sub %}checked{% endif %}
-          >
-          <span class="sz-bb__plan-top">
-            <span class="sz-bb__radio" aria-hidden="true"></span>
-            <span class="sz-bb__plan-name" data-sub-title>{{ block.settings.subscribe_label | replace: '[pct]', sub_pct }}</span>
-            {%- if block.settings.subscribe_badge_text != blank -%}
-              <span class="sz-bb__plan-badge" data-sub-flag{% if sub_pct == 0 %} hidden{% endif %}>
-                {{- block.settings.subscribe_badge_text | replace: '[pct]', sub_pct -}}
-              </span>
-            {%- endif -%}
-            <span class="sz-bb__plan-price">
-              <span data-sub-price>{{ sub_price | money }}</span>
-              <s data-sub-compare{% if sub_pct == 0 %} hidden{% endif %}>{{ current.price | money }}</s>
-            </span>
-          </span>
-          <span class="sz-bb__plan-meta" data-sub-meta></span>
-          {%- if block.settings.subscription_note != blank -%}
-            <span class="sz-bb__plan-note">{{ block.settings.subscription_note }}</span>
-          {%- endif -%}
-        </label>
-
-        {%- unless product.requires_selling_plan -%}
-          <label class="sz-bb__plan-card">
-            <input
-              class="sz-bb__input"
-              type="radio"
-              name="sz-freq-{{ bid }}"
-              value="one-time"
-              data-kind="frequency"
-              {% unless start_sub %}checked{% endunless %}
-            >
-            <span class="sz-bb__plan-top">
-              <span class="sz-bb__radio" aria-hidden="true"></span>
-              <span class="sz-bb__plan-name">{{ block.settings.one_time_label }}</span>
-              <span class="sz-bb__plan-price">
-                <span data-one-price>{{ current.price | money }}</span>
-                <s data-one-compare hidden></s>
-              </span>
-            </span>
-            <span class="sz-bb__plan-meta" data-one-meta></span>
-          </label>
-        {%- endunless -%}
-      </div>
+    <fieldset class="bb__group">
+      <legend class="bb__legend">{{ block.settings.frequency_label }}</legend>
+      <label class="plan"><input class="plan__input" type="radio" name="sz-freq-{{ bid }}" value="subscription" data-kind="frequency"{% if start_sub %} checked{% endif %}><span class="plan__card">
+        <span class="plan__top"><span class="plan__radio" aria-hidden="true"></span><span class="plan__name" data-sub-title>{{ block.settings.subscribe_label | replace: '[pct]', sub_pct }}</span>
+          {%- if block.settings.subscribe_badge_text != blank -%}<span class="plan__badge" data-sub-flag{% if sub_pct == 0 %} hidden{% endif %}>{{ block.settings.subscribe_badge_text | replace: '[pct]', sub_pct }}</span>{%- endif -%}
+          <span class="plan__price"><span data-sub-price>{{ sub_price | money }}</span> <s data-sub-compare{% if sub_pct == 0 %} hidden{% endif %}>{{ current.price | money }}</s></span></span>
+        <span class="plan__meta" data-sub-meta></span>
+        {%- if block.settings.subscription_note != blank -%}<span class="plan__note">{{ block.settings.subscription_note }}</span>{%- endif -%}
+      </span></label>
+      {%- unless product.requires_selling_plan -%}
+        <label class="plan"><input class="plan__input" type="radio" name="sz-freq-{{ bid }}" value="one-time" data-kind="frequency"{% unless start_sub %} checked{% endunless %}><span class="plan__card">
+          <span class="plan__top"><span class="plan__radio" aria-hidden="true"></span><span class="plan__name">{{ block.settings.one_time_label }}</span><span class="plan__price"><span data-one-price>{{ current.price | money }}</span> <s data-one-compare hidden></s></span></span>
+          <span class="plan__meta" data-one-meta></span>
+        </span></label>
+      {%- endunless -%}
 
       {%- comment -%} Planos de entrega: só com mais de um plano e, por padrão, só com a assinatura selecionada {%- endcomment -%}
-      <div class="sz-bb__plan" data-plan-wrap{% if plan_count < 2 or block.settings.plans_only_on_subscription and start_sub == false %} hidden{% endif %} data-plan-count="{{ plan_count }}">
-        <label class="sz-bb__plan-label" for="sz-plan-{{ bid }}">{{ block.settings.plan_select_label }}</label>
-        <div class="sz-bb__plan-select">
-          <select id="sz-plan-{{ bid }}" data-kind="plan">
-            {%- for group in product.selling_plan_groups -%}
-              {%- for plan in group.selling_plans -%}
-                <option value="{{ plan.id }}">{{ plan.name }}</option>
-              {%- endfor -%}
+      <div class="sz-plan" data-plan-wrap data-plan-count="{{ plan_count }}"{% if plan_count < 2 or block.settings.plans_only_on_subscription and start_sub == false %} hidden{% endif %}>
+        <label for="sz-plan-{{ bid }}">{{ block.settings.plan_select_label }}</label>
+        <select id="sz-plan-{{ bid }}" data-kind="plan">
+          {%- for group in product.selling_plan_groups -%}
+            {%- for plan in group.selling_plans -%}
+              <option value="{{ plan.id }}">{{ plan.name }}</option>
             {%- endfor -%}
-          </select>
-        </div>
+          {%- endfor -%}
+        </select>
       </div>
     </fieldset>
 
@@ -434,6 +370,9 @@
   </script>
 </shotz-buy-box>
 
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400..900&family=Plus+Jakarta+Sans:ital,wght@0,300..800;1,300..800&display=swap">
 {{ 'shotz-buy-box.css' | asset_url | stylesheet_tag }}
 <script src="{{ 'shotz-buy-box.js' | asset_url }}" defer></script>
 
