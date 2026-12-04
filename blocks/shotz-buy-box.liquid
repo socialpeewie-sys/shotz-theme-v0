@@ -211,7 +211,7 @@
               {% unless p.available or p.id == product.id %}disabled{% endunless %}
             >
             {%- if thumb -%}
-              {{ thumb | image_url: width: 300 | image_tag: alt: '', loading: 'lazy', width: 150, height: 150 }}
+              {{ thumb | image_url: width: 1000 | image_tag: alt: '', loading: 'lazy', width: 500, height: 500, widths: '300, 450, 600, 800, 1000', sizes: '(min-width: 990px) 260px, 45vw' }}
             {%- endif -%}
             <span>{{ p_name }}{% unless p.available %}<small>{{ block.settings.sold_out_text }}</small>{% endunless %}</span>
           </label>
@@ -243,7 +243,7 @@
               {% if value.name == current.options[0] %}checked{% endif %}
             >
             {%- if thumb -%}
-              {{ thumb | image_url: width: 300 | image_tag: alt: '', loading: 'lazy', width: 150, height: 150 }}
+              {{ thumb | image_url: width: 1000 | image_tag: alt: '', loading: 'lazy', width: 500, height: 500, widths: '300, 450, 600, 800, 1000', sizes: '(min-width: 990px) 260px, 45vw' }}
             {%- endif -%}
             <span>{{ value }}{% unless flavor_available %}<small>{{ block.settings.sold_out_text }}</small>{% endunless %}</span>
           </label>
