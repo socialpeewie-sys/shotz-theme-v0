@@ -107,21 +107,16 @@
 .sz-v2 .tiers__hint:empty { display: none; }
 .sz-v2 .plan__meta:empty { display: none; }
 
-/* Frequência: nome, selo e preço sem quebrar o texto.
-   Com espaço, tudo numa linha; em telas estreitas o selo desce para baixo do nome
-   e o preço riscado fica embaixo do preço. */
+/* Frequência: selo da assinatura no canto superior direito, metade para fora
+   do card; nome e preço numa linha, com o preço riscado embaixo do preço. */
+.sz-v2 .plan { position: relative; }
+.sz-v2 .plan__badge { position: absolute; top: 0; right: 16px; transform: translateY(-50%); z-index: 1; white-space: nowrap; pointer-events: none; }
+.sz-v2 .plan:has(.plan__badge:not([hidden])) { margin-top: 18px; }
 .sz-v2 .plan__top { flex-wrap: nowrap; }
-.sz-v2 .plan__name, .sz-v2 .plan__badge { white-space: nowrap; }
-@container (max-width: 460px) {
-  .sz-v2 .plan__card { padding-inline: 16px; }
-  .sz-v2 .plan__top { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; column-gap: 10px; row-gap: 6px; align-items: center; }
-  .sz-v2 .plan__radio { grid-column: 1; grid-row: 1; }
-  .sz-v2 .plan__name { grid-column: 2; grid-row: 1; }
-  .sz-v2 .plan__badge { grid-column: 2; grid-row: 2; justify-self: start; }
-  .sz-v2 .plan__price { grid-column: 3; grid-row: 1; display: grid; justify-items: end; line-height: 1.25; }
-  .sz-v2 .plan__top:has(.plan__badge:not([hidden])) .plan__price { grid-row: 1 / span 2; }
-  .sz-v2 .plan__price s { margin-left: 0; font-size: 13px; }
-}
+.sz-v2 .plan__name { min-width: 0; }
+.sz-v2 .plan__price { display: grid; justify-items: end; line-height: 1.25; }
+.sz-v2 .plan__price s { margin-left: 0; font-size: 13px; }
+@container (max-width: 500px) { .sz-v2 .plan__card { padding-inline: 16px; } }
 
 /* Seletor de plano de entrega (só aparece com mais de um plano) */
 .sz-v2 .sz-plan { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-top: 12px; font-size: 14px; }
