@@ -118,14 +118,14 @@
         "content_position_mobile": "top",
         "content_width": 680,
         "padding_block": 72,
-        "eyebrow": "DOIS GOLES E PRONTO",
+        "eyebrow": "",
         "heading": "CRIADO PARA <strong>VIDAS AGITADAS</strong>",
         "heading_size": 72,
         "subheading": "23g de proteína em 100ml",
         "text": "",
         "text_color": "#0d0d0d",
-        "badge_bg": "#e9e7e2",
-        "badge_text": "#0d0d0d",
+        "badge_bg": "#1572B8",
+        "badge_text": "#FFFFFF",
         "button_label": "Quero experimentar",
         "button_link": "",
         "button2_label": "",
@@ -134,6 +134,111 @@
         "button_text": "#ffffff",
         "button_accent": "#faf4e4",
         "animate_text": true
+      }
+    },
+    "shotz_oque_v2": {
+      "type": "shotz-oque-v2",
+      "blocks": {
+        "numero_1": {
+          "type": "numero",
+          "settings": {
+            "value": "23g",
+            "label": "proteína enriquecida"
+          }
+        },
+        "numero_2": {
+          "type": "numero",
+          "settings": {
+            "value": "95",
+            "label": "kcal"
+          }
+        },
+        "numero_3": {
+          "type": "numero",
+          "settings": {
+            "value": "0,8g",
+            "label": "carboidratos"
+          }
+        },
+        "numero_4": {
+          "type": "numero",
+          "settings": {
+            "value": "Zero",
+            "label": "gorduras"
+          }
+        },
+        "numero_5": {
+          "type": "numero",
+          "settings": {
+            "value": "Zero",
+            "label": "lactose"
+          }
+        },
+        "numero_6": {
+          "type": "numero",
+          "settings": {
+            "value": "Zero",
+            "label": "adição de açúcares"
+          }
+        }
+      },
+      "block_order": [
+        "numero_1",
+        "numero_2",
+        "numero_3",
+        "numero_4",
+        "numero_5",
+        "numero_6"
+      ],
+      "settings": {
+        "heading": "A proteína que acompanha sua rotina",
+        "text": "A Shotz é diferente de qualquer proteína que você já experimentou. É um shot proteico com 23g de proteína e todos os aminoácidos essenciais em uma garrafa de 100ml. Tem sabor de suco e não tem textura arenosa.",
+        "list_label": "Por shot de 100ml",
+        "media_type": "none",
+        "media_position": "bottom",
+        "media_width": "cheia",
+        "text_color": "branco",
+        "overlay_color": "#000000",
+        "overlay_opacity": 40,
+        "image_alt": "",
+        "image_link": "",
+        "video": "shopify://files/videos/hf_20260928_154927_572a43e3-e5fb-49b1-8800-8d56f4a97b14.mp4"
+      }
+    },
+    "shotz_sabores_v2": {
+      "type": "shotz-sabores-v2",
+      "blocks": {
+        "sabor_tropical": {
+          "type": "sabor",
+          "settings": {
+            "product": "shot-frutas-amarelas",
+            "flavor": "Frutas Tropicais",
+            "sabor": "frutas-tropicais",
+            "image_file": "Shotz_Tropical_entre_Frutas_Citricas.png",
+            "image_alt": "Garrafa de SHOTZ FRUTAS TROPICAIS no meio das frutas",
+            "box_text": "Caixa com 6 shots",
+            "button_label": "Comprar"
+          }
+        },
+        "sabor_cranberry": {
+          "type": "sabor",
+          "settings": {
+            "product": "shotz-cranberry",
+            "flavor": "Cranberry",
+            "sabor": "cranberry",
+            "image_file": "hf_20261113_165357_04529fba-58e4-4d68-bee0-1a08e55e19c2.png",
+            "image_alt": "Garrafa de SHOTZ CRANBERRY no meio das frutas",
+            "box_text": "Caixa com 6 shots",
+            "button_label": "Comprar"
+          }
+        }
+      },
+      "block_order": [
+        "sabor_tropical",
+        "sabor_cranberry"
+      ],
+      "settings": {
+        "heading": "Escolha o seu sabor"
       }
     },
     "shotz_choose_yours_Gp37ig": {
@@ -184,6 +289,7 @@
         "card_DYaLX3",
         "card_PnWyPy"
       ],
+      "disabled": true,
       "name": "Escolha o seu",
       "settings": {
         "heading": "",
@@ -191,7 +297,7 @@
         "description": "23g de proteína em 100ml, com gosto de suco.",
         "background_color": "#ffffff",
         "text_color": "#111111",
-        "heading_emphasis_color": "#1572B8",
+        "heading_emphasis_color": "#1572b8",
         "secondary_text_color": "#777777",
         "padding_block": 16,
         "padding_inline": 48,
@@ -256,6 +362,7 @@
         "numero_7xwKWx",
         "numero_zYQ6Nh"
       ],
+      "disabled": true,
       "custom_css": [],
       "name": "Números em destaque",
       "settings": {
@@ -736,108 +843,6 @@
         "pill_border_color": "#111111",
         "pill_text_color": "#561218",
         "reveal_on_scroll": true
-      }
-    },
-    "shotz_oque_v2": {
-      "type": "shotz-oque-v2",
-      "blocks": {
-        "numero_1": {
-          "type": "numero",
-          "settings": {
-            "value": "23g",
-            "label": "proteína enriquecida"
-          }
-        },
-        "numero_2": {
-          "type": "numero",
-          "settings": {
-            "value": "95",
-            "label": "kcal"
-          }
-        },
-        "numero_3": {
-          "type": "numero",
-          "settings": {
-            "value": "0,8g",
-            "label": "carboidratos"
-          }
-        },
-        "numero_4": {
-          "type": "numero",
-          "settings": {
-            "value": "Zero",
-            "label": "gorduras"
-          }
-        },
-        "numero_5": {
-          "type": "numero",
-          "settings": {
-            "value": "Zero",
-            "label": "lactose"
-          }
-        },
-        "numero_6": {
-          "type": "numero",
-          "settings": {
-            "value": "Zero",
-            "label": "adição de açúcares"
-          }
-        }
-      },
-      "block_order": [
-        "numero_1",
-        "numero_2",
-        "numero_3",
-        "numero_4",
-        "numero_5",
-        "numero_6"
-      ],
-      "settings": {
-        "heading": "A proteína que acompanha sua rotina",
-        "text": "A Shotz é diferente de qualquer proteína que você já experimentou. É um shot proteico com 23g de proteína e todos os aminoácidos essenciais em uma garrafa de 100ml. Tem sabor de suco e não tem textura arenosa.",
-        "list_label": "Por shot de 100ml",
-        "media_type": "none",
-        "media_position": "bottom",
-        "media_width": "cheia",
-        "image_alt": "",
-        "image_link": "",
-        "video": "shopify://files/videos/hf_20260928_154927_572a43e3-e5fb-49b1-8800-8d56f4a97b14.mp4"
-      }
-    },
-    "shotz_sabores_v2": {
-      "type": "shotz-sabores-v2",
-      "blocks": {
-        "sabor_tropical": {
-          "type": "sabor",
-          "settings": {
-            "product": "shot-frutas-amarelas",
-            "flavor": "Frutas Tropicais",
-            "sabor": "frutas-tropicais",
-            "image_file": "Shotz_Tropical_entre_Frutas_Citricas.png",
-            "image_alt": "Garrafa de SHOTZ FRUTAS TROPICAIS no meio das frutas",
-            "box_text": "Caixa com 6 shots",
-            "button_label": "Comprar"
-          }
-        },
-        "sabor_cranberry": {
-          "type": "sabor",
-          "settings": {
-            "product": "shotz-cranberry",
-            "flavor": "Cranberry",
-            "sabor": "cranberry",
-            "image_file": "hf_20261113_165357_04529fba-58e4-4d68-bee0-1a08e55e19c2.png",
-            "image_alt": "Garrafa de SHOTZ CRANBERRY no meio das frutas",
-            "box_text": "Caixa com 6 shots",
-            "button_label": "Comprar"
-          }
-        }
-      },
-      "block_order": [
-        "sabor_tropical",
-        "sabor_cranberry"
-      ],
-      "settings": {
-        "heading": "Escolha o seu sabor"
       }
     }
   },
