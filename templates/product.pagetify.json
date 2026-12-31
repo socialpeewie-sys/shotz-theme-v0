@@ -1,0 +1,1398 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "product-information",
+      "blocks": {
+        "media-gallery": {
+          "type": "_product-media-gallery",
+          "static": true,
+          "settings": {
+            "media_presentation": "carousel",
+            "media_columns": "two",
+            "image_gap": 12,
+            "large_first_image": true,
+            "icons_style": "arrow",
+            "slideshow_controls_style": "thumbnails",
+            "slideshow_mobile_controls_style": "thumbnails",
+            "thumbnail_position": "bottom",
+            "thumbnail_width": 72,
+            "thumbnail_radius": 13,
+            "aspect_ratio": "adapt",
+            "constrain_to_viewport": false,
+            "media_fit": "cover",
+            "media_radius": 32,
+            "extend_media": false,
+            "zoom": true,
+            "video_loop": false,
+            "hide_variants": false,
+            "show_highlights": true,
+            "highlights_max_images": 8,
+            "highlight_1_icon": "muscle",
+            "highlight_1_title": "23g de proteína",
+            "highlight_1_text": "por shot",
+            "highlight_2_icon": "flame",
+            "highlight_2_title": "Apenas 95kcal",
+            "highlight_2_text": "por shot",
+            "highlight_3_icon": "wheat",
+            "highlight_3_title": "0.8g de carboidratos",
+            "highlight_3_text": "por shot",
+            "highlight_background": "#ffffff",
+            "highlight_icon_background": "#000000",
+            "highlight_icon_color": "#ececec",
+            "padding-block-start": 22,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0,
+            "shotz_flag_text": "Assine e economize [pct]%",
+            "shotz_flag_bg": "#0b0d12",
+            "shotz_flag_color": "#f1eee7",
+            "shotz_flag_product_1": "shot-frutas-amarelas",
+            "shotz_flag_product_1_bg": "#f5b301",
+            "shotz_flag_product_1_color": "#111111",
+            "shotz_flag_product_2": "shotz-cranberry",
+            "shotz_flag_product_2_bg": "#d9186b",
+            "shotz_flag_product_2_color": "#ffffff"
+          },
+          "blocks": {}
+        },
+        "product-details": {
+          "type": "_product-details",
+          "static": true,
+          "settings": {
+            "width": "custom",
+            "custom_width": 100,
+            "width_mobile": "custom",
+            "custom_width_mobile": 100,
+            "height": "fill",
+            "details_position": "flex-start",
+            "gap": 17,
+            "sticky_details_desktop": true,
+            "inherit_color_scheme": true,
+            "color_scheme": "scheme-1",
+            "background_media": "none",
+            "video_position": "cover",
+            "background_image_position": "cover",
+            "border": "none",
+            "border_width": 1,
+            "border_opacity": 100,
+            "border_radius": 27,
+            "padding-block-start": 24,
+            "padding-block-end": 24,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {
+            "judge_me_reviews_preview_badge_YkafqY": {
+              "type": "shopify://apps/judge-me-reviews/blocks/preview_badge/61ccd3b1-a9f2-4160-9fe9-4fec8413e5d8",
+              "settings": {},
+              "disabled": true
+            },
+            "group_icgrde": {
+              "type": "group",
+              "name": "Header",
+              "settings": {
+                "content_direction": "column",
+                "vertical_on_mobile": true,
+                "horizontal_alignment": "flex-start",
+                "vertical_alignment": "center",
+                "align_baseline": false,
+                "horizontal_alignment_flex_direction_column": "flex-start",
+                "vertical_alignment_flex_direction_column": "center",
+                "gap": 13,
+                "width": "fill",
+                "custom_width": 100,
+                "width_mobile": "fill",
+                "custom_width_mobile": 100,
+                "height": "fit",
+                "custom_height": 100,
+                "inherit_color_scheme": true,
+                "color_scheme": "",
+                "background_media": "none",
+                "video_position": "cover",
+                "background_image_position": "cover",
+                "border": "none",
+                "border_width": 1,
+                "border_opacity": 100,
+                "border_radius": 0,
+                "toggle_overlay": false,
+                "overlay_color": "#00000026",
+                "overlay_style": "solid",
+                "gradient_direction": "to top",
+                "link": "",
+                "open_in_new_tab": false,
+                "placeholder": "",
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {
+                "text_xrnftG": {
+                  "type": "text",
+                  "name": "Product title",
+                  "settings": {
+                    "text": "<h1><strong>{{ closest.product.title }}</strong></h1>",
+                    "width": "fit-content",
+                    "max_width": "normal",
+                    "alignment": "left",
+                    "type_preset": "h3",
+                    "font": "var(--font-primary--family)",
+                    "font_size": "",
+                    "line_height": "normal",
+                    "letter_spacing": "normal",
+                    "case": "none",
+                    "wrap": "pretty",
+                    "color": "",
+                    "background": false,
+                    "background_color": "#00000026",
+                    "corner_radius": 0,
+                    "padding-block-start": 0,
+                    "padding-block-end": 0,
+                    "padding-inline-start": 0,
+                    "padding-inline-end": 0
+                  },
+                  "blocks": {}
+                },
+                "price_tVjtKg": {
+                  "type": "price",
+                  "disabled": true,
+                  "settings": {
+                    "show_sale_price_first": false,
+                    "show_installments": false,
+                    "show_tax_info": false,
+                    "type_preset": "custom",
+                    "width": "fit-content",
+                    "alignment": "left",
+                    "font": "var(--font-body--family)",
+                    "font_size": "1.125rem",
+                    "line_height": "normal",
+                    "letter_spacing": "normal",
+                    "case": "none",
+                    "color": "var(--color-foreground)",
+                    "padding-block-start": 4,
+                    "padding-block-end": 0,
+                    "padding-inline-start": 0,
+                    "padding-inline-end": 0
+                  },
+                  "blocks": {}
+                }
+              },
+              "block_order": [
+                "text_xrnftG",
+                "price_tVjtKg"
+              ],
+              "disabled": true
+            },
+            "divider_VJhene": {
+              "type": "_divider",
+              "name": "t:names.divider",
+              "disabled": true,
+              "settings": {
+                "thickness": 1,
+                "corner_radius": "square",
+                "width_percent": 100,
+                "padding-block-start": 0,
+                "padding-block-end": 0
+              },
+              "blocks": {}
+            },
+            "custom_liquid_PfYBx8": {
+              "type": "custom-liquid",
+              "name": "CLAIMS \"ZERO\"",
+              "settings": {
+                "custom_liquid": "<style>\n  .shotz-claims {\n    display: flex;\n    gap: 8px;\n    flex-wrap: nowrap;\n    margin-bottom: 4px;\n  }\n  .shotz-claims span {\n    display: inline-flex;\n    align-items: center;\n    justify-content: center;\n    background: #F5F5F5;\n    color: #0D0D0D;\n    border: 2px solid #0D0D0D;\n    padding: 6px 16px;\n    border-radius: 100px;\n    font-size: 13px;\n    font-weight: 800;\n    letter-spacing: 0.3px;\n    font-family: 'Plus Jakarta Sans', sans-serif;\n    text-transform: uppercase;\n    white-space: nowrap;\n  }\n  @media (max-width: 749px) {\n    .shotz-claims {\n      flex-wrap: wrap;\n    }\n    .shotz-claims span {\n      flex: 1 1 calc(50% - 4px);\n    }\n  }\n</style>\n<div class=\"shotz-claims\">\n  <span>Zero Gordura</span>\n  <span>Zero Lactose</span>\n  <span>Zero Adição de Açúcares </span>\n</div>"
+              },
+              "blocks": {},
+              "disabled": true
+            },
+            "ai_gen_block_7ba48f4_kWcUkw": {
+              "type": "ai_gen_block_7ba48f4",
+              "disabled": true,
+              "settings": {
+                "section_spacing": 16,
+                "show_flavor_label": true,
+                "flavor_label_text": "Sabor",
+                "flavor_label_color": "#666666",
+                "flavor_label_font_size": 17,
+                "flavor_label_font_weight": 600,
+                "flavor_label_spacing": 8,
+                "flavor_title_color": "#000000",
+                "flavor_title_font_size": 16,
+                "mobile_flavor_title_font_size": 18,
+                "flavor_title_font_weight": 700,
+                "flavor_title_spacing": 12,
+                "flavor_thumbnail_size": 120,
+                "mobile_flavor_thumbnail_size": 70,
+                "flavor_grid_gap": 12,
+                "flavor_border_radius": 12,
+                "flavor_border_width": 2,
+                "flavor_selected_border_width": 3,
+                "flavor_border_color": "#d7ccbc",
+                "flavor_hover_border_color": "#0a84ff",
+                "flavor_selected_border_color": "#0a84ff",
+                "show_flavor_overlay": true,
+                "overlay_background": "#d7ccbc",
+                "overlay_text_color": "#000000",
+                "overlay_font_size": 10,
+                "checkmark_size": 24,
+                "checkmark_position": 6,
+                "checkmark_background": "#0a84ff",
+                "checkmark_icon_color": "#ffffff",
+                "show_quantity_label": true,
+                "quantity_label_text": "Escolha a quantidade:",
+                "quantity_label_color": "#666666",
+                "quantity_label_font_size": 18,
+                "quantity_label_font_weight": 600,
+                "quantity_label_spacing": 8,
+                "quantity_grid_gap": 12,
+                "mobile_quantity_grid_gap": 8,
+                "quantity_card_padding": 16,
+                "mobile_quantity_card_padding": 12,
+                "quantity_card_border_radius": 12,
+                "quantity_card_border_width": 2,
+                "quantity_card_selected_border_width": 3,
+                "quantity_card_background": "#fafafa",
+                "quantity_card_border_color": "#d7ccbc",
+                "quantity_card_hover_background": "#ffffff",
+                "quantity_card_hover_border_color": "#0a84ff",
+                "quantity_card_selected_background": "#ffffff",
+                "quantity_card_selected_border_color": "#0a84ff",
+                "radio_size": 20,
+                "radio_border_width": 2,
+                "radio_border_color": "#d7ccbc",
+                "radio_selected_border_color": "#ffffff",
+                "radio_selected_background": "#0a84ff",
+                "radio_selected_dot_color": "#ffffff",
+                "quantity_title_color": "#000000",
+                "quantity_title_font_size": 16,
+                "mobile_quantity_title_font_size": 14,
+                "quantity_title_font_weight": 700,
+                "quantity_price_color": "#0a84ff",
+                "quantity_price_font_size": 14,
+                "mobile_quantity_price_font_size": 12,
+                "quantity_price_font_weight": 600,
+                "badge_border_radius": 12,
+                "badge_font_size": 11,
+                "discount_badge_background": "#0a84ff",
+                "discount_badge_text": "#ffffff",
+                "shipping_badge_font_size": 10,
+                "shipping_badge_background": "#1d9e75",
+                "shipping_badge_text": "#ffffff",
+                "free_shipping_min_qty": 60
+              },
+              "blocks": {}
+            },
+            "shotz_buy_box_Vk7Pd2": {
+              "type": "shotz-buy-box",
+              "settings": {
+                "flavor_products": [
+                  "shot-frutas-amarelas",
+                  "shotz-cranberry",
+                  "kit-experimentacao"
+                ],
+                "flavor_label": "Sabor",
+                "flavor_subtitle": "",
+                "frequency_label": "Frequência",
+                "subscribe_label": "Assine e economize",
+                "subscribe_badge_text": "Economize [pct]%",
+                "one_time_label": "Compra única",
+                "plans_only_on_subscription": true,
+                "plan_select_label": "Entregar a cada:",
+                "subscription_note": "Pause ou cancele quando quiser, sem taxas.",
+                "default_frequency": "one-time",
+                "quantity_label": "Escolha a quantidade",
+                "unit_singular": "shot",
+                "unit_plural": "shots",
+                "each_text": "cada",
+                "save_badge_text": "Economize [pct]%",
+                "free_shipping_text": "Frete grátis",
+                "free_shipping_min_qty": 12,
+                "sold_out_text": "Esgotado",
+                "hide_quantity_stepper": true,
+                "accent_color": "#0077c8",
+                "accent_text_color": "#ffffff",
+                "card_background": "#faf8f3",
+                "card_selected_background": "#ffffff",
+                "border_color": "#d9d6cf",
+                "text_color": "#141a2a",
+                "button_hover_color": "#00649f",
+                "save_badge_background": "#dff3e6",
+                "save_badge_text_color": "#135c33",
+                "subscribe_badge_background": "#141a2a",
+                "subscribe_badge_text_color": "#ffffff",
+                "muted_color": "#6d6d6d",
+                "shipping_badge_background": "#1d9e75",
+                "shipping_badge_text": "#ffffff",
+                "free_shipping_threshold": 129.9,
+                "atc_show_price": true
+              },
+              "blocks": {}
+            },
+            "ai_gen_block_7ba48f4_fzPx9B": {
+              "type": "ai_gen_block_7ba48f4",
+              "name": "Seletor de variantes teste",
+              "disabled": true,
+              "settings": {
+                "section_spacing": 16,
+                "show_flavor_label": true,
+                "flavor_label_text": "Sabores:",
+                "flavor_label_color": "#000000",
+                "flavor_label_font_size": 15,
+                "flavor_label_font_weight": 700,
+                "flavor_label_spacing": 8,
+                "flavor_title_color": "#181818",
+                "flavor_title_font_size": 16,
+                "mobile_flavor_title_font_size": 18,
+                "flavor_title_font_weight": 800,
+                "flavor_title_spacing": 12,
+                "flavor_thumbnail_size": 80,
+                "mobile_flavor_thumbnail_size": 65,
+                "flavor_grid_gap": 12,
+                "flavor_border_radius": 12,
+                "flavor_border_width": 2,
+                "flavor_selected_border_width": 3,
+                "flavor_border_color": "#d0cfcf",
+                "flavor_hover_border_color": "#000000",
+                "flavor_selected_border_color": "#000000",
+                "show_flavor_overlay": true,
+                "overlay_background": "#d7ccbc",
+                "overlay_text_color": "#000000",
+                "overlay_font_size": 12,
+                "checkmark_size": 24,
+                "checkmark_position": 6,
+                "checkmark_background": "#000000",
+                "checkmark_icon_color": "#fbf7f3",
+                "show_quantity_label": true,
+                "quantity_label_text": "Escolha a quantidade:",
+                "quantity_label_color": "#000000",
+                "quantity_label_font_size": 15,
+                "quantity_label_font_weight": 700,
+                "quantity_label_spacing": 8,
+                "quantity_grid_gap": 12,
+                "mobile_quantity_grid_gap": 8,
+                "quantity_card_padding": 16,
+                "mobile_quantity_card_padding": 12,
+                "quantity_card_border_radius": 12,
+                "quantity_card_border_width": 2,
+                "quantity_card_selected_border_width": 2,
+                "quantity_card_background": "#fafafa",
+                "quantity_card_border_color": "#d0cfcf",
+                "quantity_card_hover_background": "#ffffff",
+                "quantity_card_hover_border_color": "#000000",
+                "quantity_card_selected_background": "#ffffff",
+                "quantity_card_selected_border_color": "#000000",
+                "radio_size": 24,
+                "radio_border_width": 2,
+                "radio_border_color": "#d7ccbc",
+                "radio_selected_border_color": "#ffffff",
+                "radio_selected_background": "#000000",
+                "radio_selected_dot_color": "#ffffff",
+                "quantity_title_color": "#000000",
+                "quantity_title_font_size": 16,
+                "mobile_quantity_title_font_size": 13,
+                "quantity_title_font_weight": 800,
+                "quantity_price_color": "#747373",
+                "quantity_price_font_size": 12,
+                "mobile_quantity_price_font_size": 11,
+                "quantity_price_font_weight": 600,
+                "badge_border_radius": 12,
+                "badge_font_size": 14,
+                "discount_badge_background": "#0a84ff",
+                "discount_badge_text": "#ffffff",
+                "shipping_badge_font_size": 10,
+                "shipping_badge_background": "#1d9e75",
+                "shipping_badge_text": "#ffffff",
+                "free_shipping_min_qty": 12
+              },
+              "blocks": {}
+            },
+            "variant_picker_R3rGDr": {
+              "type": "variant-picker",
+              "settings": {
+                "variant_style": "buttons",
+                "show_swatches": false,
+                "alignment": "left",
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {}
+            },
+            "subscriptions_app_block_gb6Mkz": {
+              "type": "shopify://apps/subscriptions/blocks/app-block/a3bfe9ec-96f8-4508-a003-df608a36d2ad",
+              "disabled": true,
+              "settings": {
+                "widget_style": "card",
+                "widget_style_card_selector": "radio_button",
+                "subscription_policy_url": "",
+                "color_text_body": "#6d7175",
+                "dividers_color": "#fbf7f3",
+                "background_color": "#ffffff",
+                "border_thickness": 0.5,
+                "border_radius": 0,
+                "product": "{{closest.product}}"
+              }
+            },
+            "buy_buttons_eYQEYi": {
+              "type": "buy-buttons",
+              "settings": {
+                "stacking": true,
+                "show_pickup_availability": false,
+                "gift_card_form": true,
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {
+                "quantity": {
+                  "type": "quantity",
+                  "static": true,
+                  "settings": {},
+                  "blocks": {}
+                },
+                "add-to-cart": {
+                  "type": "add-to-cart",
+                  "static": true,
+                  "settings": {
+                    "style_class": "button"
+                  },
+                  "blocks": {}
+                },
+                "accelerated-checkout": {
+                  "type": "accelerated-checkout",
+                  "disabled": true,
+                  "static": true,
+                  "settings": {},
+                  "blocks": {}
+                }
+              },
+              "block_order": []
+            },
+            "text_tVyr8B": {
+              "type": "text",
+              "name": "t:names.heading",
+              "disabled": true,
+              "settings": {
+                "text": "<h2>Sobre o SHOTZ</h2>",
+                "width": "fit-content",
+                "max_width": "normal",
+                "alignment": "left",
+                "type_preset": "h4",
+                "font": "var(--font-body--family)",
+                "font_size": "1rem",
+                "line_height": "normal",
+                "letter_spacing": "normal",
+                "case": "none",
+                "wrap": "pretty",
+                "color": "var(--color-foreground)",
+                "background": false,
+                "background_color": "#00000026",
+                "corner_radius": 0,
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {}
+            },
+            "text_VeNPpP": {
+              "type": "text",
+              "name": "t:names.text",
+              "disabled": true,
+              "settings": {
+                "text": "<p>A Shotz é diferente de qualquer proteína que você já experimentou. É um shot proteico com<strong> 18g de proteína de alta qualidade</strong> e todos os aminoácidos essenciais em uma <strong>garrafa de 100ml</strong>, criado para rotinas corridas, viagens, longos turnos de trabalho, dias de pouco apetite e tudo mais. Tem sabor de suco, sem textura arenosa e sem causar sensação de estufamento. As pessoas costumam se surpreender com o quão fácil, prática e conveniente é consumir 18g de proteína<br/><br/></p>",
+                "width": "100%",
+                "max_width": "none",
+                "alignment": "left",
+                "type_preset": "rte",
+                "font": "var(--font-body--family)",
+                "font_size": "1rem",
+                "line_height": "normal",
+                "letter_spacing": "normal",
+                "case": "none",
+                "wrap": "pretty",
+                "color": "var(--color-foreground)",
+                "background": false,
+                "background_color": "#00000026",
+                "corner_radius": 0,
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {}
+            },
+            "ai_gen_block_a715194_CcYBnm": {
+              "type": "ai_gen_block_a715194",
+              "settings": {
+                "title_1": "Ingredientes",
+                "content_1": "<p>Ingredientes: água, colágeno hidrolisado, mix exclusivo de aminoácidos (L-leucina, L-valina, L-isoleucina, L-lisina, L-fenilalanina, L-metionina, L-histidina, L-treonina, L-triptofano e L-cistina), acidulantes ácido cítrico e ácido málico, aromatizantes, edulcorante sucralose, conservantes: benzoato de sódio e sorbato de potássio, corante artificial betacaroteno.&nbsp;<br/><strong>NÃO CONTÉM GLÚTEN</strong>.&nbsp;<br/><strong>ALÉRGICOS: PODE CONTER SOJA.&nbsp;</strong></p>",
+                "title_2": "Informações nutricionais",
+                "image_2": "shopify://shop_images/3c7a48d3d9cb2e057511154795803bf16d736441ac351e149fa02131d83958f8.png",
+                "content_2": "<p>Validade: 12 meses<br/><br/>Manter em local seco, fresco e ao abrigo da luz. Após aberto, consumir imediatamente<br/><br/></p>",
+                "title_3": "Descrição do produto",
+                "content_3": "<p>A Shotz é diferente de qualquer proteína que você já experimentou. É um shot proteico com<strong> 23g de proteína de alta qualidade</strong> e todos os aminoácidos essenciais em uma <strong>garrafa de 100ml</strong>, criado para rotinas corridas, viagens, longos turnos de trabalho, dias de pouco apetite e tudo mais. Tem sabor de suco, sem textura arenosa e sem causar sensação de estufamento. As pessoas costumam se surpreender com o quão fácil, prática e conveniente é consumir 23g de proteína.<br/><br/></p>",
+                "allow_multiple": false,
+                "desktop_width_percent": 100,
+                "padding": 10,
+                "background_color": "#ffffff",
+                "border_width": 1,
+                "border_color": "#d9d6cf",
+                "border_radius": 14,
+                "header_hover_background": "#f5f5f5",
+                "title_size": 16,
+                "title_weight": 700,
+                "title_color": "#141a2a",
+                "content_size": 14,
+                "content_color": "#000000",
+                "image_border_radius": 14
+              },
+              "blocks": {}
+            },
+            "shotz_pdp_header_Hd7Qm2": {
+              "type": "shotz-pdp-header",
+              "settings": {
+                "show_reviews": true,
+                "reviews_text": "[n] avaliações na loja",
+                "stats_label": "Por shot",
+                "stat_1_value": "23g",
+                "stat_1_label": "de proteína",
+                "stat_2_value": "95",
+                "stat_2_label": "kcal",
+                "stat_3_value": "0.8g",
+                "stat_3_label": "de carboidratos",
+                "claim_1": "Zero gordura",
+                "claim_2": "Zero lactose",
+                "claim_3": "Zero adição de açúcares"
+              }
+            }
+          },
+          "block_order": [
+            "shotz_pdp_header_Hd7Qm2",
+            "judge_me_reviews_preview_badge_YkafqY",
+            "group_icgrde",
+            "divider_VJhene",
+            "custom_liquid_PfYBx8",
+            "ai_gen_block_7ba48f4_kWcUkw",
+            "shotz_buy_box_Vk7Pd2",
+            "ai_gen_block_7ba48f4_fzPx9B",
+            "variant_picker_R3rGDr",
+            "subscriptions_app_block_gb6Mkz",
+            "buy_buttons_eYQEYi",
+            "text_tVyr8B",
+            "text_VeNPpP",
+            "ai_gen_block_a715194_CcYBnm"
+          ]
+        }
+      },
+      "settings": {
+        "dif_enabled": true,
+        "dif_heading": "O que faz a Shotz ser diferente?",
+        "dif_subheading": "<p>Proteína enriquecida com todos aminoácidos necessários</p>",
+        "dif_1_value": "+5g",
+        "dif_1_label": "EAA",
+        "dif_2_value": "+2,5g",
+        "dif_2_label": "BCAA",
+        "dif_3_value": "+1,2g",
+        "dif_3_label": "LEUCINA",
+        "dif_background": "#0d0d0d",
+        "dif_card_background": "#141414",
+        "dif_card_border": "#2a2a2a",
+        "dif_text_color": "#ffffff",
+        "dif_accent_color": "#ffffff",
+        "dif_muted_color": "#a3a3a3",
+        "content_width": "content-full-width",
+        "desktop_media_position": "left",
+        "equal_columns": true,
+        "limit_details_width": false,
+        "gap": 8,
+        "enable_sticky_add_to_cart": true,
+        "color_scheme": "scheme-1",
+        "padding-block-start": 0,
+        "padding-block-end": 0
+      }
+    },
+    "shotz_divider_mttDDJ": {
+      "type": "shotz-divider",
+      "name": "Divisor",
+      "settings": {
+        "shape": "triangle",
+        "position": "bottom",
+        "flip": false,
+        "invert": false,
+        "height": 25,
+        "height_mobile": 16,
+        "width": 100,
+        "color_mode": "auto",
+        "color": "#f0efeb"
+      }
+    },
+    "blocks_tBwT3X": {
+      "type": "_blocks",
+      "blocks": {
+        "ai_gen_block_4ab66b1_BwTbRC": {
+          "type": "ai_gen_block_4ab66b1",
+          "settings": {
+            "layout": "image_left",
+            "desktop_width_percent": 100,
+            "gap": 15,
+            "padding_vertical": 60,
+            "padding_horizontal": 0,
+            "image": "shopify://shop_images/teste_pure_genius.webp",
+            "image_border_radius": 8,
+            "text_block_gap": 10,
+            "title_size": 38,
+            "text_size": 14,
+            "title_color": "#000000",
+            "text_color": "#666666",
+            "text_block_1_enabled": true,
+            "text_block_1_title": "UM JEITO MAIS SIMPLES E FÁCIL DE TOMAR SUA PROTEÍNA",
+            "text_block_1_text": "<p>A maioria das pessoas não bate a meta de proteína por falta de disciplina. É que os produtos que existem dão trabalho demais: preparar refeição, lavar coqueteleira, engolir uma textura farinhenta, achar a barrinha derretida no fundo da mochila. Não é só chatice — é isso que faz você desistir no meio do caminho.</p><p>Então a gente foi por outro caminho. Colocamos 18g de proteína em 100ml, com textura de bebida leve, pra caber em qualquer hora do dia. Abre, bebe, segue. Sem pó, sem preparo, sem louça.</p><p>A melhor proteína é a que você realmente toma. O Shotz existe pra tornar isso fácil.</p>",
+            "text_block_2_enabled": false,
+            "text_block_2_title": "Título do bloco 2",
+            "text_block_2_text": "<p>Adicione o texto do segundo bloco aqui. Continue descrevendo mais detalhes ou informações importantes.</p>",
+            "text_block_3_enabled": false,
+            "text_block_3_title": "Título do bloco 3",
+            "text_block_3_text": "<p>Adicione o texto do terceiro bloco aqui.</p>",
+            "text_block_4_enabled": false,
+            "text_block_4_title": "",
+            "text_block_4_text": "",
+            "text_block_5_enabled": false,
+            "text_block_5_title": "",
+            "text_block_5_text": "",
+            "reveal_on_scroll": true
+          },
+          "blocks": {}
+        }
+      },
+      "block_order": [
+        "ai_gen_block_4ab66b1_BwTbRC"
+      ],
+      "disabled": true,
+      "name": "Texto e imagem divididos",
+      "settings": {}
+    },
+    "shotz_benefits_pdp_xh4QbY": {
+      "type": "shotz-benefits-pdp",
+      "blocks": {
+        "stat_JhtdpV": {
+          "type": "stat",
+          "settings": {
+            "icon": "dumbbell",
+            "value": "23g",
+            "label": "de proteína"
+          }
+        },
+        "stat_hcmGCC": {
+          "type": "stat",
+          "settings": {
+            "icon": "droplet",
+            "value": "100ml",
+            "label": "um shot"
+          }
+        },
+        "stat_h8nLJG": {
+          "type": "stat",
+          "settings": {
+            "icon": "flame",
+            "value": "0.8g",
+            "label": "carboidratos"
+          }
+        }
+      },
+      "block_order": [
+        "stat_JhtdpV",
+        "stat_hcmGCC",
+        "stat_h8nLJG"
+      ],
+      "name": "shotz-benefits-pdp",
+      "settings": {
+        "layout": "banner",
+        "content_position": "left",
+        "banner_height": 640,
+        "banner_height_mobile": 620,
+        "overlay_opacity": 45,
+        "image": "shopify://shop_images/hf_20261117_144322_c1177122-3794-41d1-8e1b-02eede213ceb.png",
+        "image_mobile": "shopify://shop_images/hf_20261117_142931_3231b44c-6fcb-498e-93ce-1b927726b221.png",
+        "image_position": "right",
+        "heading": "Proteína em dois goles.",
+        "subheading": "<p>Diga adeus para o shake de proteína</p>",
+        "heading_size_mobile": 30,
+        "heading_size": 48,
+        "button_label": "Quero experimentar",
+        "button_link": "",
+        "button_gap_mobile": 24,
+        "button_gap": 24,
+        "background_color": "#f2f0eb",
+        "media_bg": "#f5e39e",
+        "heading_color": "#ffffff",
+        "text_color": "#ffffff",
+        "card_bg": "#000000",
+        "card_divider": "#e6e3dc",
+        "button_bg": "#111111",
+        "button_text": "#ffffff",
+        "padding_top_mobile": 16,
+        "padding_bottom_mobile": 32,
+        "padding_top": 64,
+        "padding_bottom": 64,
+        "reveal_on_scroll": true
+      }
+    },
+    "shotz_benefits_bgxU7C": {
+      "type": "shotz-benefits",
+      "blocks": {
+        "card_RNd3Tq": {
+          "type": "card",
+          "settings": {
+            "icon": "",
+            "title": "23G DE PROTEÍNA",
+            "text": ""
+          }
+        },
+        "card_YJTUk3": {
+          "type": "card",
+          "settings": {
+            "icon": "",
+            "title": "100ML. Dois goles. 5 segundos",
+            "text": ""
+          }
+        },
+        "card_yMj4EK": {
+          "type": "card",
+          "settings": {
+            "icon": "",
+            "title": "Fácil e saboroso",
+            "text": ""
+          }
+        }
+      },
+      "block_order": [
+        "card_RNd3Tq",
+        "card_YJTUk3",
+        "card_yMj4EK"
+      ],
+      "disabled": true,
+      "name": "Shotz – Benefits",
+      "settings": {
+        "eyebrow": "Por que SHOTZ é a escolha certa",
+        "heading": "Um jeito mais simples e fácil de tomar sua proteína",
+        "subheading": "",
+        "bg_image": "shopify://shop_images/hf_20260915_172153_6cb4e6c0-1c6a-4715-b0c3-fccefc2fd427.png",
+        "bg_image_mobile": "shopify://shop_images/hf_20260915_172153_6cb4e6c0-1c6a-4715-b0c3-fccefc2fd427.png",
+        "bg_position": "center",
+        "overlay_color": "#000000",
+        "overlay_opacity": 50,
+        "min_height": 0,
+        "background_color": "#0d0d0d"
+      }
+    },
+    "proteina_stats_KecjAk": {
+      "type": "proteina-stats",
+      "blocks": {
+        "stat_CAVTHV": {
+          "type": "stat",
+          "settings": {
+            "number": "23g de proteína",
+            "title": "",
+            "description": ""
+          }
+        },
+        "stat_WEaiLW": {
+          "type": "stat",
+          "settings": {
+            "number": "100ml. Dois goles. 5 segundos",
+            "title": "",
+            "description": ""
+          }
+        },
+        "stat_BTiEFK": {
+          "type": "stat",
+          "settings": {
+            "number": "Fácil e saboroso",
+            "title": "",
+            "description": ""
+          }
+        }
+      },
+      "block_order": [
+        "stat_CAVTHV",
+        "stat_WEaiLW",
+        "stat_BTiEFK"
+      ],
+      "disabled": true,
+      "name": "Proteína Stats",
+      "settings": {
+        "image": "shopify://shop_images/teste_pure_genius.webp",
+        "image_position": "right",
+        "heading": "",
+        "paragraph": "",
+        "background_color": "#f0efeb",
+        "heading_color": "#000000",
+        "paragraph_color": "#696565",
+        "accent_color": "#000000",
+        "stat_title_color": "#000000",
+        "stat_description_color": "#8a8a8a",
+        "button_text": "Quero experimentar",
+        "button_link": "",
+        "button_bg_color": "#1b2030",
+        "button_text_color": "#ffffff",
+        "padding_top": 80,
+        "padding_bottom": 80,
+        "reveal_on_scroll": true
+      }
+    },
+    "shotz_divider_pDL8gb": {
+      "type": "shotz-divider",
+      "name": "Divisor",
+      "settings": {
+        "shape": "triangle",
+        "position": "bottom",
+        "flip": false,
+        "invert": false,
+        "height": 35,
+        "height_mobile": 16,
+        "width": 152,
+        "color_mode": "auto",
+        "color": "#f0efeb"
+      }
+    },
+    "proteina_stats_48PbKL": {
+      "type": "proteina-stats",
+      "blocks": {
+        "stat_eipniz": {
+          "type": "stat",
+          "settings": {
+            "number": "Rotina corrida",
+            "title": "Sem tempo para refeição? Proteína em três segundos, entre uma reunião, viagem ou compromisso.",
+            "description": ""
+          }
+        },
+        "stat_TTwmPP": {
+          "type": "stat",
+          "settings": {
+            "number": "Treino",
+            "title": "Proteína prática e leve para complementar sua rotina antes ou depois da atividade física.",
+            "description": ""
+          }
+        },
+        "stat_kRtfcV": {
+          "type": "stat",
+          "settings": {
+            "number": "Controle calórico",
+            "title": "Apenas 95 calorias. Uma dose prática de proteína que cabe na sua estratégia alimentar.",
+            "description": ""
+          }
+        },
+        "stat_EUfdX8": {
+          "type": "stat",
+          "settings": {
+            "number": "Pouco apetite",
+            "title": "Para quem tem dificuldade em consumir proteína em refeições maiores. Leve, líquida e fácil de consumir.",
+            "description": ""
+          }
+        }
+      },
+      "block_order": [
+        "stat_eipniz",
+        "stat_TTwmPP",
+        "stat_kRtfcV",
+        "stat_EUfdX8"
+      ],
+      "name": "Proteína Stats",
+      "settings": {
+        "image": "shopify://shop_images/hf_20261117_150152_d061142f-6a0a-40e9-a8ca-c4df4526214e.png",
+        "image_position": "left",
+        "heading": "Proteína fácil que cabe na sua rotina",
+        "heading_highlight": "sua rotina",
+        "list_style": "topics",
+        "show_dividers": false,
+        "paragraph": "",
+        "background_color": "#f0efeb",
+        "heading_color": "#141a2a",
+        "highlight_color": "#005b9c",
+        "paragraph_color": "#4a5064",
+        "accent_color": "#005b9c",
+        "stat_title_color": "#4a5064",
+        "stat_description_color": "#4a5064",
+        "button_text": "Quero experimentar",
+        "button_link": "",
+        "button_bg_color": "#0077c8",
+        "button_text_color": "#ffffff",
+        "button_full_width_mobile": false,
+        "padding_top": 80,
+        "padding_bottom": 80,
+        "reveal_on_scroll": true
+      }
+    },
+    "shotz_divider_DrHtC4": {
+      "type": "shotz-divider",
+      "name": "Divisor",
+      "settings": {
+        "shape": "triangle",
+        "position": "top",
+        "flip": true,
+        "invert": false,
+        "height": 40,
+        "height_mobile": 16,
+        "width": 136,
+        "color_mode": "auto",
+        "color": "#000000"
+      }
+    },
+    "shotz_problem_grid_mFgaUC": {
+      "type": "shotz-problem-grid",
+      "blocks": {
+        "card_AmhCaF": {
+          "type": "card",
+          "settings": {
+            "icon": "relogio",
+            "title": "Vidas agitadas",
+            "body": "<p>Sem tempo para refeição? proteína em três segundos, entre uma chama e outra</p>"
+          }
+        },
+        "card_YLgrbX": {
+          "type": "card",
+          "settings": {
+            "icon": "corredor",
+            "title": "Treino",
+            "body": "<p>Proteína sem a refeição pesada antes ou depois da sessão</p>"
+          }
+        },
+        "card_aiq9jd": {
+          "type": "card",
+          "settings": {
+            "icon": "cruz-medica",
+            "title": "GLP-1",
+            "body": "<p>Quando comer fica mais difícil, proteína em pouco volume</p>"
+          }
+        },
+        "card_fpKLf3": {
+          "type": "card",
+          "settings": {
+            "icon": "prato",
+            "title": "Dieta",
+            "body": "<p>Só 95 calorias. Cabe praticamente em qualquer dieta de restrição calórica</p>"
+          }
+        },
+        "card_bg3E8y": {
+          "type": "card",
+          "settings": {
+            "icon": "estomago",
+            "title": "Estômagos sensíveis",
+            "body": "<p>Leve, líquido, sem inchaço e nem textura farinhenta</p>"
+          }
+        },
+        "card_6xLbxD": {
+          "type": "card",
+          "settings": {
+            "icon": "raio",
+            "title": "Fora de casa",
+            "body": "<p>Viagem, aeroporto, carro. Sem geladeira, coqueteleira ou água.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "card_AmhCaF",
+        "card_YLgrbX",
+        "card_aiq9jd",
+        "card_fpKLf3",
+        "card_bg3E8y",
+        "card_6xLbxD"
+      ],
+      "disabled": true,
+      "name": "Grade de Problemas",
+      "settings": {
+        "heading_part_1": "Proteína no dia a dia",
+        "heading_part_2": "­­­­ne­­­m sempre é simples.",
+        "heading_tag": "h2",
+        "accent_color": "#000000",
+        "heading_color": "#0d0d0d",
+        "background_color": "#f0efeb",
+        "card_background": "#000000",
+        "card_text_color": "#d8dde4",
+        "columns_desktop": 3,
+        "padding_top": 80,
+        "padding_bottom": 80,
+        "reveal_on_scroll": true
+      }
+    },
+    "blocks_GCR7Li": {
+      "type": "_blocks",
+      "blocks": {
+        "ai_gen_block_f3d7375_fRNYgJ": {
+          "type": "ai_gen_block_f3d7375",
+          "settings": {
+            "title": "Shotz vs. whey tradicional vs. suco de colágeno",
+            "title_size": 36,
+            "title_color": "#000000",
+            "shotz_name": "",
+            "shotz_image": "shopify://shop_images/Sem_nome_1200_x_300_px_1.png",
+            "whey_name": "Whey tradicional",
+            "collagen_name": "Suco / refri de colágeno",
+            "attr_1_name": "23g de proteína enriquecida",
+            "attr_1_shotz": true,
+            "attr_1_whey": true,
+            "attr_1_collagen": false,
+            "attr_2_name": "",
+            "attr_2_shotz": true,
+            "attr_2_whey": false,
+            "attr_2_collagen": false,
+            "attr_3_name": "Menos de 1g de carboidrato",
+            "attr_3_shotz": true,
+            "attr_3_whey": false,
+            "attr_3_collagen": false,
+            "attr_4_name": "Textura leve, pronta pra beber",
+            "attr_4_shotz": true,
+            "attr_4_whey": false,
+            "attr_4_collagen": true,
+            "attr_5_name": "Gosto de suco e refrescância",
+            "attr_5_shotz": true,
+            "attr_5_whey": false,
+            "attr_5_collagen": true,
+            "attr_6_name": "Sem lactose, não estufa",
+            "attr_6_shotz": true,
+            "attr_6_whey": false,
+            "attr_6_collagen": true,
+            "shotz_column_bg_color": "#e9e7e2",
+            "shotz_column_text_color": "#000000",
+            "accent_color": "#000000",
+            "divider_color": "#000000",
+            "check_icon_color": "#000000",
+            "check_icon_stroke": "#ffffff",
+            "cross_icon_color": "#ff6b5a",
+            "cross_icon_stroke": "#ffffff",
+            "background_image_opacity": 20,
+            "table_background_color": "#f6f5f3",
+            "table_text_color": "#000000",
+            "table_border_radius": 16,
+            "reveal_on_scroll": true
+          },
+          "blocks": {}
+        }
+      },
+      "block_order": [
+        "ai_gen_block_f3d7375_fRNYgJ"
+      ],
+      "name": "Comparativo Shotz",
+      "settings": {}
+    },
+    "section_tdzjcT": {
+      "type": "section",
+      "blocks": {
+        "text_htd8eV": {
+          "type": "text",
+          "name": "t:names.heading",
+          "settings": {
+            "text": "<h2>Perguntas frequentes</h2>",
+            "width": "fit-content",
+            "max_width": "narrow",
+            "alignment": "left",
+            "type_preset": "h3",
+            "font": "var(--font-body--family)",
+            "font_size": "1rem",
+            "line_height": "normal",
+            "letter_spacing": "normal",
+            "case": "none",
+            "wrap": "pretty",
+            "color": "var(--color-foreground)",
+            "background": false,
+            "background_color": "#00000026",
+            "corner_radius": 0,
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {}
+        },
+        "accordion_xE47LP": {
+          "type": "accordion",
+          "name": "t:names.accordion",
+          "settings": {
+            "icon": "caret",
+            "dividers": true,
+            "type_preset": "h5",
+            "inherit_color_scheme": true,
+            "color_scheme": "",
+            "border": "none",
+            "border_width": 1,
+            "border_opacity": 100,
+            "border_radius": 0,
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0,
+            "reveal_on_scroll": true
+          },
+          "blocks": {
+            "accordion_row_8cfHPH": {
+              "type": "_accordion-row",
+              "settings": {
+                "heading": "O que é uma proteína completa?",
+                "open_by_default": false,
+                "icon": "none",
+                "width": 20
+              },
+              "blocks": {
+                "text_VRkQPB": {
+                  "type": "text",
+                  "settings": {
+                    "text": "<p>Nosso objetivo é que cada cliente fique totalmente satisfeito com a compra. Se não for o caso, avise-nos e faremos o nosso melhor para resolver a situação com você.</p>",
+                    "width": "100%",
+                    "max_width": "normal",
+                    "alignment": "left",
+                    "type_preset": "rte",
+                    "font": "var(--font-body--family)",
+                    "font_size": "1rem",
+                    "line_height": "normal",
+                    "letter_spacing": "normal",
+                    "case": "none",
+                    "wrap": "pretty",
+                    "color": "var(--color-foreground)",
+                    "background": false,
+                    "background_color": "#00000026",
+                    "corner_radius": 0,
+                    "padding-block-start": 0,
+                    "padding-block-end": 0,
+                    "padding-inline-start": 0,
+                    "padding-inline-end": 0
+                  },
+                  "blocks": {}
+                }
+              },
+              "block_order": [
+                "text_VRkQPB"
+              ]
+            },
+            "accordion_row_R3cTt4": {
+              "type": "_accordion-row",
+              "settings": {
+                "heading": "Alguma compra é de liquidação?",
+                "open_by_default": false,
+                "icon": "none",
+                "width": 20
+              },
+              "blocks": {
+                "text_e3mFEw": {
+                  "type": "text",
+                  "settings": {
+                    "text": "<p>Não podemos aceitar devoluções de determinados itens. Eles serão cuidadosamente marcados antes da compra.</p>",
+                    "width": "100%",
+                    "max_width": "normal",
+                    "alignment": "left",
+                    "type_preset": "rte",
+                    "font": "var(--font-body--family)",
+                    "font_size": "1rem",
+                    "line_height": "normal",
+                    "letter_spacing": "normal",
+                    "case": "none",
+                    "wrap": "pretty",
+                    "color": "var(--color-foreground)",
+                    "background": false,
+                    "background_color": "#00000026",
+                    "corner_radius": 0,
+                    "padding-block-start": 0,
+                    "padding-block-end": 0,
+                    "padding-inline-start": 0,
+                    "padding-inline-end": 0
+                  },
+                  "blocks": {}
+                }
+              },
+              "block_order": [
+                "text_e3mFEw"
+              ]
+            },
+            "accordion_row_ekTf4e": {
+              "type": "_accordion-row",
+              "name": "t:names.accordion_row",
+              "settings": {
+                "heading": "Quando receberei meu pedido?",
+                "open_by_default": false,
+                "icon": "none",
+                "width": 20
+              },
+              "blocks": {
+                "text_N9QA36": {
+                  "type": "text",
+                  "name": "t:names.text",
+                  "settings": {
+                    "text": "<p>Trabalharemos rapidamente para enviar seu pedido o mais rápido possível. Assim que seu pedido for enviado, você receberá um e-mail com mais informações. Os prazos de entrega variam dependendo da sua localização.</p>",
+                    "width": "100%",
+                    "max_width": "normal",
+                    "alignment": "left",
+                    "type_preset": "rte",
+                    "font": "var(--font-body--family)",
+                    "font_size": "1rem",
+                    "line_height": "normal",
+                    "letter_spacing": "normal",
+                    "case": "none",
+                    "wrap": "pretty",
+                    "color": "var(--color-foreground)",
+                    "background": false,
+                    "background_color": "#00000026",
+                    "corner_radius": 0,
+                    "padding-block-start": 0,
+                    "padding-block-end": 0,
+                    "padding-inline-start": 0,
+                    "padding-inline-end": 0
+                  },
+                  "blocks": {}
+                }
+              },
+              "block_order": [
+                "text_N9QA36"
+              ]
+            },
+            "accordion_row_VU7aAR": {
+              "type": "_accordion-row",
+              "name": "t:names.accordion_row",
+              "settings": {
+                "heading": "Onde seus produtos são fabricados?",
+                "open_by_default": false,
+                "icon": "none",
+                "width": 20
+              },
+              "blocks": {
+                "text_fJMqew": {
+                  "type": "text",
+                  "name": "t:names.text",
+                  "settings": {
+                    "text": "<p>Nossos produtos são fabricados local e globalmente. Selecionamos cuidadosamente nossos parceiros de fabricação para garantir que nossos produtos tenham alta qualidade e um valor justo.</p>",
+                    "width": "100%",
+                    "max_width": "normal",
+                    "alignment": "left",
+                    "type_preset": "rte",
+                    "font": "var(--font-body--family)",
+                    "font_size": "1rem",
+                    "line_height": "normal",
+                    "letter_spacing": "normal",
+                    "case": "none",
+                    "wrap": "pretty",
+                    "color": "var(--color-foreground)",
+                    "background": false,
+                    "background_color": "#00000026",
+                    "corner_radius": 0,
+                    "padding-block-start": 0,
+                    "padding-block-end": 0,
+                    "padding-inline-start": 0,
+                    "padding-inline-end": 0
+                  },
+                  "blocks": {}
+                }
+              },
+              "block_order": [
+                "text_fJMqew"
+              ]
+            },
+            "accordion_row_UzpLna": {
+              "type": "_accordion-row",
+              "name": "t:names.accordion_row",
+              "settings": {
+                "heading": "Qual é o custo do frete?",
+                "open_by_default": false,
+                "icon": "none",
+                "width": 20
+              },
+              "blocks": {
+                "text_bamDpn": {
+                  "type": "text",
+                  "name": "t:names.text",
+                  "settings": {
+                    "text": "<p>O frete é calculado com base na sua localização e nos itens do seu pedido. Você sempre saberá o preço do frete antes de comprar.</p>",
+                    "width": "100%",
+                    "max_width": "normal",
+                    "alignment": "left",
+                    "type_preset": "rte",
+                    "font": "var(--font-body--family)",
+                    "font_size": "1rem",
+                    "line_height": "normal",
+                    "letter_spacing": "normal",
+                    "case": "none",
+                    "wrap": "pretty",
+                    "color": "var(--color-foreground)",
+                    "background": false,
+                    "background_color": "#00000026",
+                    "corner_radius": 0,
+                    "padding-block-start": 0,
+                    "padding-block-end": 0,
+                    "padding-inline-start": 0,
+                    "padding-inline-end": 0
+                  },
+                  "blocks": {}
+                }
+              },
+              "block_order": [
+                "text_bamDpn"
+              ]
+            }
+          },
+          "block_order": [
+            "accordion_row_8cfHPH",
+            "accordion_row_R3cTt4",
+            "accordion_row_ekTf4e",
+            "accordion_row_VU7aAR",
+            "accordion_row_UzpLna"
+          ]
+        }
+      },
+      "block_order": [
+        "text_htd8eV",
+        "accordion_xE47LP"
+      ],
+      "name": "t:names.faq_section",
+      "settings": {
+        "content_direction": "column",
+        "vertical_on_mobile": true,
+        "horizontal_alignment": "flex-start",
+        "vertical_alignment": "center",
+        "align_baseline": false,
+        "horizontal_alignment_flex_direction_column": "flex-start",
+        "vertical_alignment_flex_direction_column": "center",
+        "gap": 32,
+        "section_width": "page-width",
+        "section_height": "",
+        "section_height_custom": 50,
+        "color_scheme": "",
+        "background_media": "none",
+        "video_position": "cover",
+        "background_image_position": "cover",
+        "border": "none",
+        "border_width": 1,
+        "border_opacity": 100,
+        "border_radius": 0,
+        "toggle_overlay": false,
+        "overlay_color": "#00000026",
+        "overlay_style": "solid",
+        "gradient_direction": "to top",
+        "padding-block-start": 48,
+        "padding-block-end": 48
+      }
+    }
+  },
+  "order": [
+    "main",
+    "shotz_divider_mttDDJ",
+    "blocks_tBwT3X",
+    "shotz_benefits_pdp_xh4QbY",
+    "shotz_benefits_bgxU7C",
+    "proteina_stats_KecjAk",
+    "shotz_divider_pDL8gb",
+    "proteina_stats_48PbKL",
+    "shotz_divider_DrHtC4",
+    "shotz_problem_grid_mFgaUC",
+    "blocks_GCR7Li",
+    "section_tdzjcT"
+  ]
+}
