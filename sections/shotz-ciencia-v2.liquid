@@ -1,0 +1,174 @@
+{%- comment -%}
+  Shotz — Página "A ciência" (versão "Dois goles").
+  HTML de src/ciencia.html e src/partials/goles.html do site SHOTZ v2
+  (github.com/thiagolazarin/shotz-v2, branch rebranding/dois-goles).
+  Visual em assets/shotz-ciencia-v2.css (prefixo .szc).
+  Use com o modelo de página "ciencia" (templates/page.ciencia.json).
+{%- endcomment -%}
+
+{%- liquid
+  assign p_tropical = section.settings.product_tropical
+  assign p_cranberry = section.settings.product_cranberry
+  assign url_tropical = p_tropical.url | default: '/products/shot-frutas-amarelas'
+  assign url_cranberry = p_cranberry.url | default: '/products/shotz-cranberry'
+-%}
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@700..800&family=Plus+Jakarta+Sans:wght@400..700&display=swap">
+{{ 'shotz-ciencia-v2.css' | asset_url | stylesheet_tag }}
+
+<div
+  class="szc"
+  data-sabor="frutas-tropicais"
+>
+  {%- comment -%} Abertura: uma garrafa para cada aminoácido essencial; elas enchem uma a uma {%- endcomment -%}
+  <section class="nove" aria-labelledby="sx-title-{{ section.id }}">
+    <div class="faixa">
+      <h1 id="sx-title-{{ section.id }}" class="t1 t1--menor"><span class="sr">A ciência por trás da SHOTZ. </span>Não é milagre. <br>É ciência.</h1>
+      <p class="nove__sub">Os nove aminoácidos essenciais, aqueles que o corpo não produz sozinho, em um shot de 100ml.</p>
+      <ul class="nove__lista" data-encher aria-label="Aminoácidos essenciais">
+        <li><span class="nivel" style="--i:0"></span>Leucina</li>
+        <li><span class="nivel" style="--i:1"></span>Valina</li>
+        <li><span class="nivel" style="--i:2"></span>Isoleucina</li>
+        <li><span class="nivel" style="--i:3"></span>Lisina</li>
+        <li><span class="nivel" style="--i:4"></span>Fenilalanina</li>
+        <li><span class="nivel" style="--i:5"></span>Metionina</li>
+        <li><span class="nivel" style="--i:6"></span>Histidina</li>
+        <li><span class="nivel" style="--i:7"></span>Treonina</li>
+        <li><span class="nivel" style="--i:8"></span>Triptofano</li>
+      </ul>
+    </div>
+  </section>
+
+  {%- comment -%} Por dentro da fórmula: a conta {%- endcomment -%}
+  <section class="conta" aria-labelledby="sx-formula-title-{{ section.id }}">
+    <div class="faixa">
+      <div class="conta__topo">
+        <h2 id="sx-formula-title-{{ section.id }}" class="t2">O que nos diferencia dos demais?</h2>
+        <p>Você já tomou colágeno achando que estava tomando proteína para seu músculo. Ele tem benefícios reais, mas sozinho não entrega as nove peças essenciais: é como uma receita de bolo sem fermento. Todos os outros ingredientes estão lá, o bolo só não cresce.</p>
+      </div>
+      <div class="conta__soma">
+        <div class="conta__parte"><h3 class="t3">Colágeno hidrolisado</h3><p>O ponto de partida da fórmula.</p></div>
+        <span class="conta__sinal" role="img" aria-label="mais"></span>
+        <div class="conta__parte"><h3 class="t3">Mix de aminoácidos</h3><p>L-leucina, L-valina, L-isoleucina, L-lisina, L-fenilalanina, L-metionina, L-histidina, L-treonina, L-triptofano e L-cistina.</p></div>
+        <span class="conta__sinal conta__sinal--igual" role="img" aria-label="igual a"></span>
+        <div class="conta__parte conta__parte--final"><h3 class="t3">Proteína completa</h3><p>Pegamos o melhor do colágeno e completamos exatamente o que faltava. O resultado não é colágeno com proteína, é colágeno transformado em proteína completa.</p></div>
+      </div>
+    </div>
+  </section>
+
+  {%- comment -%} Concentração: cada garrafa enche na proporção dos 23g {%- endcomment -%}
+  <section class="niveis" aria-labelledby="sx-conc-title-{{ section.id }}">
+    <div class="faixa niveis__grade">
+      <div class="niveis__texto">
+        <h2 id="sx-conc-title-{{ section.id }}" class="t2">O que faz a Shotz ser diferente?</h2>
+        <p>Proteína enriquecida com todos os aminoácidos essenciais. Por shot de 100ml, com o nível de cada garrafa em proporção aos 23g de proteína.</p>
+      </div>
+      <ul class="niveis__lista" data-encher>
+        <li><span class="nivel" style="--p:100;--i:0"></span><b>23g</b>Proteína</li>
+        <li><span class="nivel" style="--p:21.7;--i:1"></span><b>+5g</b>EAA</li>
+        <li><span class="nivel" style="--p:10.9;--i:2"></span><b>+2,5g</b>BCAA</li>
+        <li><span class="nivel" style="--p:5.2;--i:3"></span><b>+1,2g</b>Leucina</li>
+      </ul>
+    </div>
+  </section>
+
+  {%- comment -%} Rótulo {%- endcomment -%}
+  <section class="rotulos" aria-labelledby="sx-facts-title-{{ section.id }}">
+    <div class="faixa rotulos__topo">
+      <h2 id="sx-facts-title-{{ section.id }}" class="t2">Sem lactose. <br>Sem glúten. <br>Sem adição de açúcares.</h2>
+      <p>Adoçado com sucralose. Pronto para beber: é só abrir, sem preparo. Validade de 12 meses. Alérgicos: pode conter soja.</p>
+    </div>
+    <div class="rotulos__par">
+      <article class="rotulo" data-sabor="frutas-tropicais">
+        <h3 class="sabor__nome">Frutas Tropicais</h3>
+        <dl>
+          <div><dt>Porção</dt><dd>1 shot (100ml)</dd></div>
+          <div><dt>Proteína</dt><dd>23g</dd></div>
+          <div><dt>Valor energético</dt><dd>95 kcal</dd></div>
+          <div><dt>Carboidratos</dt><dd>0,8g</dd></div>
+          <div><dt>Gorduras</dt><dd>0g</dd></div>
+          <div><dt>Açúcares adicionados</dt><dd>0g</dd></div>
+        </dl>
+        <a class="btn btn--g" href="{{ url_tropical }}">Ver Frutas Tropicais</a>
+      </article>
+      <article class="rotulo" data-sabor="cranberry">
+        <h3 class="sabor__nome">Cranberry</h3>
+        <dl>
+          <div><dt>Porção</dt><dd>1 shot (100ml)</dd></div>
+          <div><dt>Proteína</dt><dd>23g</dd></div>
+          <div><dt>Valor energético</dt><dd>95 kcal</dd></div>
+          <div><dt>Carboidratos</dt><dd>0,8g</dd></div>
+          <div><dt>Gorduras</dt><dd>0g</dd></div>
+          <div><dt>Açúcares adicionados</dt><dd>0g</dd></div>
+        </dl>
+        <a class="btn btn--g" href="{{ url_cranberry }}">Ver Cranberry</a>
+      </article>
+    </div>
+    <div class="faixa">
+      <details class="nutri">
+        <summary>Ingredientes e conservação</summary>
+        <div class="nutri__corpo">
+          <h3>Ingredientes</h3>
+          <p>Água, colágeno hidrolisado, mix exclusivo de aminoácidos (L-leucina, L-valina, L-isoleucina, L-lisina, L-fenilalanina, L-metionina, L-histidina, L-treonina, L-triptofano e L-cistina), acidulantes ácido cítrico e ácido málico, aromatizantes, edulcorante sucralose, conservantes benzoato de sódio e sorbato de potássio, corante betacaroteno.</p>
+          <p><b>NÃO CONTÉM GLÚTEN.</b><br><b>ALÉRGICOS: PODE CONTER SOJA.</b></p>
+          <h3>Conservação</h3>
+          <p>Validade: 12 meses. Manter em local seco, fresco e ao abrigo da luz. Após aberto, consumir imediatamente.</p>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  {%- comment -%} Diga adeus para o shake de proteína (src/partials/goles.html) {%- endcomment -%}
+  <section class="adeus" aria-labelledby="cta-title-{{ section.id }}">
+    <div class="faixa adeus__grade">
+      <div class="adeus__texto">
+        <h2 id="cta-title-{{ section.id }}" class="t1 t1--menor">Diga adeus para o shake de proteína</h2>
+        <p>23g de proteína em 100ml. É só abrir e beber, sem preparo.</p>
+        <a class="btn btn--g" href="{{ url_tropical }}">Quero experimentar</a>
+      </div>
+      <div class="adeus__garrafas" aria-hidden="true">
+        <img src="{{ 'shotz-bottle-tropical.webp' | asset_url }}" alt="" width="400" height="984" loading="lazy">
+        <img src="{{ 'shotz-bottle-cranberry.webp' | asset_url }}" alt="" width="400" height="992" loading="lazy">
+      </div>
+    </div>
+  </section>
+</div>
+
+<script>
+  /* As garrafas enchem quando aparecem na tela (src/js/main.js, [data-encher]) */
+  (function () {
+    var root = document.currentScript.previousElementSibling;
+    if (!root || !root.classList.contains('szc')) return;
+    root.classList.add('is-js');
+    var grupos = root.querySelectorAll('[data-encher]');
+    if (!('IntersectionObserver' in window)) {
+      grupos.forEach(function (g) { g.classList.add('is-cheio'); });
+      return;
+    }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) { en.target.classList.add('is-cheio'); io.unobserve(en.target); }
+      });
+    }, { threshold: 0.25 });
+    grupos.forEach(function (g) { io.observe(g); });
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Shotz — A ciência (v2)",
+  "tag": "section",
+  "class": "shotz-ciencia-v2-section",
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "Página \"A ciência\" do site SHOTZ v2 (versão Dois goles). Os botões levam aos produtos abaixo."
+    },
+    { "type": "product", "id": "product_tropical", "label": "Produto Frutas Tropicais" },
+    { "type": "product", "id": "product_cranberry", "label": "Produto Cranberry" }
+  ],
+  "presets": [{ "name": "Shotz — A ciência (v2)" }]
+}
+{% endschema %}

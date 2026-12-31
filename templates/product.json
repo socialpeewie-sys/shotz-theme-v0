@@ -1394,6 +1394,66 @@
         "gradient_direction": "to top",
         "padding-block-start": 48,
         "padding-block-end": 48
+      },
+      "disabled": true
+    },
+    "shotz_perguntas_v2": {
+      "type": "shotz-perguntas-v2",
+      "blocks": {
+        "pergunta_1": {
+          "type": "pergunta",
+          "settings": {
+            "question": "O que é o SHOTZ?",
+            "answer": "<p>Um suplemento alimentar líquido de proteína, pronto para beber: 23g de proteína em 100ml, com 95 kcal, zero lactose, zero gordura e zero adição de açúcares.</p>"
+          }
+        },
+        "pergunta_2": {
+          "type": "pergunta",
+          "settings": {
+            "question": "O que é uma proteína completa?",
+            "answer": "<p>É a proteína que fornece os nove aminoácidos essenciais, aqueles que o corpo não produz sozinho. No SHOTZ, o colágeno hidrolisado é combinado com um mix de aminoácidos que inclui os nove essenciais.</p>"
+          }
+        },
+        "pergunta_3": {
+          "type": "pergunta",
+          "settings": {
+            "question": "Como devo tomar?",
+            "answer": "<p>É só abrir e beber, sem preparo. Depois de aberto, consuma na hora. Para saber a quantidade ideal para a sua rotina, converse com um nutricionista.</p>"
+          }
+        },
+        "pergunta_4": {
+          "type": "pergunta",
+          "settings": {
+            "question": "Precisa ficar na geladeira?",
+            "answer": "<p>Não é obrigatório. Guarde em local seco e fresco, longe da luz. A validade é de 12 meses.</p>"
+          }
+        },
+        "pergunta_5": {
+          "type": "pergunta",
+          "settings": {
+            "question": "Tem lactose ou glúten?",
+            "answer": "<p>Não. SHOTZ é zero lactose e não contém glúten. Alérgicos: pode conter soja.</p>"
+          }
+        },
+        "pergunta_6": {
+          "type": "pergunta",
+          "settings": {
+            "question": "Como funciona a assinatura?",
+            "answer": "<p>Na assinatura mensal você recebe o mesmo pedido todo mês com 15% de desconto. As condições aparecem no checkout, antes de você confirmar.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "pergunta_1",
+        "pergunta_2",
+        "pergunta_3",
+        "pergunta_4",
+        "pergunta_5",
+        "pergunta_6"
+      ],
+      "settings": {
+        "heading": "Perguntas frequentes",
+        "first_open": true
       }
     }
   },
@@ -1409,6 +1469,7 @@
     "shotz_divider_DrHtC4",
     "shotz_problem_grid_mFgaUC",
     "blocks_GCR7Li",
-    "section_tdzjcT"
+    "section_tdzjcT",
+    "shotz_perguntas_v2"
   ]
 }

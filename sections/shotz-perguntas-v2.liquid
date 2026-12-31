@@ -1,0 +1,94 @@
+{%- comment -%}
+  Shotz — Perguntas frequentes (versão "Dois goles").
+  HTML de src/partials/faq.html do site SHOTZ v2
+  (github.com/thiagolazarin/shotz-v2, branch rebranding/dois-goles).
+  Visual em assets/shotz-ciencia-v2.css (prefixo .szc). Cada pergunta é um bloco.
+{%- endcomment -%}
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@700..800&family=Plus+Jakarta+Sans:wght@400..700&display=swap">
+{{ 'shotz-ciencia-v2.css' | asset_url | stylesheet_tag }}
+
+<div class="szc" data-sabor="frutas-tropicais">
+  <section class="perguntas" id="perguntas" aria-labelledby="faq-title-{{ section.id }}">
+    <div class="faixa perguntas__grade">
+      <h2 id="faq-title-{{ section.id }}" class="t2">{{ section.settings.heading }}</h2>
+      <div class="acc">
+        {%- for block in section.blocks -%}
+          <details {% if forloop.first and section.settings.first_open %}open{% endif %} {{ block.shopify_attributes }}>
+            <summary>{{ block.settings.question }}</summary>
+            <div class="acc__body">{{ block.settings.answer }}</div>
+          </details>
+        {%- endfor -%}
+      </div>
+    </div>
+  </section>
+</div>
+
+<script>
+  /* Abre e fecha com altura animada (src/js/main.js, initAccordions) */
+  (function () {
+    var root = document.currentScript.previousElementSibling;
+    if (!root) return;
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    root.querySelectorAll('.acc details').forEach(function (d) {
+      var body = d.querySelector('.acc__body');
+      var anim = null;
+      var closing = false;
+      d.querySelector('summary').addEventListener('click', function (e) {
+        if (reduce || !body.animate) return;
+        e.preventDefault();
+        var opening = anim ? closing : !d.open;
+        var from = anim || !opening ? body.offsetHeight : 0;
+        if (anim) anim.cancel();
+        d.open = true;
+        closing = !opening;
+        d.classList.toggle('is-fechando', closing);
+        var to = opening ? body.scrollHeight : 0;
+        anim = body.animate([{ height: from + 'px' }, { height: to + 'px' }], { duration: opening ? 260 : 200, easing: 'cubic-bezier(0.2, 0.9, 0.25, 1)' });
+        anim.onfinish = function () {
+          if (!opening) d.open = false;
+          d.classList.remove('is-fechando');
+          closing = false;
+          anim = null;
+        };
+      });
+    });
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Shotz — Perguntas (v2)",
+  "tag": "section",
+  "class": "shotz-perguntas-v2-section",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Título", "default": "Perguntas frequentes" },
+    { "type": "checkbox", "id": "first_open", "label": "Primeira pergunta aberta", "default": true }
+  ],
+  "blocks": [
+    {
+      "type": "pergunta",
+      "name": "Pergunta",
+      "settings": [
+        { "type": "text", "id": "question", "label": "Pergunta" },
+        { "type": "richtext", "id": "answer", "label": "Resposta" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Shotz — Perguntas (v2)",
+      "blocks": [
+        { "type": "pergunta", "settings": { "question": "O que é o SHOTZ?", "answer": "<p>Um suplemento alimentar líquido de proteína, pronto para beber: 23g de proteína em 100ml, com 95 kcal, zero lactose, zero gordura e zero adição de açúcares.</p>" } },
+        { "type": "pergunta", "settings": { "question": "O que é uma proteína completa?", "answer": "<p>É a proteína que fornece os nove aminoácidos essenciais, aqueles que o corpo não produz sozinho. No SHOTZ, o colágeno hidrolisado é combinado com um mix de aminoácidos que inclui os nove essenciais.</p>" } },
+        { "type": "pergunta", "settings": { "question": "Como devo tomar?", "answer": "<p>É só abrir e beber, sem preparo. Depois de aberto, consuma na hora. Para saber a quantidade ideal para a sua rotina, converse com um nutricionista.</p>" } },
+        { "type": "pergunta", "settings": { "question": "Precisa ficar na geladeira?", "answer": "<p>Não é obrigatório. Guarde em local seco e fresco, longe da luz. A validade é de 12 meses.</p>" } },
+        { "type": "pergunta", "settings": { "question": "Tem lactose ou glúten?", "answer": "<p>Não. SHOTZ é zero lactose e não contém glúten. Alérgicos: pode conter soja.</p>" } },
+        { "type": "pergunta", "settings": { "question": "Como funciona a assinatura?", "answer": "<p>Na assinatura mensal você recebe o mesmo pedido todo mês com 15% de desconto. As condições aparecem no checkout, antes de você confirmar.</p>" } }
+      ]
+    }
+  ]
+}
+{% endschema %}
