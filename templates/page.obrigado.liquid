@@ -15,12 +15,13 @@
     {%- render 'fonts' -%}
     {%- render 'theme-styles-variables' -%}
 
+    {% render 'shotz-prelaunch-assets' %}
     {{ 'shotz-obrigado.css' | asset_url | stylesheet_tag }}
 
     {{ content_for_header }}
   </head>
 
-  <body class="shotz-prelaunch">
+  <body class="shotz-prelaunch-page">
     {% section 'shotz-obrigado-page' %}
   </body>
 </html>

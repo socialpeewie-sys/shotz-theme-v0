@@ -5,6 +5,7 @@
 
   @param {string} label - Texto do botão
   @param {string} [link] - URL opcional; vazio abre o modal de cadastro
+  @param {boolean} [new_tab] - Abre o link em outra aba
 {% enddoc %}
 
 {%- if label != blank -%}
@@ -15,7 +16,7 @@
     </span>
   {%- endcapture -%}
   {%- if link != blank -%}
-    <a href="{{ link }}" class="spl-btn">{{ content }}</a>
+    <a href="{{ link }}" class="spl-btn"{% if new_tab %} target="_blank" rel="noopener"{% endif %}>{{ content }}</a>
   {%- else -%}
     <button type="button" class="spl-btn" data-spl-open-modal>{{ content }}</button>
   {%- endif -%}
