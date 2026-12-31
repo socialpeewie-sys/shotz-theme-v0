@@ -34,7 +34,7 @@
             "zoom": true,
             "video_loop": false,
             "hide_variants": false,
-            "show_highlights": true,
+            "show_highlights": false,
             "highlights_max_images": 8,
             "highlight_1_icon": "muscle",
             "highlight_1_title": "23g de proteína",
@@ -745,13 +745,13 @@
         "button_link": "",
         "button_gap_mobile": 24,
         "button_gap": 24,
-        "background_color": "#FFFFFF",
+        "background_color": "#ffffff",
         "media_bg": "#f5e39e",
         "heading_color": "#000000",
         "text_color": "#000000",
-        "card_bg": "#FFFFFF",
+        "card_bg": "#ffffff",
         "card_divider": "#646464",
-        "button_bg": "#1572B8",
+        "button_bg": "#1572b8",
         "button_text": "#ffffff",
         "padding_top_mobile": 16,
         "padding_bottom_mobile": 32,
@@ -1367,6 +1367,7 @@
         "text_htd8eV",
         "accordion_xE47LP"
       ],
+      "disabled": true,
       "name": "t:names.faq_section",
       "settings": {
         "content_direction": "column",
@@ -1394,8 +1395,7 @@
         "gradient_direction": "to top",
         "padding-block-start": 48,
         "padding-block-end": 48
-      },
-      "disabled": true
+      }
     },
     "shotz_perguntas_v2": {
       "type": "shotz-perguntas-v2",
