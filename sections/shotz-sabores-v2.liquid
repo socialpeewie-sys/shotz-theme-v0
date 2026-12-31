@@ -1,0 +1,91 @@
+{%- comment -%}
+  Shotz — Escolha o seu sabor (versão "Dois goles").
+  HTML gerado por scripts/build.mjs (painel "sabores") do site SHOTZ v2
+  (github.com/thiagolazarin/shotz-v2, branch rebranding/dois-goles).
+  Visual em assets/shotz-ciencia-v2.css (prefixo .szc). Cada sabor é um bloco.
+{%- endcomment -%}
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@700..800&family=Plus+Jakarta+Sans:wght@400..700&display=swap">
+{{ 'shotz-ciencia-v2.css' | asset_url | stylesheet_tag }}
+
+<div class="szc" data-sabor="frutas-tropicais">
+  <section class="sabores" id="sabores" aria-labelledby="sabores-title-{{ section.id }}">
+    <h2 id="sabores-title-{{ section.id }}" class="sr">{{ section.settings.heading }}</h2>
+    <div class="sabores__par">
+      {%- for block in section.blocks -%}
+        {%- liquid
+          assign p = block.settings.product
+          assign flavor = block.settings.flavor | default: p.title
+          assign img = block.settings.image
+          if img == blank and block.settings.image_file != blank
+            assign img = images[block.settings.image_file]
+          endif
+          if img == blank
+            assign img = p.featured_image
+          endif
+          assign reviews = block.settings.reviews_count
+          if reviews == blank
+            assign reviews = p.metafields.reviews.rating_count.value
+          endif
+        -%}
+        <article class="sabor" data-sabor="{{ block.settings.sabor }}" {{ block.shopify_attributes }}>
+          <h3 class="sabor__nome">{{ flavor }}</h3>
+          {%- if img != blank -%}
+            {{ img | image_url: width: 1250 | image_tag: class: 'sabor__foto', alt: block.settings.image_alt, loading: 'lazy', width: 900, height: 900, widths: '600, 900, 1250', sizes: '(min-width: 760px) 50vw, 100vw' }}
+          {%- endif -%}
+          <div class="sabor__pe">
+            {%- if p != blank -%}
+              <p class="sabor__preco"><span>{{ block.settings.box_text }}</span><b>{% if p.price_varies %}A partir de {% endif %}{{ p.price_min | money }}</b></p>
+            {%- endif -%}
+            <a class="btn btn--g" href="{{ p.url | default: '#' }}">{{ block.settings.button_label }}<span class="sr"> {{ flavor }}</span></a>
+            {%- if reviews != blank and reviews > 0 -%}
+              <a class="avaliacoes" href="{{ p.url }}"><span aria-hidden="true">
+                {%- for i in (1..5) -%}<svg class="ic" viewBox="0 0 24 24"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9L12 3Z"/></svg>{%- endfor -%}
+              </span>{{ reviews }} avaliações na loja</a>
+            {%- endif -%}
+          </div>
+        </article>
+      {%- endfor -%}
+    </div>
+  </section>
+</div>
+
+{% schema %}
+{
+  "name": "Shotz — Sabores (v2)",
+  "tag": "section",
+  "class": "shotz-sabores-v2-section",
+  "max_blocks": 4,
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Título (só para leitores de tela)", "default": "Escolha o seu sabor" }
+  ],
+  "blocks": [
+    {
+      "type": "sabor",
+      "name": "Sabor",
+      "settings": [
+        { "type": "product", "id": "product", "label": "Produto" },
+        { "type": "text", "id": "flavor", "label": "Nome do sabor", "default": "Frutas Tropicais" },
+        { "type": "select", "id": "sabor", "label": "Cor", "options": [ { "value": "frutas-tropicais", "label": "Amarelo (Frutas Tropicais)" }, { "value": "cranberry", "label": "Vermelho (Cranberry)" } ], "default": "frutas-tropicais" },
+        { "type": "image_picker", "id": "image", "label": "Foto" },
+        { "type": "text", "id": "image_file", "label": "Nome do arquivo da foto em Arquivos (se não escolher acima)", "info": "Sem foto, usa a imagem principal do produto." },
+        { "type": "text", "id": "image_alt", "label": "Texto alternativo da foto" },
+        { "type": "text", "id": "box_text", "label": "Texto acima do preço", "default": "Caixa com 6 shots" },
+        { "type": "text", "id": "button_label", "label": "Botão", "default": "Comprar" },
+        { "type": "number", "id": "reviews_count", "label": "Número de avaliações", "info": "Vazio: usa as avaliações do produto." }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Shotz — Sabores (v2)",
+      "blocks": [
+        { "type": "sabor", "settings": { "flavor": "Frutas Tropicais", "sabor": "frutas-tropicais" } },
+        { "type": "sabor", "settings": { "flavor": "Cranberry", "sabor": "cranberry" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

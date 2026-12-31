@@ -737,11 +737,115 @@
         "pill_text_color": "#561218",
         "reveal_on_scroll": true
       }
+    },
+    "shotz_oque_v2": {
+      "type": "shotz-oque-v2",
+      "blocks": {
+        "numero_1": {
+          "type": "numero",
+          "settings": {
+            "value": "23g",
+            "label": "proteína enriquecida"
+          }
+        },
+        "numero_2": {
+          "type": "numero",
+          "settings": {
+            "value": "95",
+            "label": "kcal"
+          }
+        },
+        "numero_3": {
+          "type": "numero",
+          "settings": {
+            "value": "0,8g",
+            "label": "carboidratos"
+          }
+        },
+        "numero_4": {
+          "type": "numero",
+          "settings": {
+            "value": "Zero",
+            "label": "gorduras"
+          }
+        },
+        "numero_5": {
+          "type": "numero",
+          "settings": {
+            "value": "Zero",
+            "label": "lactose"
+          }
+        },
+        "numero_6": {
+          "type": "numero",
+          "settings": {
+            "value": "Zero",
+            "label": "adição de açúcares"
+          }
+        }
+      },
+      "block_order": [
+        "numero_1",
+        "numero_2",
+        "numero_3",
+        "numero_4",
+        "numero_5",
+        "numero_6"
+      ],
+      "settings": {
+        "heading": "A proteína que acompanha sua rotina",
+        "text": "A Shotz é diferente de qualquer proteína que você já experimentou. É um shot proteico com 23g de proteína e todos os aminoácidos essenciais em uma garrafa de 100ml. Tem sabor de suco e não tem textura arenosa.",
+        "list_label": "Por shot de 100ml",
+        "media_type": "none",
+        "media_position": "bottom",
+        "media_width": "cheia",
+        "image_alt": "",
+        "image_link": "",
+        "video": "shopify://files/videos/hf_20260928_154927_572a43e3-e5fb-49b1-8800-8d56f4a97b14.mp4"
+      }
+    },
+    "shotz_sabores_v2": {
+      "type": "shotz-sabores-v2",
+      "blocks": {
+        "sabor_tropical": {
+          "type": "sabor",
+          "settings": {
+            "product": "shot-frutas-amarelas",
+            "flavor": "Frutas Tropicais",
+            "sabor": "frutas-tropicais",
+            "image_file": "Shotz_Tropical_entre_Frutas_Citricas.png",
+            "image_alt": "Garrafa de SHOTZ FRUTAS TROPICAIS no meio das frutas",
+            "box_text": "Caixa com 6 shots",
+            "button_label": "Comprar"
+          }
+        },
+        "sabor_cranberry": {
+          "type": "sabor",
+          "settings": {
+            "product": "shotz-cranberry",
+            "flavor": "Cranberry",
+            "sabor": "cranberry",
+            "image_file": "hf_20261113_165357_04529fba-58e4-4d68-bee0-1a08e55e19c2.png",
+            "image_alt": "Garrafa de SHOTZ CRANBERRY no meio das frutas",
+            "box_text": "Caixa com 6 shots",
+            "button_label": "Comprar"
+          }
+        }
+      },
+      "block_order": [
+        "sabor_tropical",
+        "sabor_cranberry"
+      ],
+      "settings": {
+        "heading": "Escolha o seu sabor"
+      }
     }
   },
   "order": [
     "hero_banner_xf8AGM",
     "shotz_banner_thMMnV",
+    "shotz_oque_v2",
+    "shotz_sabores_v2",
     "shotz_choose_yours_Gp37ig",
     "shotz_numeros_LEgDf3",
     "blocks_rCKAQq",

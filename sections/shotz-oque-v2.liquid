@@ -1,0 +1,172 @@
+{%- comment -%}
+  Shotz — "A proteína que acompanha sua rotina" (versão "Dois goles").
+  HTML de src/index.html (section.oque) do site SHOTZ v2
+  (github.com/thiagolazarin/shotz-v2, branch rebranding/dois-goles).
+  Visual em assets/shotz-ciencia-v2.css (prefixo .szc). Cada número é um bloco.
+{%- endcomment -%}
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@700..800&family=Plus+Jakarta+Sans:wght@400..700&display=swap">
+{{ 'shotz-ciencia-v2.css' | asset_url | stylesheet_tag }}
+
+{%- liquid
+  assign tem_midia = false
+  if section.settings.media_type == 'image' and section.settings.image != blank
+    assign tem_midia = true
+  elsif section.settings.media_type == 'video' and section.settings.video != blank
+    assign tem_midia = true
+  endif
+  assign fundo = false
+  if tem_midia and section.settings.media_position == 'fundo'
+    assign fundo = true
+  endif
+-%}
+<div class="szc{% if fundo %} oque-fundo oque-fundo--{{ section.settings.text_color }}{% endif %}" data-sabor="frutas-tropicais"{% if fundo %} style="--veu: {{ section.settings.overlay_color }}; --veu-op: {{ section.settings.overlay_opacity | divided_by: 100.0 }};"{% endif %}>
+  {%- capture midia -%}
+    {%- liquid
+      assign mt = section.settings.media_type
+      assign img_d = section.settings.image
+      assign img_m = section.settings.image_mobile | default: img_d
+    -%}
+    {%- if mt == 'image' and img_d != blank -%}
+      <div class="oque__midia oque__midia--{% if fundo %}fundo{% else %}{{ section.settings.media_width }}{% endif %}">
+        {%- if section.settings.image_link != blank and fundo == false -%}<a href="{{ section.settings.image_link }}">{%- endif -%}
+        <picture>
+          {%- if section.settings.image_mobile != blank -%}
+            <source media="(max-width: 759px)" srcset="{{ img_m | image_url: width: 750 }} 750w, {{ img_m | image_url: width: 1100 }} 1100w" sizes="100vw">
+          {%- endif -%}
+          {{ img_d | image_url: width: 2400 | image_tag: class: 'oque__img', alt: section.settings.image_alt, loading: 'lazy', widths: '750, 1100, 1500, 1920, 2400', sizes: '100vw' }}
+        </picture>
+        {%- if section.settings.image_link != blank and fundo == false -%}</a>{%- endif -%}
+      </div>
+    {%- elsif mt == 'video' and section.settings.video != blank -%}
+      <div class="oque__midia oque__midia--{% if fundo %}fundo{% else %}{{ section.settings.media_width }}{% endif %} filme" data-filme-wrap>
+        {{ section.settings.video | video_tag: autoplay: true, muted: true, loop: true, playsinline: true, controls: false, preload: 'metadata', image_size: '1920x', aria-hidden: 'true', tabindex: '-1', class: 'oque__video' }}
+        <button class="filme__btn" type="button" data-filme-btn aria-label="Pausar vídeo">
+          <svg class="ic ic--pause" viewBox="0 0 24 24"><path d="M9 6v12M15 6v12"/></svg>
+          <svg class="ic ic--play" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5L8 5.5Z"/></svg>
+        </button>
+      </div>
+    {%- endif -%}
+  {%- endcapture -%}
+  {%- if section.settings.media_position == 'top' or fundo -%}{{ midia }}{%- endif -%}
+  {%- if fundo -%}<span class="oque-fundo__veu" aria-hidden="true"></span>{%- endif -%}
+  <section class="oque" aria-labelledby="oque-title-{{ section.id }}">
+    <div class="faixa oque__grade">
+      <div class="oque__texto">
+        <h2 id="oque-title-{{ section.id }}" class="t2">{{ section.settings.heading }}</h2>
+        {%- if section.settings.text != blank -%}<p>{{ section.settings.text }}</p>{%- endif -%}
+      </div>
+      <ul class="lateral" aria-label="{{ section.settings.list_label | escape }}">
+        {%- for block in section.blocks -%}
+          <li {{ block.shopify_attributes }}><b>{{ block.settings.value }}</b><span>{{ block.settings.label }}</span></li>
+        {%- endfor -%}
+      </ul>
+    </div>
+  </section>
+  {%- if section.settings.media_position == 'bottom' -%}{{ midia }}{%- endif -%}
+</div>
+
+{%- if section.settings.media_type == 'video' and section.settings.video != blank -%}
+<script>
+  /* Botão pausar/tocar do vídeo (src/js/main.js, .filme) */
+  (function () {
+    var root = document.currentScript.previousElementSibling;
+    if (!root) return;
+    var wrap = root.querySelector('[data-filme-wrap]');
+    if (!wrap) return;
+    var v = wrap.querySelector('video');
+    var btn = wrap.querySelector('[data-filme-btn]');
+    if (!v || !btn) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { v.removeAttribute('autoplay'); v.pause(); }
+    var sync = function () {
+      btn.classList.toggle('is-paused', v.paused);
+      btn.setAttribute('aria-label', v.paused ? 'Tocar vídeo' : 'Pausar vídeo');
+    };
+    btn.addEventListener('click', function () { if (v.paused) { v.play(); } else { v.pause(); } });
+    v.addEventListener('play', sync);
+    v.addEventListener('pause', sync);
+    sync();
+  })();
+</script>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Shotz — O que é (v2)",
+  "tag": "section",
+  "class": "shotz-oque-v2-section",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Título", "default": "A proteína que acompanha sua rotina" },
+    { "type": "textarea", "id": "text", "label": "Texto", "default": "A Shotz é diferente de qualquer proteína que você já experimentou. É um shot proteico com 23g de proteína e todos os aminoácidos essenciais em uma garrafa de 100ml. Tem sabor de suco e não tem textura arenosa." },
+    { "type": "text", "id": "list_label", "label": "Descrição da lista (acessibilidade)", "default": "Por shot de 100ml" },
+    { "type": "header", "content": "Banner ou vídeo" },
+    {
+      "type": "select", "id": "media_type", "label": "Mostrar",
+      "options": [
+        { "value": "none", "label": "Nada" },
+        { "value": "image", "label": "Banner (imagem)" },
+        { "value": "video", "label": "Vídeo" }
+      ],
+      "default": "none"
+    },
+    {
+      "type": "select", "id": "media_position", "label": "Posição",
+      "options": [
+        { "value": "fundo", "label": "Atrás dos textos (fundo)" },
+        { "value": "top", "label": "Acima do título" },
+        { "value": "bottom", "label": "Abaixo dos números" }
+      ],
+      "default": "fundo"
+    },
+    {
+      "type": "select", "id": "media_width", "label": "Largura",
+      "options": [
+        { "value": "cheia", "label": "Tela inteira" },
+        { "value": "margem", "label": "Com margens" }
+      ],
+      "default": "cheia",
+      "info": "Só para acima/abaixo. No fundo, ocupa a seção inteira."
+    },
+    {
+      "type": "select", "id": "text_color", "label": "Cor dos textos (fundo)",
+      "options": [
+        { "value": "branco", "label": "Branco" },
+        { "value": "preto", "label": "Preto" }
+      ],
+      "default": "branco"
+    },
+    { "type": "color", "id": "overlay_color", "label": "Cor do véu sobre a imagem (fundo)", "default": "#000000" },
+    { "type": "range", "id": "overlay_opacity", "label": "Opacidade do véu (fundo)", "min": 0, "max": 90, "step": 5, "unit": "%", "default": 40 },
+    { "type": "image_picker", "id": "image", "label": "Banner — computador" },
+    { "type": "image_picker", "id": "image_mobile", "label": "Banner — celular", "info": "Opcional. Sem ela, usa a do computador." },
+    { "type": "text", "id": "image_alt", "label": "Banner — texto alternativo" },
+    { "type": "url", "id": "image_link", "label": "Banner — link (opcional)", "info": "Não vale quando o banner está no fundo." },
+    { "type": "video", "id": "video", "label": "Vídeo", "info": "Envie o vídeo em Conteúdo > Arquivos. Toca sozinho, sem som e em loop, com botão de pausar." }
+  ],
+  "blocks": [
+    {
+      "type": "numero",
+      "name": "Número",
+      "settings": [
+        { "type": "text", "id": "value", "label": "Valor", "default": "23g" },
+        { "type": "text", "id": "label", "label": "Legenda", "default": "proteína enriquecida" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Shotz — O que é (v2)",
+      "blocks": [
+        { "type": "numero", "settings": { "value": "23g", "label": "proteína enriquecida" } },
+        { "type": "numero", "settings": { "value": "95", "label": "kcal" } },
+        { "type": "numero", "settings": { "value": "0,8g", "label": "carboidratos" } },
+        { "type": "numero", "settings": { "value": "Zero", "label": "gorduras" } },
+        { "type": "numero", "settings": { "value": "Zero", "label": "lactose" } },
+        { "type": "numero", "settings": { "value": "Zero", "label": "adição de açúcares" } }
+      ]
+    }
+  ]
+}
+{% endschema %}
