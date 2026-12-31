@@ -48,10 +48,6 @@
             "highlight_background": "#ffffff",
             "highlight_icon_background": "#000000",
             "highlight_icon_color": "#ececec",
-            "padding-block-start": 22,
-            "padding-block-end": 0,
-            "padding-inline-start": 0,
-            "padding-inline-end": 0,
             "shotz_flag_text": "Assine e economize [pct]%",
             "shotz_flag_bg": "#0b0d12",
             "shotz_flag_color": "#f1eee7",
@@ -60,7 +56,14 @@
             "shotz_flag_product_1_color": "#111111",
             "shotz_flag_product_2": "shotz-cranberry",
             "shotz_flag_product_2_bg": "#d9186b",
-            "shotz_flag_product_2_color": "#ffffff"
+            "shotz_flag_product_2_color": "#ffffff",
+            "shotz_flag_product_3": "",
+            "shotz_flag_product_3_bg": "#0b0d12",
+            "shotz_flag_product_3_color": "#f1eee7",
+            "padding-block-start": 22,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
           },
           "blocks": {}
         },
@@ -91,14 +94,34 @@
             "padding-inline-end": 0
           },
           "blocks": {
+            "shotz_pdp_header_Hd7Qm2": {
+              "type": "shotz-pdp-header",
+              "settings": {
+                "show_reviews": true,
+                "reviews_text": "[n] avaliações na loja",
+                "reviews_link": "",
+                "stats_label": "Por shot",
+                "stat_1_value": "23g",
+                "stat_1_label": "de proteína",
+                "stat_2_value": "95",
+                "stat_2_label": "kcal",
+                "stat_3_value": "0.8g",
+                "stat_3_label": "de carboidratos",
+                "claim_1": "Zero gordura",
+                "claim_2": "Zero lactose",
+                "claim_3": "Zero adição de açúcares"
+              },
+              "blocks": {}
+            },
             "judge_me_reviews_preview_badge_YkafqY": {
               "type": "shopify://apps/judge-me-reviews/blocks/preview_badge/61ccd3b1-a9f2-4160-9fe9-4fec8413e5d8",
-              "settings": {},
-              "disabled": true
+              "disabled": true,
+              "settings": {}
             },
             "group_icgrde": {
               "type": "group",
               "name": "Header",
+              "disabled": true,
               "settings": {
                 "content_direction": "column",
                 "vertical_on_mobile": true,
@@ -189,8 +212,7 @@
               "block_order": [
                 "text_xrnftG",
                 "price_tVjtKg"
-              ],
-              "disabled": true
+              ]
             },
             "divider_VJhene": {
               "type": "_divider",
@@ -208,11 +230,11 @@
             "custom_liquid_PfYBx8": {
               "type": "custom-liquid",
               "name": "CLAIMS \"ZERO\"",
+              "disabled": true,
               "settings": {
                 "custom_liquid": "<style>\n  .shotz-claims {\n    display: flex;\n    gap: 8px;\n    flex-wrap: nowrap;\n    margin-bottom: 4px;\n  }\n  .shotz-claims span {\n    display: inline-flex;\n    align-items: center;\n    justify-content: center;\n    background: #F5F5F5;\n    color: #0D0D0D;\n    border: 2px solid #0D0D0D;\n    padding: 6px 16px;\n    border-radius: 100px;\n    font-size: 13px;\n    font-weight: 800;\n    letter-spacing: 0.3px;\n    font-family: 'Plus Jakarta Sans', sans-serif;\n    text-transform: uppercase;\n    white-space: nowrap;\n  }\n  @media (max-width: 749px) {\n    .shotz-claims {\n      flex-wrap: wrap;\n    }\n    .shotz-claims span {\n      flex: 1 1 calc(50% - 4px);\n    }\n  }\n</style>\n<div class=\"shotz-claims\">\n  <span>Zero Gordura</span>\n  <span>Zero Lactose</span>\n  <span>Zero Adição de Açúcares </span>\n</div>"
               },
-              "blocks": {},
-              "disabled": true
+              "blocks": {}
             },
             "ai_gen_block_7ba48f4_kWcUkw": {
               "type": "ai_gen_block_7ba48f4",
@@ -312,28 +334,34 @@
                 "quantity_label": "Escolha a quantidade",
                 "unit_singular": "shot",
                 "unit_plural": "shots",
+                "shots_per_box": 6,
                 "each_text": "cada",
                 "save_badge_text": "Economize [pct]%",
+                "per_shot_text": "[preco]/shot",
+                "savings_text": "Economize [valor]",
+                "best_price_text": "Melhor preço",
+                "hint_text": "Com [qtd], o shot sai por [preco].",
+                "hint_last_text": "[shots] shots no total.",
                 "free_shipping_text": "Frete grátis",
+                "free_shipping_threshold": 129.9,
                 "free_shipping_min_qty": 12,
                 "sold_out_text": "Esgotado",
+                "atc_show_price": true,
                 "hide_quantity_stepper": true,
                 "accent_color": "#0077c8",
                 "accent_text_color": "#ffffff",
-                "card_background": "#faf8f3",
-                "card_selected_background": "#ffffff",
-                "border_color": "#d9d6cf",
-                "text_color": "#141a2a",
                 "button_hover_color": "#00649f",
                 "save_badge_background": "#dff3e6",
                 "save_badge_text_color": "#135c33",
                 "subscribe_badge_background": "#141a2a",
                 "subscribe_badge_text_color": "#ffffff",
+                "card_background": "#faf8f3",
+                "card_selected_background": "#ffffff",
+                "border_color": "#d9d6cf",
+                "text_color": "#141a2a",
                 "muted_color": "#6d6d6d",
                 "shipping_badge_background": "#1d9e75",
-                "shipping_badge_text": "#ffffff",
-                "free_shipping_threshold": 129.9,
-                "atc_show_price": true
+                "shipping_badge_text": "#ffffff"
               },
               "blocks": {}
             },
@@ -559,23 +587,6 @@
                 "image_border_radius": 14
               },
               "blocks": {}
-            },
-            "shotz_pdp_header_Hd7Qm2": {
-              "type": "shotz-pdp-header",
-              "settings": {
-                "show_reviews": true,
-                "reviews_text": "[n] avaliações na loja",
-                "stats_label": "Por shot",
-                "stat_1_value": "23g",
-                "stat_1_label": "de proteína",
-                "stat_2_value": "95",
-                "stat_2_label": "kcal",
-                "stat_3_value": "0.8g",
-                "stat_3_label": "de carboidratos",
-                "claim_1": "Zero gordura",
-                "claim_2": "Zero lactose",
-                "claim_3": "Zero adição de açúcares"
-              }
             }
           },
           "block_order": [
@@ -734,13 +745,13 @@
         "button_link": "",
         "button_gap_mobile": 24,
         "button_gap": 24,
-        "background_color": "#f2f0eb",
+        "background_color": "#FFFFFF",
         "media_bg": "#f5e39e",
-        "heading_color": "#ffffff",
-        "text_color": "#ffffff",
-        "card_bg": "#000000",
-        "card_divider": "#e6e3dc",
-        "button_bg": "#111111",
+        "heading_color": "#000000",
+        "text_color": "#000000",
+        "card_bg": "#FFFFFF",
+        "card_divider": "#646464",
+        "button_bg": "#1572B8",
         "button_text": "#ffffff",
         "padding_top_mobile": 16,
         "padding_bottom_mobile": 32,
@@ -836,9 +847,13 @@
         "image": "shopify://shop_images/teste_pure_genius.webp",
         "image_position": "right",
         "heading": "",
+        "heading_highlight": "",
+        "list_style": "numbers",
+        "show_dividers": true,
         "paragraph": "",
         "background_color": "#f0efeb",
         "heading_color": "#000000",
+        "highlight_color": "#005b9c",
         "paragraph_color": "#696565",
         "accent_color": "#000000",
         "stat_title_color": "#000000",
@@ -847,6 +862,7 @@
         "button_link": "",
         "button_bg_color": "#1b2030",
         "button_text_color": "#ffffff",
+        "button_full_width_mobile": true,
         "padding_top": 80,
         "padding_bottom": 80,
         "reveal_on_scroll": true
