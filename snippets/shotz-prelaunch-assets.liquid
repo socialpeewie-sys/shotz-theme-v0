@@ -1,0 +1,13 @@
+{% doc %}
+  Fontes e CSS da landing de pré-lançamento. Mesmas fontes do site v2 usadas
+  na PDP (blocks/shotz-pdp-header.liquid): Outfit nos títulos e números,
+  Plus Jakarta Sans no resto. O navegador baixa cada arquivo uma vez só,
+  mesmo com o snippet repetido em várias seções.
+{% enddoc %}
+
+{% # theme-check-disable RemoteAsset %}
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400..900&family=Plus+Jakarta+Sans:ital,wght@0,300..800;1,300..800&display=swap">
+{% # theme-check-enable RemoteAsset %}
+{{ 'shotz-prelaunch.css' | asset_url | stylesheet_tag }}

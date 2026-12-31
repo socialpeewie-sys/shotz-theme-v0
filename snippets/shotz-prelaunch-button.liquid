@@ -1,20 +1,22 @@
 {% doc %}
   Botão das seções de pré-lançamento: abre o modal de cadastro ou, se houver
-  link definido, leva ao link.
+  link definido, leva ao link. Pílula com a seta num círculo, como o botão do
+  banner da home.
 
   @param {string} label - Texto do botão
   @param {string} [link] - URL opcional; vazio abre o modal de cadastro
-  @param {string} [class] - Classes extras (ex.: 'spl-btn--sm')
 {% enddoc %}
 
 {%- if label != blank -%}
+  {%- capture content -%}
+    <span>{{ label }}</span>
+    <span class="spl-btn__arrow" aria-hidden="true">
+      <svg viewBox="0 0 24 24" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+    </span>
+  {%- endcapture -%}
   {%- if link != blank -%}
-    <a href="{{ link }}" class="spl-btn {{ class }}">
-      {{- label }} <span class="spl-btn__arrow" aria-hidden="true">→</span>
-    </a>
+    <a href="{{ link }}" class="spl-btn">{{ content }}</a>
   {%- else -%}
-    <button type="button" class="spl-btn {{ class }}" data-spl-open-modal>
-      {{- label }} <span class="spl-btn__arrow" aria-hidden="true">→</span>
-    </button>
+    <button type="button" class="spl-btn" data-spl-open-modal>{{ content }}</button>
   {%- endif -%}
 {%- endif -%}

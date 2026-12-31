@@ -1,50 +1,67 @@
-{% doc %}
+{% comment %}
   "O que é" section for the Shotz pre-launch landing page.
-{% enddoc %}
+  Foto ao lado de uma grade com os selos; o trecho em destaque de cada selo
+  vira um número/palavra grande.
+{% endcomment %}
 
-{{ 'shotz-prelaunch.css' | asset_url | stylesheet_tag }}
+{% render 'shotz-prelaunch-assets' %}
 
-<section class="spl-card-full spl-s3">
-  <div class="spl-s3__bg">
-    {% if section.settings.section3_image %}
-      {{
-        section.settings.section3_image
-        | image_url: width: 2000
-        | image_tag:
-          loading: 'lazy',
-          sizes: '(min-width: 1440px) 1440px, 100vw',
-          widths: '750, 1100, 1500, 2000',
-          class: 'spl-s3__media'
-      }}
-    {% else %}
-      <div class="spl-hero__placeholder" aria-hidden="true">
-        <span>foto: textura / produto</span>
-      </div>
-    {% endif %}
-    <div class="spl-s3__overlay"></div>
-  </div>
-
-  <div class="spl-s3__content">
-    {% if section.settings.headline != blank %}
-      <h2>{{ section.settings.headline }}</h2>
-    {% endif %}
-
-    {% if section.settings.intro != blank %}
-      <p class="spl-s3__intro">{{ section.settings.intro }}</p>
-    {% endif %}
-
-    {% if section.blocks.size > 0 %}
-      <div class="spl-badge-row">
-        {% for block in section.blocks %}
-          <span class="spl-badge-pill" {{ block.shopify_attributes }}>{{ block.settings.text }}</span>
-        {% endfor %}
+<section class="spl-what">
+  <div class="spl-wrap">
+    {% if section.settings.headline != blank or section.settings.intro != blank %}
+      <div class="spl-what__header reveal">
+        {% if section.settings.headline != blank %}
+          <h2 class="spl-title spl-title--xl">{{ section.settings.headline }}</h2>
+        {% endif %}
+        {% if section.settings.intro != blank %}
+          <p class="spl-what__intro">{{ section.settings.intro }}</p>
+        {% endif %}
       </div>
     {% endif %}
 
-    {% render 'shotz-prelaunch-button',
-      label: section.settings.button_label,
-      link: section.settings.button_link
-    %}
+    <div class="spl-what__grid">
+      <div class="spl-what__media reveal">
+        {% if section.settings.section3_image %}
+          {{
+            section.settings.section3_image
+            | image_url: width: 2000
+            | image_tag: loading: 'lazy', sizes: '(min-width: 990px) 42vw, 100vw', widths: '750, 1100, 1500, 2000'
+          }}
+        {% else %}
+          <div class="spl-placeholder" aria-hidden="true">
+            <span>foto: textura / produto</span>
+          </div>
+        {% endif %}
+      </div>
+
+      <div class="spl-what__body">
+        {% if section.blocks.size > 0 %}
+          <ul class="spl-facts" role="list" data-reveal-stagger>
+            {% for block in section.blocks %}
+              {%- liquid
+                assign text = block.settings.text
+                assign highlight = block.settings.highlight
+                if highlight != blank and text contains highlight
+                  assign big = '<b>' | append: highlight | append: '</b>'
+                  assign text = text | replace_first: highlight, big
+                endif
+              -%}
+              <li
+                class="spl-fact spl-fact--{{ block.settings.size }} spl-fact--{{ block.settings.tone }}"
+                {{ block.shopify_attributes }}
+              >
+                <span>{{ text }}</span>
+              </li>
+            {% endfor %}
+          </ul>
+        {% endif %}
+
+        {% render 'shotz-prelaunch-button',
+          label: section.settings.button_label,
+          link: section.settings.button_link
+        %}
+      </div>
+    </div>
   </div>
 </section>
 
@@ -57,14 +74,14 @@
     {
       "type": "image_picker",
       "id": "section3_image",
-      "label": "Imagem de fundo"
+      "label": "Imagem"
     },
     {
       "type": "html",
       "id": "headline",
       "label": "Título (H2)",
-      "info": "Use <br> para quebra de linha.",
-      "default": "Uma nova forma<br>de consumir proteína."
+      "info": "Use <br> para quebra de linha e <em>texto</em> para o destaque em itálico leve.",
+      "default": "Uma nova forma<br><em>de consumir proteína.</em>"
     },
     {
       "type": "inline_richtext",
@@ -96,6 +113,34 @@
           "id": "text",
           "label": "Texto",
           "default": "Zero açúcar"
+        },
+        {
+          "type": "text",
+          "id": "highlight",
+          "label": "Trecho em destaque",
+          "info": "Parte do texto que aparece grande. Copie igual ao texto (ex.: 23g). Vazio: texto todo no mesmo tamanho."
+        },
+        {
+          "type": "select",
+          "id": "size",
+          "label": "Tamanho",
+          "options": [
+            { "value": "normal", "label": "Normal" },
+            { "value": "wide", "label": "Largo" },
+            { "value": "large", "label": "Grande" }
+          ],
+          "default": "normal"
+        },
+        {
+          "type": "select",
+          "id": "tone",
+          "label": "Cor",
+          "options": [
+            { "value": "light", "label": "Claro" },
+            { "value": "dark", "label": "Marinho" },
+            { "value": "yellow", "label": "Amarelo" }
+          ],
+          "default": "light"
         }
       ]
     }
@@ -104,14 +149,14 @@
     {
       "name": "Prelaunch — O que é",
       "blocks": [
+        { "type": "badge", "settings": { "text": "20g de proteína por shot", "highlight": "20g", "size": "large", "tone": "dark" } },
+        { "type": "badge", "settings": { "text": "Apenas 100 ml", "highlight": "100 ml" } },
+        { "type": "badge", "settings": { "text": "Zero açúcar", "highlight": "Zero" } },
+        { "type": "badge", "settings": { "text": "Zero gordura", "highlight": "Zero" } },
+        { "type": "badge", "settings": { "text": "Zero carboidratos", "highlight": "Zero" } },
+        { "type": "badge", "settings": { "text": "Zero lactose", "highlight": "Zero" } },
         { "type": "badge", "settings": { "text": "Alta concentração de proteína" } },
-        { "type": "badge", "settings": { "text": "Apenas 100 ml" } },
-        { "type": "badge", "settings": { "text": "Zero açúcar" } },
-        { "type": "badge", "settings": { "text": "Zero gordura" } },
-        { "type": "badge", "settings": { "text": "Zero carboidratos" } },
-        { "type": "badge", "settings": { "text": "Zero lactose" } },
-        { "type": "badge", "settings": { "text": "Sabores frutados e refrescantes" } },
-        { "type": "badge", "settings": { "text": "20g de proteína por shot" } }
+        { "type": "badge", "settings": { "text": "Sabores frutados e refrescantes", "highlight": "Sabores frutados", "size": "wide", "tone": "yellow" } }
       ]
     }
   ]

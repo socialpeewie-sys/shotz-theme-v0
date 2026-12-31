@@ -1,11 +1,11 @@
-{% doc %}
+{% comment %}
   Hero section for the Shotz pre-launch landing page.
-{% enddoc %}
+{% endcomment %}
 
-{{ 'shotz-prelaunch.css' | asset_url | stylesheet_tag }}
+{% render 'shotz-prelaunch-assets' %}
 
-<section class="spl-card-full spl-hero">
-  <div class="spl-hero__bg">
+<section class="spl-hero">
+  <div class="spl-hero__media-wrap">
     {% if section.settings.hero_video %}
       {{
         section.settings.hero_video
@@ -14,6 +14,7 @@
           autoplay: true,
           loop: true,
           muted: true,
+          playsinline: true,
           controls: false,
           class: 'spl-hero__media'
       }}
@@ -24,68 +25,72 @@
         | image_tag:
           loading: 'eager',
           fetchpriority: 'high',
-          sizes: '(min-width: 1440px) 1440px, 100vw',
+          sizes: '(min-width: 990px) 42vw, 100vw',
           widths: '750, 1100, 1500, 2000',
           class: 'spl-hero__media'
       }}
     {% else %}
-      <div class="spl-hero__placeholder" aria-hidden="true">
+      <div class="spl-placeholder" aria-hidden="true">
         <span>foto ou vídeo: rotina / lifestyle</span>
       </div>
     {% endif %}
-    <div class="spl-hero__overlay"></div>
   </div>
 
-  <div class="spl-hero__content">
+  <div class="spl-hero__inner">
     {% if section.settings.logo_image %}
-      <div class="spl-hero__logo">
+      <div class="spl-hero__logo reveal-load">
         {{ section.settings.logo_image | image_url: width: 400 | image_tag: loading: 'eager' }}
       </div>
     {% elsif section.settings.logo_text != blank %}
-      <div class="spl-wordmark">{{ section.settings.logo_text }}</div>
+      <div class="spl-wordmark reveal-load">{{ section.settings.logo_text }}</div>
     {% endif %}
 
     {% if section.settings.headline != blank %}
-      <h1 class="spl-hero__headline">{{ section.settings.headline }}</h1>
+      <h1 class="spl-title spl-title--hero reveal-load" style="--reveal-delay: 80ms;">
+        {{- section.settings.headline -}}
+      </h1>
     {% endif %}
 
-    {% if section.settings.subheadline != blank %}
-      <p class="spl-hero__subheadline">{{ section.settings.subheadline }}</p>
-    {% endif %}
-
-    {% if section.settings.tagline_1 != blank
-      or section.settings.tagline_2 != blank
-      or section.settings.tagline_3 != blank
-    %}
-      <p class="spl-tagline">
-        {% if section.settings.tagline_1 != blank %}
-          <span class="spl-tagline__white">{{ section.settings.tagline_1 }}</span>
+    <div class="spl-hero__foot reveal-load" style="--reveal-delay: 200ms;">
+      <div class="spl-hero__lead">
+        {% if section.settings.subheadline != blank %}
+          <p class="spl-hero__subheadline">{{ section.settings.subheadline }}</p>
         {% endif %}
-        {% if section.settings.tagline_2 != blank %}
-          <span class="spl-tagline__accent">{{ section.settings.tagline_2 }}</span>
-        {% endif %}
-        {% if section.settings.tagline_3 != blank %}
-          <span class="spl-tagline__white">{{ section.settings.tagline_3 }}</span>
-        {% endif %}
-      </p>
-    {% endif %}
 
-    {% if section.settings.pill_text != blank %}
-      <span class="spl-glass-pill">{{ section.settings.pill_text }}</span>
-    {% endif %}
-
-    {% if section.settings.button_label != blank %}
-      <div>
-        {% render 'shotz-prelaunch-button',
-          label: section.settings.button_label,
-          link: section.settings.button_link
+        {% if section.settings.tagline_1 != blank
+          or section.settings.tagline_2 != blank
+          or section.settings.tagline_3 != blank
         %}
+          <p class="spl-tagline">
+            {% if section.settings.tagline_1 != blank %}
+              <span>{{ section.settings.tagline_1 }}</span>
+            {% endif %}
+            {% if section.settings.tagline_2 != blank %}
+              <span class="spl-tagline__accent">{{ section.settings.tagline_2 }}</span>
+            {% endif %}
+            {% if section.settings.tagline_3 != blank %}
+              <span>{{ section.settings.tagline_3 }}</span>
+            {% endif %}
+          </p>
+        {% endif %}
       </div>
-    {% endif %}
 
-    {% if section.settings.caption != blank %}
-      <p class="spl-caption">{{ section.settings.caption }}</p>
-    {% endif %}
+      <div class="spl-hero__action">
+        {% if section.settings.pill_text != blank %}
+          <p class="spl-hero__offer">{{ section.settings.pill_text }}</p>
+        {% endif %}
+
+        <div class="spl-hero__cta">
+          {% render 'shotz-prelaunch-button',
+            label: section.settings.button_label,
+            link: section.settings.button_link
+          %}
+          {% if section.settings.caption != blank %}
+            <p class="spl-label">{{ section.settings.caption }}</p>
+          {% endif %}
+        </div>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -113,13 +118,13 @@
     {
       "type": "video",
       "id": "hero_video",
-      "label": "Vídeo de fundo",
-      "info": "Se definido, tem prioridade sobre a foto de fundo abaixo."
+      "label": "Vídeo",
+      "info": "De preferência vertical (9:16). Se definido, tem prioridade sobre a foto abaixo."
     },
     {
       "type": "image_picker",
       "id": "hero_image",
-      "label": "Foto de fundo",
+      "label": "Foto",
       "info": "Usada quando nenhum vídeo é definido."
     },
     {
@@ -130,8 +135,8 @@
       "type": "html",
       "id": "headline",
       "label": "Título (H1)",
-      "info": "Use <br> para quebra de linha.",
-      "default": "Sua rotina já é complexa.<br>Consumir proteína não precisa ser."
+      "info": "Use <br> para quebra de linha e <em>texto</em> para o destaque em itálico leve.",
+      "default": "Sua rotina já é complexa.<br><em>Consumir proteína não precisa ser.</em>"
     },
     {
       "type": "inline_richtext",
@@ -160,7 +165,7 @@
     {
       "type": "textarea",
       "id": "pill_text",
-      "label": "Texto da pílula",
+      "label": "Texto acima do botão",
       "default": "Cadastre-se para ter acesso antecipado ao lançamento e garanta 10% OFF na sua primeira compra."
     },
     {
@@ -183,7 +188,7 @@
     {
       "type": "text",
       "id": "caption",
-      "label": "Legenda abaixo do botão",
+      "label": "Legenda do botão",
       "default": "Vagas limitadas"
     }
   ],

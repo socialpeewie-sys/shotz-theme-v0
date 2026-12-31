@@ -16,7 +16,7 @@
         "logo_text": "",
         "hero_video": "shopify://files/videos/hf_20261009_144655_a70be74a-c4a6-4266-b257-e2b1bc34c74f.mp4",
         "hero_image": "shopify://shop_images/hf_20261005_131751_7a59ba51-dc3c-4564-b165-8ebc6d8f271e_4.png",
-        "headline": "Sua rotina já é complexa.<br>Consumir proteína não precisa ser.",
+        "headline": "Sua rotina já é complexa.<br><em>Consumir proteína não precisa ser.</em>",
         "subheadline": "A SHOTZ é um shot proteico com 23g de proteína criado para tornar o consumo de proteína mais simples.",
         "tagline_1": "",
         "tagline_2": "",
@@ -33,49 +33,73 @@
         "badge_8": {
           "type": "badge",
           "settings": {
-            "text": "23g de proteína por shot"
+            "text": "23g de proteína por shot",
+            "highlight": "23g",
+            "size": "large",
+            "tone": "dark"
           }
         },
         "badge_1": {
           "type": "badge",
           "settings": {
-            "text": "Apenas 95kcal"
+            "text": "Apenas 95kcal",
+            "highlight": "95kcal",
+            "size": "normal",
+            "tone": "light"
           }
         },
         "badge_2": {
           "type": "badge",
           "settings": {
-            "text": "Apenas 100 ml"
+            "text": "Apenas 100 ml",
+            "highlight": "100 ml",
+            "size": "normal",
+            "tone": "light"
           }
         },
         "badge_3": {
           "type": "badge",
           "settings": {
-            "text": "Zero adição de açúcar"
+            "text": "Zero adição de açúcar",
+            "highlight": "Zero",
+            "size": "normal",
+            "tone": "light"
           }
         },
         "badge_4": {
           "type": "badge",
           "settings": {
-            "text": "Zero gordura"
+            "text": "Zero gordura",
+            "highlight": "Zero",
+            "size": "normal",
+            "tone": "light"
           }
         },
         "badge_5": {
           "type": "badge",
           "settings": {
-            "text": "Menos de 1g de carbo"
+            "text": "Menos de 1g de carbo",
+            "highlight": "1g",
+            "size": "normal",
+            "tone": "light"
           }
         },
         "badge_6": {
           "type": "badge",
           "settings": {
-            "text": "Zero lactose"
+            "text": "Zero lactose",
+            "highlight": "Zero",
+            "size": "normal",
+            "tone": "light"
           }
         },
         "badge_7": {
           "type": "badge",
           "settings": {
-            "text": "Sabores frutados e refrescantes"
+            "text": "Sabores frutados e refrescantes",
+            "highlight": "Sabores frutados",
+            "size": "wide",
+            "tone": "yellow"
           }
         }
       },
@@ -91,7 +115,7 @@
       ],
       "settings": {
         "section3_image": "shopify://shop_images/hf_20261009_132940_abc3020f-f798-49b0-bda0-33ccfe4ea751.png",
-        "headline": "Uma nova forma<br>de consumir proteína.",
+        "headline": "Uma nova forma<br><em>de consumir proteína.</em>",
         "intro": "",
         "button_label": "Quero conhecer o SHOTZ",
         "button_link": ""
@@ -101,7 +125,7 @@
       "type": "shotz-prelaunch-para-quem-e",
       "settings": {
         "section2_image": "shopify://shop_images/hf_20261005_131751_7a59ba51-dc3c-4564-b165-8ebc6d8f271e_4.png",
-        "headline": "Para quem acredita que perfomance acontece todos os dias",
+        "headline": "Para quem acredita que perfomance <em>acontece todos os dias</em>",
         "text": "<p>A SHOTZ foi criado para pessoas que vivem em movimento — que conciliam trabalho, treinos e uma rotina intensa, mas ainda escolhem cuidar da própria saúde.</p><p>Porque evoluir não depende de grandes mudanças, e sim de pequenas escolhas feitas todos os dias. Consumir proteína deveria ser uma delas.</p>",
         "button_label": "Quero fazer parte desse movimento",
         "button_link": ""
@@ -146,7 +170,7 @@
         "benefit_4"
       ],
       "settings": {
-        "headline": "Faça parte<br class=\"spl-linebreak\"> desse começo.",
+        "headline": "Faça parte<br> <em>desse começo.</em>",
         "text": "Se você também acredita que consumir proteína deveria ser mais simples, queremos que conheça a Shotz antes de todo mundo.",
         "legal": "Preencha seus dados e venha construir essa história com a gente.",
         "button_label": "Quero fazer parte",

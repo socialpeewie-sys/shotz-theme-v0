@@ -1,40 +1,44 @@
-{% doc %}
+{% comment %}
   Closing section for the Shotz pre-launch landing page.
-{% enddoc %}
+{% endcomment %}
 
-{{ 'shotz-prelaunch.css' | asset_url | stylesheet_tag }}
+{% render 'shotz-prelaunch-assets' %}
 
-<section class="spl-card-split spl-s4">
-  <div class="spl-s4__text">
-    {% if section.settings.headline != blank %}
-      <h2>{{ section.settings.headline }}</h2>
-    {% endif %}
-    {% if section.settings.text != blank %}
-      <p>{{ section.settings.text }}</p>
-    {% endif %}
-    {% if section.settings.legal != blank %}
-      <p class="spl-s4__legal">{{ section.settings.legal }}</p>
-    {% endif %}
+<section class="spl-close">
+  <div class="spl-close__grid spl-wrap">
+    <div class="spl-close__text reveal">
+      {% if section.settings.headline != blank %}
+        <h2 class="spl-title spl-title--xl">{{ section.settings.headline }}</h2>
+      {% endif %}
+      {% if section.settings.text != blank %}
+        <p class="spl-close__lead">{{ section.settings.text }}</p>
+      {% endif %}
+      {% if section.settings.legal != blank %}
+        <p class="spl-close__legal">{{ section.settings.legal }}</p>
+      {% endif %}
 
-    {% render 'shotz-prelaunch-button',
-      label: section.settings.button_label,
-      link: section.settings.button_link,
-      class: 'spl-btn--sm'
-    %}
-  </div>
-
-  {% if section.blocks.size > 0 %}
-    <div class="spl-s4__benefits">
-      {% for block in section.blocks %}
-        <div class="spl-benefit-card" {{ block.shopify_attributes }}>
-          {% if block.settings.icon != blank %}
-            <span class="spl-benefit-card__icon" aria-hidden="true">{{ block.settings.icon }}</span>
-          {% endif %}
-          <span>{{ block.settings.text }}</span>
-        </div>
-      {% endfor %}
+      {% render 'shotz-prelaunch-button', label: section.settings.button_label, link: section.settings.button_link %}
     </div>
-  {% endif %}
+
+    {% if section.blocks.size > 0 %}
+      <ul class="spl-benefits" role="list" data-reveal-stagger>
+        {% for block in section.blocks %}
+          <li class="spl-benefit" {{ block.shopify_attributes }}>
+            {% if block.settings.icon != blank %}
+              <span class="spl-benefit__icon" aria-hidden="true">
+                {%- if block.settings.icon == '✓' -%}
+                  <svg viewBox="0 0 24 24" focusable="false"><path d="m6 12.5 4 4 8-9"/></svg>
+                {%- else -%}
+                  {{- block.settings.icon -}}
+                {%- endif -%}
+              </span>
+            {% endif %}
+            <span>{{ block.settings.text }}</span>
+          </li>
+        {% endfor %}
+      </ul>
+    {% endif %}
+  </div>
 </section>
 
 {% schema %}
@@ -47,8 +51,8 @@
       "type": "html",
       "id": "headline",
       "label": "Título (H2)",
-      "info": "Use <br class=\"spl-linebreak\"> para quebra de linha só no desktop.",
-      "default": "Faça parte<br class=\"spl-linebreak\">desse começo."
+      "info": "Use <br class=\"spl-linebreak\"> para quebra de linha só no desktop e <em>texto</em> para o destaque em itálico leve.",
+      "default": "Faça parte<br> <em>desse começo.</em>"
     },
     {
       "type": "inline_richtext",

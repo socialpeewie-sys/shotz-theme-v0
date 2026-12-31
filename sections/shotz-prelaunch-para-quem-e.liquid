@@ -1,36 +1,37 @@
-{% doc %}
+{% comment %}
   "Para quem é" section for the Shotz pre-launch landing page.
-{% enddoc %}
+{% endcomment %}
 
-{{ 'shotz-prelaunch.css' | asset_url | stylesheet_tag }}
+{% render 'shotz-prelaunch-assets' %}
 
-<section class="spl-card-split spl-s2">
-  <div class="spl-s2__image">
+<section class="spl-who">
+  <div class="spl-who__media">
     {% if section.settings.section2_image %}
       {{
         section.settings.section2_image
-        | image_url: width: 900
-        | image_tag: loading: 'lazy', sizes: '(min-width: 768px) 45vw, 100vw', class: 'spl-s2__media'
+        | image_url: width: 2000
+        | image_tag: loading: 'lazy', sizes: '(min-width: 990px) 50vw, 100vw', widths: '750, 1100, 1500, 2000'
       }}
     {% else %}
-      <div class="spl-s2__placeholder" aria-hidden="true">
+      <div class="spl-placeholder" aria-hidden="true">
         <span>foto: pessoa em movimento</span>
       </div>
     {% endif %}
   </div>
 
-  <div class="spl-s2__content">
+  <div class="spl-who__content">
     {% if section.settings.headline != blank %}
-      <h2>{{ section.settings.headline }}</h2>
+      <h2 class="spl-title spl-title--md reveal">{{ section.settings.headline }}</h2>
     {% endif %}
 
-    {{ section.settings.text }}
+    <div class="spl-who__text reveal">{{ section.settings.text }}</div>
 
-    {% render 'shotz-prelaunch-button',
-      label: section.settings.button_label,
-      link: section.settings.button_link,
-      class: 'spl-btn--sm'
-    %}
+    <div class="spl-who__cta reveal">
+      {% render 'shotz-prelaunch-button',
+        label: section.settings.button_label,
+        link: section.settings.button_link
+      %}
+    </div>
   </div>
 </section>
 
@@ -48,8 +49,8 @@
       "type": "html",
       "id": "headline",
       "label": "Título (H2)",
-      "info": "Use <br class=\"spl-linebreak\"> para quebra de linha só no desktop.",
-      "default": "Para quem acredita que performance<br class=\"spl-linebreak\">acontece todos os dias."
+      "info": "Use <br class=\"spl-linebreak\"> para quebra de linha só no desktop e <em>texto</em> para o destaque em itálico leve.",
+      "default": "Para quem acredita que performance <em>acontece todos os dias.</em>"
     },
     {
       "type": "richtext",

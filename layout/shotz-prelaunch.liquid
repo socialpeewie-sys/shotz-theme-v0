@@ -30,7 +30,7 @@
     {{ 'reveal.css' | asset_url | stylesheet_tag }}
     <script src="{{ 'reveal.js' | asset_url }}" defer></script>
 
-    {{ 'shotz-prelaunch.css' | asset_url | stylesheet_tag }}
+    {% render 'shotz-prelaunch-assets' %}
 
     {% if request.design_mode %}
       {%- render 'theme-editor' -%}

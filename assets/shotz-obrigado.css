@@ -1,0 +1,334 @@
+/* Shotz — Página /pages/obrigado (sections/shotz-obrigado-page.liquid).
+   Separado de shotz-prelaunch.css, que agora é só da landing de pré-lançamento. */
+
+.shotz-prelaunch {
+  --spl-cream: #F5F2EA;
+  --spl-white: #FFFFFF;
+  --spl-black: #1A1A1A;
+  --spl-blue: #1877F2;
+  --spl-blue-dark: #0B5ED7;
+  --spl-blue-light: #7EB4F7;
+  --spl-blue-bg: #EAF3FE;
+  --spl-gray: #6B6B6B;
+  --spl-border: #E5E1D8;
+
+  background: var(--spl-cream);
+  color: var(--spl-black);
+  font-family: var(--font-body--family, -apple-system, BlinkMacSystemFont, sans-serif);
+  line-height: 1.5;
+  overflow-x: hidden;
+}
+
+.shotz-prelaunch *,
+.shotz-prelaunch *::before,
+.shotz-prelaunch *::after {
+  box-sizing: border-box;
+}
+
+.shotz-prelaunch img {
+  max-width: 100%;
+  display: block;
+}
+
+/* Typography helpers */
+
+.shotz-prelaunch :is(h1, h2, h3) {
+  font-style: normal;
+  letter-spacing: normal;
+  text-transform: none;
+  line-height: inherit;
+  font-family: var(--font-heading--family, inherit);
+  font-weight: 700;
+  color: var(--spl-black);
+  margin: 0 0 16px;
+}
+
+.shotz-prelaunch p {
+  margin: 0 0 16px;
+  color: var(--spl-black);
+}
+
+/* Buttons */
+
+.spl-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 52px;
+  background: var(--spl-blue);
+  color: var(--spl-white);
+  font-family: inherit;
+  font-weight: 700;
+  font-size: 16px;
+  border: none;
+  border-radius: 999px;
+  padding: 0 32px;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background-color 0.15s ease;
+}
+
+.spl-btn:hover {
+  background: var(--spl-blue-dark);
+}
+
+.spl-btn:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.spl-btn__arrow {
+  font-weight: 700;
+}
+
+.spl-btn--whatsapp {
+  background: #25D366;
+}
+
+.spl-btn--whatsapp:hover {
+  background: #1EBE5A;
+}
+
+.spl-btn--instagram {
+  background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
+  color: var(--spl-white);
+}
+
+.spl-btn--instagram:hover {
+  filter: brightness(0.92);
+}
+
+/* Cards */
+
+.spl-card {
+  background: var(--spl-white);
+  border: 1px solid var(--spl-border);
+  border-radius: 16px;
+  box-shadow: 0 4px 24px rgba(26, 26, 26, 0.05);
+}
+
+/* Placeholder de foto/banner (padrão diagonal escuro) */
+
+.spl-hero__placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: rgba(255, 255, 255, 0.4);
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 12px;
+  padding: 16px;
+  background-color: #242424;
+  background-image: repeating-linear-gradient(
+    45deg,
+    #242424,
+    #242424 10px,
+    #1c1c1c 10px,
+    #1c1c1c 20px
+  );
+}
+
+/* ---------------- OBRIGADO PAGE ---------------- */
+
+.spl-ob {
+  position: relative;
+  min-height: 100vh;
+}
+
+.spl-ob__bg {
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+}
+
+.spl-ob__bg-media {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.spl-ob__overlay {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: rgba(255, 255, 255, 0.55);
+}
+
+.spl-ob__content {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 96px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 96px;
+}
+
+@media screen and (max-width: 767px) {
+  .spl-ob__content {
+    padding: 56px 20px;
+    gap: 64px;
+  }
+}
+
+/* Seção 1 — confirmação / Seção 3 — bastidores (cartão azul) */
+
+.spl-ob__card-section {
+  background: var(--spl-blue);
+  border-radius: 24px;
+  padding: 56px 24px;
+}
+
+.spl-ob__intro {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  text-align: center;
+}
+
+.spl-ob__check-icon {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: var(--spl-white);
+  color: var(--spl-blue);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 26px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.spl-ob__intro .spl-ob__intro-title {
+  font-size: clamp(1.75rem, 4vw, 2.5rem);
+  font-weight: 800;
+  line-height: 1.2;
+  color: var(--spl-white);
+  margin: 0;
+}
+
+.spl-ob__intro .spl-ob__intro-text {
+  font-size: 17px;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.85);
+  max-width: 480px;
+  margin: 0;
+}
+
+/* Seção 2 — próximo passo */
+
+.spl-ob__next {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+
+@media screen and (max-width: 767px) {
+  .spl-ob__next {
+    grid-template-columns: 1fr;
+  }
+}
+
+.spl-ob__next-card {
+  padding: 40px;
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+}
+
+.spl-ob__label {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--spl-blue);
+  margin-bottom: 12px;
+}
+
+.spl-ob__next-card .spl-ob__next-title {
+  font-size: clamp(1.375rem, 3vw, 1.75rem);
+  font-weight: 800;
+  line-height: 1.25;
+  color: var(--spl-black);
+  margin: 0 0 16px;
+}
+
+.spl-ob__next-card .spl-ob__next-text {
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--spl-gray);
+  margin: 0 0 24px;
+}
+
+.spl-ob__next-btn {
+  align-self: flex-start;
+}
+
+.spl-ob__next-card .spl-ob__next-caption {
+  font-size: 13px;
+  color: var(--spl-gray);
+  opacity: 0.8;
+  margin: 12px 0 0;
+}
+
+.spl-ob__steps {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.spl-ob__step-card {
+  flex: 1;
+  padding: 20px 24px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--spl-black);
+}
+
+.spl-ob__step-badge {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--spl-blue);
+  color: var(--spl-white);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+/* Seção 3 — bastidores */
+
+.spl-ob__backstage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  text-align: center;
+}
+
+.spl-ob__backstage .spl-ob__backstage-title {
+  font-size: clamp(1.5rem, 4vw, 2rem);
+  font-weight: 800;
+  line-height: 1.25;
+  color: var(--spl-white);
+  margin: 0;
+}
+
+.spl-ob__backstage .spl-ob__backstage-text {
+  font-size: 16px;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.85);
+  max-width: 480px;
+  margin: 0;
+}
