@@ -17,75 +17,28 @@
 /* ---------------- TOPO ---------------- */
 
 .spl-ob-hero {
-  display: grid;
-  background: radial-gradient(80% 90% at 0% 100%, color-mix(in srgb, var(--spl-blue-glow) 52%, transparent), transparent 68%), var(--spl-navy);
+  background: radial-gradient(70% 110% at 100% 0%, color-mix(in srgb, var(--spl-blue-glow) 58%, transparent), transparent 68%), var(--spl-navy);
   color: var(--spl-white);
-}
-
-.spl-ob-hero__media {
-  position: relative;
-  aspect-ratio: 4 / 3;
-  overflow: hidden;
-  background: #fefdfc; /* fundo da ilustração */
-}
-
-/* Alinhada ao topo para o logo da ilustração nunca ser cortado */
-.spl-ob-hero__media img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: top;
 }
 
 .spl-ob-hero__content {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 20px;
-  padding: 36px var(--spl-gutter) 56px;
+  justify-content: flex-end;
+  gap: clamp(20px, 2vw, 28px);
+  min-height: min(62vh, 640px);
+  padding-block: 72px clamp(48px, 5vw, 80px);
 }
 
 .spl-ob-hero__check {
-  width: 52px;
-  height: 52px;
+  width: 56px;
+  height: 56px;
 }
 
 .spl-ob-hero__check svg {
-  width: 28px;
-  height: 28px;
-}
-
-.spl-scope .spl-title--ob {
-  font-size: clamp(33px, 4.5vw, 80px);
-  line-height: 1.06;
-}
-
-@media screen and (min-width: 600px) {
-  .spl-ob-hero__media {
-    aspect-ratio: 2;
-  }
-}
-
-@media screen and (min-width: 990px) {
-  .spl-ob-hero {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    min-height: min(50vw, 860px);
-  }
-
-  .spl-ob-hero__media {
-    grid-column: 2;
-    grid-row: 1;
-    aspect-ratio: auto;
-  }
-
-  .spl-ob-hero__content {
-    grid-row: 1;
-    justify-content: flex-end;
-    gap: 28px;
-    padding: 64px clamp(32px, 3vw, 56px) clamp(48px, 5vw, 80px) max(var(--spl-gutter), calc((100vw - 1512px) / 2 + var(--spl-gutter)));
-  }
+  width: 30px;
+  height: 30px;
 }
 
 /* ---------------- PRÓXIMO PASSO ---------------- */
@@ -169,20 +122,118 @@
 
 .spl-ob-backstage {
   display: grid;
-  gap: 24px;
+  gap: 44px;
 }
 
-.spl-ob-backstage__side {
+.spl-ob-backstage__text {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 28px;
+  gap: 26px;
+}
+
+/* Cartão no estilo de um perfil do Instagram */
+
+.spl-insta {
+  --spl-insta-gradient: linear-gradient(45deg, #feda75, #fa7e1e 30%, #d62976 60%, #7b2fbe);
+  display: block;
+  width: 100%;
+  max-width: 560px;
+  padding: clamp(14px, 1.4vw, 20px);
+  border-radius: var(--spl-radius);
+  background: var(--spl-white);
+  color: var(--spl-ink);
+  text-decoration: none;
+  transition: transform 300ms var(--spl-ease);
+}
+
+.spl-insta:focus-visible {
+  outline: 2px solid var(--spl-white);
+  outline-offset: 4px;
+}
+
+.spl-insta__head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding-bottom: clamp(14px, 1.4vw, 20px);
+}
+
+.spl-insta__head b {
+  flex: 1;
+  min-width: 0;
+  font-size: clamp(17px, 1.4vw, 20px);
+  font-weight: 700;
+  letter-spacing: -0.015em;
+}
+
+.spl-insta__avatar {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  border: 3px solid transparent;
+  border-radius: 50%;
+  background: linear-gradient(var(--spl-white), var(--spl-white)) padding-box, var(--spl-insta-gradient) border-box;
+}
+
+.spl-insta__avatar img {
+  display: block;
+  width: 46px;
+  height: auto;
+}
+
+.spl-scope .spl-insta__icon {
+  flex: none;
+  width: 36px;
+  height: 36px;
+  stroke: url(#spl-insta-gradient);
+}
+
+/* Em linha reta o degradê do SVG não pinta: o ponto usa cor sólida */
+.spl-insta__icon path {
+  stroke: #b52b93;
+  stroke-width: 2.6;
+}
+
+.spl-insta__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 4px;
+  overflow: hidden;
+  border-radius: clamp(10px, 1vw, 14px);
+}
+
+.spl-insta__photo {
+  position: relative;
+  aspect-ratio: 1;
+  overflow: hidden;
+  background: var(--spl-bone-2);
+}
+
+.spl-insta__photo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .spl-insta:hover {
+    transform: translateY(-4px);
+  }
 }
 
 @media screen and (min-width: 990px) {
   .spl-ob-backstage {
-    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-    align-items: end;
-    gap: clamp(48px, 7vw, 120px);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: center;
+    gap: clamp(48px, 6vw, 104px);
+  }
+
+  .spl-insta {
+    justify-self: end;
   }
 }

@@ -3,33 +3,16 @@
   Mesmo visual da landing: usa os títulos e botões de shotz-prelaunch.css.
 {% endcomment %}
 
+{% assign instagram_link = 'https://www.instagram.com/meushotz' %}
 {% assign whatsapp_group_link = 'https://chat.whatsapp.com/IWRR7gsp0ZP1xDtzxe8DZS?s=cl&p=i&ilr=4' %}
 
 <main class="spl-scope">
   <section class="spl-ob-hero">
-    <div class="spl-ob-hero__media">
-      {% if section.settings.background_image %}
-        {{
-          section.settings.background_image
-          | image_url: width: 2000
-          | image_tag:
-            loading: 'eager',
-            fetchpriority: 'high',
-            sizes: '(min-width: 990px) 50vw, 100vw',
-            widths: '750, 1100, 1500, 2000'
-        }}
-      {% else %}
-        <div class="spl-placeholder" aria-hidden="true">
-          <span>ilustração: página obrigado</span>
-        </div>
-      {% endif %}
-    </div>
-
-    <div class="spl-ob-hero__content">
+    <div class="spl-wrap spl-ob-hero__content">
       <span class="spl-benefit__icon spl-ob-hero__check" aria-hidden="true">
         <svg viewBox="0 0 24 24" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>
       </span>
-      <h1 class="spl-title spl-title--ob">Cadastro confirmado.<br><em>Você está na lista.</em></h1>
+      <h1 class="spl-title spl-title--hero">Cadastro confirmado.<br><em>Você está na lista.</em></h1>
       <p class="spl-ob__lead">
         Em breve você vai ser avisado assim que o Lote 001 abrir, com tudo que você garantiu no cadastro.
       </p>
@@ -65,17 +48,48 @@
 
   <section class="spl-close">
     <div class="spl-wrap spl-ob-backstage">
-      <h2 class="spl-title spl-title--md">Enquanto isso, acompanhe<br><em>os bastidores.</em></h2>
-      <div class="spl-ob-backstage__side">
+      <div class="spl-ob-backstage__text">
+        <h2 class="spl-title spl-title--md">Enquanto isso, acompanhe<br><em>os bastidores.</em></h2>
         <p class="spl-ob__lead">
           Novidades, testes e detalhes do lançamento aparecem primeiro por lá — não fica de fora.
         </p>
-        {% render 'shotz-prelaunch-button',
-          label: 'Acompanhar nos bastidores',
-          link: 'https://www.instagram.com/meushotz',
-          new_tab: true
-        %}
+        {% render 'shotz-prelaunch-button', label: 'Acompanhar nos bastidores', link: instagram_link, new_tab: true %}
       </div>
+
+      {% comment %} Cartão no estilo de um perfil do Instagram, com fotos escolhidas no editor {% endcomment %}
+      <a href="{{ instagram_link }}" target="_blank" rel="noopener" class="spl-insta" aria-label="@meushotz no Instagram">
+        <span class="spl-insta__head">
+          <span class="spl-insta__avatar">
+            {% if settings.logo %}
+              {{ settings.logo | image_url: width: 200 | image_tag: loading: 'lazy', alt: '' }}
+            {% endif %}
+          </span>
+          <b>@meushotz</b>
+          <svg class="spl-insta__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <defs>
+              <linearGradient id="spl-insta-gradient" x1="0" y1="1" x2="1" y2="0">
+                <stop offset="0" stop-color="#feda75"/><stop offset=".3" stop-color="#fa7e1e"/><stop offset=".6" stop-color="#d62976"/><stop offset="1" stop-color="#7b2fbe"/>
+              </linearGradient>
+            </defs>
+            <rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.3"/><path d="M17.3 6.7h.01"/>
+          </svg>
+        </span>
+        <span class="spl-insta__grid">
+          {% for i in (1..6) %}
+            {% assign photo_key = 'photo_' | append: i %}
+            {% assign photo = section.settings[photo_key] %}
+            {% if photo %}
+              <span class="spl-insta__photo">
+                {{
+                  photo
+                  | image_url: width: 800
+                  | image_tag: loading: 'lazy', sizes: '(min-width: 990px) 200px, 33vw', widths: '200, 400, 600, 800', alt: ''
+                }}
+              </span>
+            {% endif %}
+          {% endfor %}
+        </span>
+      </a>
     </div>
   </section>
 </main>
@@ -85,9 +99,38 @@
   "name": "Obrigado — Página",
   "settings": [
     {
+      "type": "header",
+      "content": "Fotos do cartão do Instagram"
+    },
+    {
       "type": "image_picker",
-      "id": "background_image",
-      "label": "Ilustração do topo"
+      "id": "photo_1",
+      "label": "Foto 1"
+    },
+    {
+      "type": "image_picker",
+      "id": "photo_2",
+      "label": "Foto 2"
+    },
+    {
+      "type": "image_picker",
+      "id": "photo_3",
+      "label": "Foto 3"
+    },
+    {
+      "type": "image_picker",
+      "id": "photo_4",
+      "label": "Foto 4"
+    },
+    {
+      "type": "image_picker",
+      "id": "photo_5",
+      "label": "Foto 5"
+    },
+    {
+      "type": "image_picker",
+      "id": "photo_6",
+      "label": "Foto 6"
     }
   ]
 }

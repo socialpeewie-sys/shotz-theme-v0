@@ -118,7 +118,12 @@
       "shotz-obrigado-page": {
         "type": "shotz-obrigado-page",
         "settings": {
-          "background_image": "shopify://shop_images/Design_sem_nome.svg"
+          "photo_1": "shopify://shop_images/hf_20261009_132940_abc3020f-f798-49b0-bda0-33ccfe4ea751.png",
+          "photo_2": "shopify://shop_images/hf_20261117_150152_d061142f-6a0a-40e9-a8ca-c4df4526214e.png",
+          "photo_3": "shopify://shop_images/hf_20260915_172153_6cb4e6c0-1c6a-4715-b0c3-fccefc2fd427.png",
+          "photo_4": "shopify://shop_images/hf_20261117_142931_3231b44c-6fcb-498e-93ce-1b927726b221.png",
+          "photo_5": "shopify://shop_images/hf_20261005_131751_7a59ba51-dc3c-4564-b165-8ebc6d8f271e_4.png",
+          "photo_6": "shopify://shop_images/hf_20260917_194324_93fe51e5-cc5b-4f90-bbb3-a09937f88657.png"
         }
       }
     },
